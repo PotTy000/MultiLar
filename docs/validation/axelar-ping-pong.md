@@ -1,5 +1,5 @@
 # Axelar bidirectional ping-pong validation runbook
-Date: 2026-12-06 | Status: PLANNED / NOT RUN
+Date: 2026-12-06 | Status: ENDPOINTS DEPLOYED / MESSAGE DELIVERY NOT RUN
 
 ## Scope
 Two minimal testnet endpoints only; no collateral, receipt mint, lending or real funds. Manual pong as a separate funded send is sufficient; automatic callback is unnecessary. Use disposable testnet identities, local secret storage, and never commit private keys.
@@ -32,12 +32,15 @@ Proposed payload ABI encoding (uint8 version, uint8 kind, bytes32 correlationId)
 | Gate | Status | Evidence |
 |---|---|---|
 | Public config and source inspection | PASS (documentation only) | links above |
-| RPC gateway existence and interfaces | NOT RUN | pending |
-| Compatible builds and local tests | NOT RUN | pending |
-| Testnet endpoints deployed | NOT RUN | pending |
+| RPC gateway existence | PASS | preflight and run #7 |
+| Compatible builds and mock tests | PASS | 7/7 |
+| Testnet endpoints deployed | PASS | run #7 |
 | EVM to Stellar | NOT RUN | pending |
 | Stellar to EVM | NOT RUN | pending |
 | Wrong-peer and replay checks | NOT RUN | pending |
 | Gas/recovery checks | NOT RUN | pending |
 
 No code, runtime RPC calls, transactions, funded identities or deployment evidence produced in this documentation step. Do not claim integration complete.
+
+## Deployment evidence and next test (2026-12-07 ICT)
+Run #7 https://github.com/PotTy000/MultiLar/actions/runs/47691987758 succeeded. Ethereum endpoint 0x7474fB32e5bBCb74530Ecc91cDf2C54Be4c54CBc; Stellar endpoint CAN3J7XBTGYWKD72BDIZ7JZXMUNHAH5EIU74QRFIBVE3KYWHJ5QCBXXU. Stellar deployment 1b6d8d09704172857acdaa7411e9a6954a30f214844232ede7f9838366e8f73c; EVM configure 0x9b8953d012a4ac71dd21dd724b32c00745adfee1dbf06ba8c18d6cec0a88c15c; Stellar configure b6e05b93f2dc5ae74e23b06756d73a7a799367ee5d9143bbbab2dd505e14348c. New manual workflow phase0-ping-pong.yml: status first, then ping, then pong after receipt; fixed correlation ID prevents duplicate business sends. Gas estimator testnet endpoint and response parser not runtime verified; fail closed, explicit override only after independent quote. Pending delivery is not PASS. No message sent in this commit; destination execution hashes, fees, security cases and recovery remain open. Do not rerun deployment.

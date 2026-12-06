@@ -29,7 +29,14 @@ async function main(){
   const op=original.call("configure",str("ethereum-sepolia"),str(EVM));
   async function raw(source,mode){
    const account=source===ADMIN?await server.getAccount(ADMIN):new Account(source,"0");
-   const tx=new TransactionBuilder(account,{fee:BASE_FEE,networkPassphrase:Networks.TESTNET}).addOperation(op).setTimeout(120).build();
+   // Enforce mode requires explicit Soroban authorization entries, including source-account credentials.
+   // The entry is bound to the exact configure invocation and authorizes only the transaction source.
+   const invocation=new xdr.SorobanAuthorizedInvocation({function:xdr.SorobanAuthorizedFunction.sorobanAuthorizedFunctionTypeContractFn(new xdr.InvokeContractArgs({contractAddress:Address.fromString(ORIGINAL).toScAddress(),functionName:"configure",args:[str("ethereum-sepolia"),str(EVM)]})),subInvocations:[]});
+   const auth=new xdr.SorobanAuthorizationEntry({credentials:xdr.SorobanCredentials.sorobanCredentialsSourceAccount(),rootInvocation:invocation});
+   const call=original.call("configure",str("ethereum-sepolia"),str(EVM));
+   const host=call.body().invokeHostFunctionOp();
+   if(mode==="enforce")host.auth([auth]);
+   const tx=new TransactionBuilder(account,{fee:BASE_FEE,networkPassphrase:Networks.TESTNET}).addOperation(call).setTimeout(120).build();
    const r=await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"simulateTransaction",params:{transaction:tx.toXDR(),authMode:mode}}),signal:AbortSignal.timeout(20000)});
    check(r.ok,"RPC HTTP failed");const j=await r.json();check(!j.error&&j.result,"RPC auth mode unavailable");return String(j.result.error??"");
   }

@@ -96,10 +96,19 @@ async function main() {
     const sim=await server.simulateTransaction(tx);
     check(!rpc.Api.isSimulationError(sim),"Stellar simulation failed: "+label);
     const prepared=rpc.assembleTransaction(tx,sim).build();
-    check(BigInt(prepared.fee)<=100000000n,"Stellar fee exceeds 10 XLM cap");
+    const fee=BigInt(prepared.fee);
+    const cap=label==="deploy"?1000000000n:100000000n;
+    const quote={label,feeStroops:fee.toString(),feeXlm:Number(fee)/1e7,capXlm:Number(cap)/1e7};
+    evidence.stellarFeeQuotes ??= []; evidence.stellarFeeQuotes.push(quote);save();
+    console.log("Stellar fee quote:",JSON.stringify(quote));
+    check(fee>0n && fee<=cap,"Stellar fee exceeds "+quote.capXlm+" XLM cap for "+label+"; quoted "+quote.feeXlm+" XLM");
     prepared.sign(kp);
+    const hash=prepared.hash().toString("hex");
+    evidence.transactions.push({chain:"stellar",label,hash,status:"SIGNED_NOT_CONFIRMED"});save();
+    console.log("Stellar transaction:",label,hash);
     const sent=await server.sendTransaction(prepared);
-    evidence.transactions.push({chain:"stellar",label,hash:sent.hash,status:sent.status});save();
+    check(sent.hash===hash,"Stellar submission hash mismatch");
+    evidence.transactions.at(-1).status=sent.status;save();
     check(["PENDING","DUPLICATE"].includes(sent.status),"Stellar submission failed: "+label);
     for(let i=0;i<60;i++){
       const result=await server.getTransaction(sent.hash);
@@ -142,7 +151,11 @@ async function main() {
   const stellarAddress=Address.fromScVal(deploy.returnValue).toString();
   evidence.stellarAddress=stellarAddress;save();
   stage("configure_evm");
-  const cfg=await app.configure(stellarChain,stellarAddress);
+  const gasEstimate=await app.configure.estimateGas(stellarChain,stellarAddress);
+  const feeData=await provider.getFeeData();
+  const feePerGas=feeData.maxFeePerGas??feeData.gasPrice;
+  check(feePerGas!==null && gasEstimate*feePerGas*2n<=ethers.parseEther("0.005"),"EVM configure fee exceeds test budget");
+  const cfg=await app.configure(stellarChain,stellarAddress,{gasLimit:gasEstimate*12n/10n,...(feeData.maxFeePerGas!==null?{maxFeePerGas:feeData.maxFeePerGas,maxPriorityFeePerGas:feeData.maxPriorityFeePerGas??0n}:{gasPrice:feeData.gasPrice})});
   evidence.transactions.push({chain:"ethereum",label:"configure",hash:cfg.hash});save();
   check((await cfg.wait()).status===1,"EVM configure failed");
   stage("configure_stellar");

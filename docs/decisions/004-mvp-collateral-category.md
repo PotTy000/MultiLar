@@ -13,9 +13,9 @@ Clear user story: obtain Stellar stablecoin credit without selling tokenized equ
 Preserve ADR 001/002/003. Use one clearly labelled mock asset, real testnet transactions where feasible, existing lending protocol integration fixture and a funded demo liquidator. No required issuer approval, private API, commercial capital or market maker partnership. Test-only price scenarios must be disclosed. Proposed fixed-balance/no-rebase semantics for demo do not establish compatibility with actual xStocks corporate actions. No production backing, partnership or integration claims.
 
 ## Open decisions
-Source chain (Ethereum Sepolia and Solana test environment candidates), source token implementation, Stellar token standard (custom SEP-41 candidate), backing ratio (1:1 by quantity candidate), decimals, messaging/finality/trust model, oracle, lender (Blend candidate), liquidation execution and technology stack. Production requires exact issuer/asset identity, transfer/custody eligibility, multiplier/corporate-action accounting, oracle freshness/market hours, liquidity/exit execution, risk limits and partner listing. No implementation, deployment or integration tests performed.
+MVP source chain and messaging route selected in ADR 005 (runtime validation pending); source token implementation, Stellar token standard (custom SEP-41 candidate), backing ratio (1:1 by quantity candidate), decimals, messaging/finality/trust model, oracle, lender (Blend candidate), liquidation execution and technology stack. Production requires exact issuer/asset identity, transfer/custody eligibility, multiplier/corporate-action accounting, oracle freshness/market hours, liquidity/exit execution, risk limits and partner listing. No implementation, deployment or integration tests performed.
 
 ## Next step
-Compare source-chain public test environments and available bidirectional authenticated messaging to Stellar Testnet under Zero Partnership Dependency.
+Source-chain comparison completed; Ethereum Sepolia and Axelar GMP selected for validation in [ADR 005](005-source-chain-messaging.md). Run bidirectional messaging PoC before collateral implementation.
 
 Related: [asset research](../research/collateral-asset-selection.md), [ADR 003](003-zero-partnership-dependency.md).

@@ -14,6 +14,7 @@ MultiLar is a proposed cross-chain RWA collateral infrastructure built on Stella
 - Receipt granularity (approved): asset-specific receipt tokens, not a pooled multi-asset basket. Exact source-chain and issuer identity mapping remains to be specified.
 - Hackathon delivery principle (approved): Zero Partnership Dependency. The MVP must be demonstrable without third-party partnership approval, private API access, or real third-party capital. See [ADR 003](docs/decisions/003-zero-partnership-dependency.md).
 - MVP collateral category (approved): tokenized stocks / ETFs (Option B). Initial demo uses a clearly labelled team-issued mock Apple-stock-like asset (TEST-AAPL) and its asset-specific receipt (mlAAPL); no real equity backing or issuer integration is claimed. See [ADR 004](docs/decisions/004-mvp-collateral-category.md).
+- MVP messaging route (approved for validation): Ethereum Sepolia to Stellar Testnet and back via Axelar GMP, with Solidity and Soroban Rust endpoints. Bidirectional proof of concept is a gate, not a verified integration. See [ADR 005](docs/decisions/005-source-chain-messaging.md).
 - Vision: make Stellar a credit hub for cross-chain tokenized assets.
 
 ## Hackathon vs production
@@ -37,6 +38,6 @@ Remote collateral vault, cross-chain verification, receipt-token contract, lendi
 
 ## Status
 
-Product discovery and system design. No implementation, supported production assets, integrations, or mainnet deployment are claimed. Detailed MVP scope beyond the approved delivery principle, source chain, collateral eligibility, messaging, oracle coverage, liquidation execution, partner pool selection, receipt-token specification, collateral listing and technology stack remain open decisions. Cross-chain RWA lending already has adjacent competitors; novelty of the full workflow has not been conclusively verified.
+Product discovery and system design. No implementation, supported production assets, integrations, or mainnet deployment are claimed. Detailed MVP scope beyond the approved delivery principle, production chain/asset eligibility, messaging runtime validation, oracle coverage, liquidation execution, partner pool selection, receipt-token specification, collateral listing and technology stack remain open decisions. Cross-chain RWA lending already has adjacent competitors; novelty of the full workflow has not been conclusively verified.
 
 See [AGENTS.md](AGENTS.md) for collaboration rules.

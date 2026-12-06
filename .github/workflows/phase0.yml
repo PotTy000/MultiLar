@@ -31,5 +31,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup toolchain install 1.93.0 --profile minimal --target wasm32v1-none
-      - run: cargo +1.93.0 test
-      - run: cargo +1.93.0 build --release --target wasm32v1-none
+      - name: Resolve and constrain incompatible transitive signing library
+        run: |
+          cargo +1.93.0 generate-lockfile
+          if cargo +1.93.0 tree -i ed25519-dalek@3.0.0 >/dev/null 2>&1; then
+            cargo +1.93.0 update -p ed25519-dalek@3.0.0 --precise 2.2.0
+          fi
+          cargo +1.93.0 tree -i ed25519-dalek@2.2.0
+      - run: cargo +1.93.0 test --locked
+      - run: cargo +1.93.0 build --locked --release --target wasm32v1-none

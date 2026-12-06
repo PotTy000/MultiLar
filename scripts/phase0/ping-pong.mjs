@@ -24,10 +24,14 @@ async function quote(source,destination,cap){
  let amount;
  if(override){check(/^\d+$/.test(override),"Gas override must be integer smallest units");amount=BigInt(override);}
  else{
-  const response=await fetch("https://testnet.api.axelarscan.io/gmp/estimateGasFee",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sourceChain:source,destinationChain:destination,gasLimit:"500000",gasMultiplier:2}),signal:AbortSignal.timeout(20000)});
+  const response=await fetch("https://testnet.api.axelarscan.io/gmp/estimateGasFee",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sourceChain:source,destinationChain:destination,gasLimit:"500000",gasMultiplier:2,showDetailedFees:true}),signal:AbortSignal.timeout(20000)});
   check(response.ok,"Axelar estimate HTTP failure; obtain a testnet quote before supplying override");
   const data=await response.json();
-  const raw=data?.result?.totalFee??data?.result?.total_fee??data?.result;
+  const shape=v=>v===null?"null":typeof v==="object"?Object.keys(v).slice(0,30):typeof v;
+  evidence.quoteResponseShape={top:shape(data),result:shape(data?.result),data:shape(data?.data)};save();
+  console.log("Axelar quote response shape:",JSON.stringify(evidence.quoteResponseShape));
+  check(!data?.error&&!data?.result?.error&&data?.success!==false&&data?.result?.success!==false,"Axelar quote API returned an error");
+  const raw=data?.totalFee??data?.total_fee??data?.result?.totalFee??data?.result?.total_fee??data?.data?.totalFee??data?.data?.total_fee??(typeof data?.result==="string"||typeof data?.result==="number"?data.result:undefined)??(typeof data==="string"||typeof data==="number"?data:undefined);
   check((typeof raw==="string"||typeof raw==="number")&&/^\d+$/.test(String(raw)),"Unrecognized Axelar quote response; no payment sent");
   check(typeof raw!=="number"||Number.isSafeInteger(raw),"Unsafe numeric quote");
   amount=BigInt(raw);
@@ -64,7 +68,8 @@ async function main(){
   check(current.state===0&&!current.received&&!current.replied,"PING already sent or inconsistent; use status");
   stage("estimate_ping");
   const amount=await quote("ethereum-sepolia",CHAIN,ethers.parseEther("0.02"));
-  const signer=new ethers.Wallet(process.env.SEPOLIA_PRIVATE_KEY,provider);
+  const key=process.env.SEPOLIA_PRIVATE_KEY?.trim();check(key,"Missing EVM signer");
+  const signer=new ethers.Wallet(key.startsWith("0x")?key:"0x"+key,provider);
   check(signer.address.toLowerCase()===ETH_OWNER,"Wrong EVM signer");
   const signedApp=app.connect(signer);
   const gas=await signedApp.sendPing.estimateGas(ID,{value:amount});

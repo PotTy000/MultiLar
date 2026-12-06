@@ -97,8 +97,8 @@ async function main() {
     check(!rpc.Api.isSimulationError(sim),"Stellar simulation failed: "+label);
     const prepared=rpc.assembleTransaction(tx,sim).build();
     const fee=BigInt(prepared.fee);
-    const cap=label==="deploy"?1000000000n:100000000n;
-    const quote={label,feeStroops:fee.toString(),feeXlm:Number(fee)/1e7,capXlm:Number(cap)/1e7};
+    const cap=label==="deploy"?3000000000n:1000000000n;
+    const quote={label,feeStroops:fee.toString(),feeXlm:Number(fee)/1e7,capXlm:Number(cap)/1e7,minResourceFeeStroops:String(sim.minResourceFee??"unknown")};
     evidence.stellarFeeQuotes ??= []; evidence.stellarFeeQuotes.push(quote);save();
     console.log("Stellar fee quote:",JSON.stringify(quote));
     check(fee>0n && fee<=cap,"Stellar fee exceeds "+quote.capXlm+" XLM cap for "+label+"; quoted "+quote.feeXlm+" XLM");

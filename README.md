@@ -11,6 +11,7 @@ MultiLar is a proposed cross-chain RWA collateral infrastructure built on Stella
 - Core product: reusable cross-chain collateral infrastructure, with a user-facing lending demo for the MVP.
 - Capital model (approved): use existing lending pools on Stellar; MultiLar will not operate its own lending pool in the intended product.
 - Collateral representation (approved): issue asset-backed receipt tokens on Stellar representing enforceable claims against eligible RWA locked on their source chain. These are not governance or fundraising tokens.
+- Receipt granularity (approved): asset-specific receipt tokens, not a pooled multi-asset basket. Exact source-chain and issuer identity mapping remains to be specified.
 - Vision: make Stellar a credit hub for cross-chain tokenized assets.
 
 ## Intended workflow

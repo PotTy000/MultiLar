@@ -1,5 +1,5 @@
 # Axelar bidirectional ping-pong validation runbook
-Date: 2026-12-06 | Status: ENDPOINTS DEPLOYED / MESSAGE DELIVERY NOT RUN
+Date: 2026-12-06 | Status: BIDIRECTIONAL DELIVERY PASS / SECURITY GATE OPEN
 
 ## Scope
 Two minimal testnet endpoints only; no collateral, receipt mint, lending or real funds. Manual pong as a separate funded send is sufficient; automatic callback is unnecessary. Use disposable testnet identities, local secret storage, and never commit private keys.
@@ -35,12 +35,15 @@ Proposed payload ABI encoding (uint8 version, uint8 kind, bytes32 correlationId)
 | RPC gateway existence | PASS | preflight and run #7 |
 | Compatible builds and mock tests | PASS | 7/7 |
 | Testnet endpoints deployed | PASS | run #7 |
-| EVM to Stellar | NOT RUN | pending |
-| Stellar to EVM | NOT RUN | pending |
+| EVM to Stellar | PASS (manual execution) | run #8 |
+| Stellar to EVM | PASS | run #9 |
 | Wrong-peer and replay checks | NOT RUN | pending |
-| Gas/recovery checks | NOT RUN | pending |
+| Gas/recovery checks | PARTIAL PASS | top-up and manual execution; automatic recovery unverified |
 
 No code, runtime RPC calls, transactions, funded identities or deployment evidence produced in this documentation step. Do not claim integration complete.
 
 ## Deployment evidence and next test (2026-12-07 ICT)
 Run #7 https://github.com/PotTy000/MultiLar/actions/runs/47691987758 succeeded. Ethereum endpoint 0x7474fB32e5bBCb74530Ecc91cDf2C54Be4c54CBc; Stellar endpoint CAN3J7XBTGYWKD72BDIZ7JZXMUNHAH5EIU74QRFIBVE3KYWHJ5QCBXXU. Stellar deployment 1b6d8d09704172857acdaa7411e9a6954a30f214844232ede7f9838366e8f73c; EVM configure 0x9b8953d012a4ac71dd21dd724b32c00745adfee1dbf06ba8c18d6cec0a88c15c; Stellar configure b6e05b93f2dc5ae74e23b06756d73a7a799367ee5d9143bbbab2dd505e14348c. New manual workflow phase0-ping-pong.yml: status first, then ping, then pong after receipt; fixed correlation ID prevents duplicate business sends. Gas estimator testnet endpoint and response parser not runtime verified; fail closed, explicit override only after independent quote. Pending delivery is not PASS. No message sent in this commit; destination execution hashes, fees, security cases and recovery remain open. Do not rerun deployment.
+
+## Live round trip evidence (2026-12-07 ICT)
+Run #8 https://github.com/PotTy000/MultiLar/actions/runs/47700554217: exact gateway-approved PING message 0x4a0615c1d186a5f2217de480df77ef99675cc7ffcd7116383467579e4a8bafd5-3; manual Stellar execute tx 3e13e9b9b3581676e6fc73b647a4a541fefcbc102d0468573a471785ef1fb06f succeeded and gateway executed flag verified. Assembled fee 0.1663196 test XLM, not actual charged fee. Run #9 https://github.com/PotTy000/MultiLar/actions/runs/47700888343: PONG source tx d01c00ebbd49cabea1048f008cb2ea31553468a7037526b4bbcae8bc88814ef7; payment 0.0536807 test XLM; final state 2/true/true at 20:59:36 UTC, about 77 seconds after submission. Bidirectional live delivery PASS; automatic recovery of PING not established. Added separate read-only security simulation workflow; no secrets, no transaction submission. It locates the unique Ethereum PongReceived event and tests specific error codes on deployed endpoints. Wrong-peer/malformed after genuine approval and business replay using new approved ID remain mock-only; Stellar admin auth is not established by recording-mode simulation. Full Phase 0 gate remains open pending security evidence and fees. No runtime test executed by this commit.

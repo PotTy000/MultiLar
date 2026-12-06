@@ -1,0 +1,28 @@
+name: Phase 0 security simulations
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: phase0-testnet
+  cancel-in-progress: false
+jobs:
+  security:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix scripts/phase0 --ignore-scripts --no-audit --no-fund
+      - run: node --check scripts/phase0/security.mjs
+      - run: node scripts/phase0/security.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase0-security-evidence
+          path: phase0-security-evidence.json
+          if-no-files-found: warn

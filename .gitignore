@@ -1,0 +1,8 @@
+**/target/
+**/out/
+**/cache/
+contracts/ethereum/lib/
+.env
+.env.*
+!.env.example
+.stellar/

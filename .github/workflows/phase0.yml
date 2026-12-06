@@ -1,0 +1,35 @@
+name: Phase 0 contract checks
+on:
+  push:
+    paths:
+      - 'contracts/**'
+      - '.github/workflows/phase0.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ethereum:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts/ethereum
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: |
+          mkdir -p lib
+          git clone https://github.com/axelarnetwork/axelar-gmp-sdk-solidity.git lib/axelar-gmp-sdk-solidity
+          git -C lib/axelar-gmp-sdk-solidity checkout 30196ca7cb9479fd5f79f0668523bd2a488093ed
+      - run: forge test -vv
+  stellar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts/stellar/ping-pong
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.93.0 --profile minimal --target wasm32v1-none
+      - run: cargo +1.93.0 test
+      - run: cargo +1.93.0 build --release --target wasm32v1-none

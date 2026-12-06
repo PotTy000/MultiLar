@@ -41,7 +41,7 @@ async function quote(source,destination,cap){
 }
 async function main(){
  stage("network");
- check(["status","ping","pong","recover_check","recover_gas"].includes(process.env.MODE),"Invalid action");
+ check(["status","ping","pong","recover_check","recover_gas","execute_check","execute_retry"].includes(process.env.MODE),"Invalid action");
  provider=await connect();
  const server=new rpc.Server("https://soroban-testnet.stellar.org");
  check((await server.getNetwork()).passphrase===Networks.TESTNET,"Wrong Stellar network");
@@ -64,6 +64,71 @@ async function main(){
  stage("read_status");
  let current=await status();
  if(process.env.MODE==="status"){evidence.status=current.state===2&&current.received&&current.replied?"round_trip_observed":"status_checked";save();return;}
+ if(["execute_check","execute_retry"].includes(process.env.MODE)){
+  check(current.state===1&&!current.received&&!current.replied,"No outstanding undelivered PING; use status");
+  check(!process.env.GAS_AMOUNT?.trim(),"Leave gas_amount blank for manual execution");
+  stage("verify_original_ping");
+  const hash="0x4a0615c1d186a5f2217de480df77ef99675cc7ffcd7116383467579e4a8bafd5";
+  const gateway="0xe432150cce91c13a887f7D836923d5597adD8E31";
+  const stellarGateway="CB2JYOOZPHO43R57TC5PXV22QICKIDC5NKRF62BZG2J6JYFUIQPIAYY3";
+  const receipt=await provider.getTransactionReceipt(hash);
+  check(receipt?.status===1&&receipt.to?.toLowerCase()===EVM.toLowerCase()&&receipt.from.toLowerCase()===ETH_OWNER,"Original PING receipt mismatch");
+  const iface=new ethers.Interface(["event ContractCall(address indexed sender,string destinationChain,string destinationContractAddress,bytes32 indexed payloadHash,bytes payload)"]);
+  const log=receipt.logs.find(l=>l.index===26&&l.address.toLowerCase()===gateway.toLowerCase());
+  check(log,"Original Gateway log missing");
+  const event=iface.parseLog(log);
+  const payload=ethers.AbiCoder.defaultAbiCoder().encode(["uint8","uint8","bytes32"],[1,1,ID]);
+  check(event&&event.args.sender.toLowerCase()===EVM.toLowerCase()&&event.args.destinationChain===CHAIN&&event.args.destinationContractAddress===STELLAR&&event.args.payload===payload&&event.args.payloadHash===ethers.keccak256(payload),"Original Gateway event mismatch");
+  const actualGateway=(await sim(contract.call("gateway"))).result.result.retval;
+  check(Address.fromScVal(actualGateway).toString()===stellarGateway,"Unexpected Stellar trusted gateway");
+  stage("verify_gateway_approval");
+  const scString=v=>nativeToScVal(v,{type:"string"});
+  const scBytes=v=>nativeToScVal(Buffer.from(v.slice(2),"hex"),{type:"bytes"});
+  const sourceChain=scString("ethereum-sepolia");
+  const gw=new Contract(stellarGateway);
+  // Explorer identifies event index 3; log index 26 is also tested as a candidate.
+  // No candidate is trusted unless the actual gateway approves the exact full tuple.
+  const candidates=[...new Set([hash+"-3",hash+"-26",hash.slice(2)+"-3",hash.slice(2)+"-26"])];
+  const sources=[...new Set([event.args.sender,event.args.sender.toLowerCase()])];
+  const matches=[];
+  evidence.approvalChecks=[];
+  for(const messageId of candidates)for(const source of sources){
+   const {result}=await sim(gw.call("is_message_approved",sourceChain,scString(messageId),scString(source),Address.fromString(STELLAR).toScVal(),scBytes(event.args.payloadHash)));
+   const approved=result.result.retval.b();
+   evidence.approvalChecks.push({messageId,source,approved});save();
+   if(approved)matches.push({messageId,source});
+  }
+  check(matches.length===1,"No unique approved tuple; inspect approval transaction rather than submit");
+  const {messageId,source}=matches[0];
+  const executed=(await sim(gw.call("is_message_executed",sourceChain,scString(messageId)))).result.result.retval.b();
+  check(!executed,"Gateway message already executed; inspect status");
+  evidence.approvedMessage={messageId,source,payloadHash:event.args.payloadHash};save();console.log("Approved message:",JSON.stringify(evidence.approvedMessage));
+  stage("simulate_manual_execution");
+  const {tx,result}=await sim(contract.call("execute",sourceChain,scString(messageId),scString(source),scBytes(payload)));
+  const prepared=rpc.assembleTransaction(tx,result).build();
+  const fee=BigInt(prepared.fee);
+  check(fee>0n&&fee<=1000000000n,"Manual execution exceeds 100 test XLM fee cap");
+  // No external authorization should be needed to relay an approved message.
+  evidence.executionQuote={feeStroops:fee.toString(),feeXlm:Number(fee)/1e7,resourceFeeStroops:String(result.minResourceFee??"unknown")};save();console.log("Manual execution quote:",JSON.stringify(evidence.executionQuote));
+  if(process.env.MODE==="execute_check"){evidence.status="manual_execution_simulated";save();return;}
+  const kp=Keypair.fromSecret(process.env.STELLAR_SECRET_KEY);
+  check(kp.publicKey()===XLM_OWNER,"Wrong Stellar signer");
+  current=await status();check(current.state===1&&!current.received&&!current.replied,"Message no longer pending");
+  stage("submit_manual_execution");
+  prepared.sign(kp);
+  const txHash=prepared.hash().toString("hex");
+  evidence.transactions.push({label:"manual_execute",hash:txHash,status:"SIGNED_NOT_CONFIRMED"});save();console.log("Manual execution tx:",txHash);
+  const sent=await server.sendTransaction(prepared);
+  check(sent.hash===txHash&&["PENDING","DUPLICATE"].includes(sent.status),"Manual execution submission not confirmed; inspect hash");
+  let confirmed=false;
+  for(let n=0;n<60;n++){const r=await server.getTransaction(txHash);if(r.status==="SUCCESS"){confirmed=true;break;}check(r.status!=="FAILED","Manual execution transaction failed");await sleep(2000);}
+  check(confirmed,"Manual execution pending; inspect hash before retry");
+  evidence.transactions[0].status="SUCCESS";save();
+  current=await status();
+  check(current.state===1&&current.received&&!current.replied,"Expected received flag not verified");
+  check((await sim(gw.call("is_message_executed",sourceChain,scString(messageId)))).result.result.retval.b(),"Gateway execution state not verified");
+  evidence.status="ping_received_manual_execution";save();return;
+ }
  if(["recover_check","recover_gas"].includes(process.env.MODE)){
   check(current.state===1&&!current.received&&!current.replied,"No outstanding undelivered PING");
   stage("recover_verify_original");

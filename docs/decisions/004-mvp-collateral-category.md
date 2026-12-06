@@ -1,0 +1,21 @@
+# ADR 004 — MVP collateral category: tokenized stocks / ETFs
+
+Date: 2026-12-06
+Status: Accepted (category selection; technical implementation pending)
+
+## Decision
+Select Option B (tokenized stocks / ETFs) instead of Option A (treasury fund) for the hackathon MVP. Start with one illustrative stock-like test asset; proposed names TEST-AAPL (source-chain mock token) and mlAAPL (Stellar receipt). The mock is team-issued, has no financial value or real Apple share backing, and is not official xStocks issuance. AAPLx and SPYx are production research candidates only, not selected or supported assets.
+
+## Rationale
+Clear user story: obtain Stellar stablecoin credit without selling tokenized equity. For a simple non-rebasing mock asset, cross-chain lock, receipt issuance, lending and redemption complexity is comparable to a mock treasury asset. A controlled price decrease can demonstrate liquidation.
+
+## Scope and constraints
+Preserve ADR 001/002/003. Use one clearly labelled mock asset, real testnet transactions where feasible, existing lending protocol integration fixture and a funded demo liquidator. No required issuer approval, private API, commercial capital or market maker partnership. Test-only price scenarios must be disclosed. Proposed fixed-balance/no-rebase semantics for demo do not establish compatibility with actual xStocks corporate actions. No production backing, partnership or integration claims.
+
+## Open decisions
+Source chain (Ethereum Sepolia and Solana test environment candidates), source token implementation, Stellar token standard (custom SEP-41 candidate), backing ratio (1:1 by quantity candidate), decimals, messaging/finality/trust model, oracle, lender (Blend candidate), liquidation execution and technology stack. Production requires exact issuer/asset identity, transfer/custody eligibility, multiplier/corporate-action accounting, oracle freshness/market hours, liquidity/exit execution, risk limits and partner listing. No implementation, deployment or integration tests performed.
+
+## Next step
+Compare source-chain public test environments and available bidirectional authenticated messaging to Stellar Testnet under Zero Partnership Dependency.
+
+Related: [asset research](../research/collateral-asset-selection.md), [ADR 003](003-zero-partnership-dependency.md).

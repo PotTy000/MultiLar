@@ -13,6 +13,7 @@ MultiLar is a proposed cross-chain RWA collateral infrastructure built on Stella
 - Collateral representation (approved): issue asset-backed receipt tokens on Stellar representing enforceable claims against eligible RWA locked on their source chain. These are not governance or fundraising tokens.
 - Receipt granularity (approved): asset-specific receipt tokens, not a pooled multi-asset basket. Exact source-chain and issuer identity mapping remains to be specified.
 - Hackathon delivery principle (approved): Zero Partnership Dependency. The MVP must be demonstrable without third-party partnership approval, private API access, or real third-party capital. See [ADR 003](docs/decisions/003-zero-partnership-dependency.md).
+- MVP collateral category (approved): tokenized stocks / ETFs (Option B). Initial demo uses a clearly labelled team-issued mock Apple-stock-like asset (TEST-AAPL) and its asset-specific receipt (mlAAPL); no real equity backing or issuer integration is claimed. See [ADR 004](docs/decisions/004-mvp-collateral-category.md).
 - Vision: make Stellar a credit hub for cross-chain tokenized assets.
 
 ## Hackathon vs production

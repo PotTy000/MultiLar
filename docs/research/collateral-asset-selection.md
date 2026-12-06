@@ -1,5 +1,5 @@
 # Collateral asset selection
-Date: 2026-12-06. Status: proposed research, not approved asset or chain selection.
+Date: 2026-12-06. Status: historical comparison; Option B selected by owner in ADR 004. Exact production asset and source chain remain open.
 
 ## Constraints
 ADR 001/002/003: asset-specific receipts; underlying locked on source chain; existing lending protocol; no external partner approval on required hackathon path. Separate prototype test assets from production eligible assets.
@@ -10,8 +10,8 @@ ADR 001/002/003: asset-specific receipts; underlying locked on source chain; exi
 - xStocks AAPLx/SPYx: issuer docs describe transferable tokens on EVM and Solana, public metadata/price endpoints, separate authenticated primary issuance/redemption/RFQ access and legal eligibility constraints. EVM balanceOf is rebasing/multiplier-adjusted; Solana Token-2022 Scaled UI raw balances constant but displayed amounts multiply by factor. Corporate actions can break naive fixed display-quantity receipt backing. Need exact asset identity, raw units, accounting and corporate action handling; no production integration or actual DEX depth verified. No public issuer test token acquisition verified. https://docs.xstocks.fi/docs ; https://docs.xstocks.fi/developers ; https://xstocks.com/partner .
 - Reflector public feeds documented, exact chosen RWA feed and freshness not confirmed: https://reflector.network/docs .
 
-## Proposed MVP
+## Historical Option A proposal (not selected)
 One clearly labelled team-issued fixed-supply/non-rebasing ERC-20 test collateral on candidate Ethereum Sepolia, representing a synthetic treasury-fund-like share (e.g. TEST-TBILL), no claim of real RWA backing, no financial value. Real lock/unlock testnet transactions, authenticated cross-chain verification, Stellar receipt mint/burn, existing lending protocol test fixture, funded demo maker liquidation and redeem. Controlled test price scenarios clearly labelled; public oracle integration independently verified if selected. Prefer simple no-transfer-tax/no-rebase semantics; exact decimals, backing ratio, token standard, source chain and messaging remain open. ERC-20 is source test asset only, not decision on Stellar receipt standard. Do not claim Centrifuge/Ondo/xStocks integration based on mock token. Alternative fixed-balance mock equity/ETF if pitching demands it. Production shortlist separate; treasury lower normal price volatility does not guarantee instant redemption or unrestricted transfer. Production asset selection requires issuer compliance/custody, liquidity and executable quotes, oracle coverage, corporate action/accounting review, risk caps and partner acceptance.
 
-## Next gate
-Owner chooses asset category and accepts test token approach; then compare source chain and cross-chain verification infrastructure on public testnets. No implementation, transactions or tests performed. No production asset selected.
+## Current direction and next gate
+Owner selected Option B (stocks/ETFs). Use the mock Apple-stock-like test asset approach described in [ADR 004](../decisions/004-mvp-collateral-category.md); compare source chains and cross-chain verification infrastructure on public testnets next. No implementation, transactions or tests performed. No production asset selected.

@@ -22,4 +22,4 @@ Avoid making hackathon delivery contingent on partner onboarding. Demonstrate Mu
 Existing external lending capital, approved collateral listing, adequate pricing, enforceable issuer-compatible redemption, funded liquidation/exit capacity, security verification and necessary service/partner permissions. Octarine RFQ, maker network and external flash liquidity are optional candidates, not commitments.
 
 ## Open decisions
-Exact source chain and asset, token standard and backing ratio, messaging provider/trust model, oracle, demo protocol and pool deployment, liquidation execution path, stack, and detailed scope remain open. No code or integration test has been completed by this decision.
+MVP collateral category subsequently selected in [ADR 004](004-mvp-collateral-category.md); exact source chain and production asset, token standard and backing ratio, messaging provider/trust model, oracle, demo protocol and pool deployment, liquidation execution path, stack, and detailed scope remain open. No code or integration test has been completed by this decision.

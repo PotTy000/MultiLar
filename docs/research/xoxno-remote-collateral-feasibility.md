@@ -1,6 +1,8 @@
 # XOXNO remote collateral feasibility
 Date: 2026-12-06 | Research only; not an approved architecture or integration.
 
+> **Scope reconciliation (2026-12-06):** Historical tokenless alternative, not current approved direction (ADR 001). Partner questions are not MVP blockers under ADR 003; XOXNO remains an unconfirmed production candidate. See [ADR 003](../decisions/003-zero-partnership-dependency.md).
+
 ## Evidence and scope
 Stellar Raven scout.explainRepo and direct GitHub source inspection at commit 72879c0935502441d0ce2f9bcce4468c85d8b3b5 (Raven scan 2026-12-01).
 Repository: https://github.com/XOXNO/rs-lending-xlm

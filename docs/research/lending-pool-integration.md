@@ -1,6 +1,8 @@
 # External lending pool integration research
 Date: 2026-12-06 | Status: research / proposed, not approved or implemented
 
+> **Scope reconciliation (2026-12-06):** Production constraint remains unchanged. Under ADR 003 a team-configured testnet pool using an existing protocol is an allowed demo fixture; no external listing approval or real borrow liquidity is required for that fixture. The partner-authorized test and existing capital gate below applies to production integration claims, not hackathon completion. XOXNO-first ranking is historical research, not a binding MVP selection. See [ADR 003](../decisions/003-zero-partnership-dependency.md).
+
 ## Approved constraint
 Use existing Stellar lending liquidity; MultiLar does not operate its own lending pool. A newly deployed isolated market without existing liquidity does not meet this goal by itself.
 

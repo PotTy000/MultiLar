@@ -1,6 +1,8 @@
 # Tokenless cross-chain collateral architecture
 Date: 2026-12-06. Research recommendation only; not an approved implementation.
 
+> **Scope reconciliation (2026-12-06):** Historical rejected alternative under ADR 001; not the current MVP path. Partner agreement gates below apply only if this alternative is revisited. ADR 003 governs hackathon delivery. See [ADR 003](../decisions/003-zero-partnership-dependency.md).
+
 ## Constraints
 Use existing Stellar lending capital (approved). Investigate avoiding intermediate tokens and additional local collateral (proposed). A registry alone cannot compel an independent pool to lend.
 

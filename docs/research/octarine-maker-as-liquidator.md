@@ -1,6 +1,8 @@
 # Octarine market maker as Blend liquidator
 Date: 2026-12-06. Status: research only; no partner approval or implementation.
 
+> **Scope reconciliation (2026-12-06):** Under ADR 003 the test maker may be team-controlled; external Octarine participation/API is not required for the direct-maker demo. Production maker consent and capital commitments remain mandatory for that candidate. No liquidation implementation or partner selected by this clarification. See [ADR 003](../decisions/003-zero-partnership-dependency.md).
+
 ## Verified source observations
 - Octarine market maker guide https://github.com/mystic-finance/Stellar-RFQ/blob/main/docs/integration/market-makers.md (blob fec47adbb4037a6cb9f508d06183cfe869e9d5ba): maker registration/API key; inventory in payout token; standing allowance to RFQ settlement; optional delegated order signer; signed RFQ bid binds asset, amount, rate, cap, sender and expiry. Existing flow executes seller's trade, not lending liquidation. Offchain cancellation does not revoke an onchain-valid bid.
 - Example bot https://github.com/mystic-finance/Stellar-RFQ/blob/main/sdk/examples/market-maker.ts (blob d2eb188cbc716b572401671e0db151bedabfbf58) monitors auction API, prices from per-token table, checks balance and allowance, signs and submits bids. No Blend liquidation logic evidenced in this example. SDK guide https://github.com/mystic-finance/Stellar-RFQ/blob/main/docs/integration/sdk.md (blob f052f01860fc2c90a0fbbc3feda3e73d92cf782e) describes typed clients and auction API.

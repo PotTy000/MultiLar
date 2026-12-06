@@ -1,6 +1,8 @@
 # Receipt token technical design proposal
 Date: 2026-12-06 | Status: proposed, pending owner approval
 
+> **Scope reconciliation (2026-12-06):** Proposal remains unapproved. ADR 003 permits the test deployment to be team-configured using an existing lending protocol, rather than requiring external partner authorization. Production listing and risk gates remain. Custom SEP-41, 1:1 quantity backing and exact asset identity remain open decisions. See [ADR 003](../decisions/003-zero-partnership-dependency.md).
+
 ## Approved scope
 Asset-specific Stellar collateral receipt tokens backed by source-chain RWA; existing external lending pools. See ADR 001 and 002.
 

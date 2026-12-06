@@ -37,7 +37,7 @@ Proposed payload ABI encoding (uint8 version, uint8 kind, bytes32 correlationId)
 | Testnet endpoints deployed | PASS | run #7 |
 | EVM to Stellar | PASS (manual execution) | run #8 |
 | Stellar to EVM | PASS | run #9 |
-| Wrong-peer and replay checks | NOT RUN | pending |
+| Wrong-peer and replay checks | PARTIAL PASS | 12/12 deployed RPC simulations; approved adversarial messages pending |
 | Gas/recovery checks | PARTIAL PASS | top-up and manual execution; automatic recovery unverified |
 
 No code, runtime RPC calls, transactions, funded identities or deployment evidence produced in this documentation step. Do not claim integration complete.
@@ -47,3 +47,6 @@ Run #7 https://github.com/PotTy000/MultiLar/actions/runs/47691987758 succeeded. 
 
 ## Live round trip evidence (2026-12-07 ICT)
 Run #8 https://github.com/PotTy000/MultiLar/actions/runs/47700554217: exact gateway-approved PING message 0x4a0615c1d186a5f2217de480df77ef99675cc7ffcd7116383467579e4a8bafd5-3; manual Stellar execute tx 3e13e9b9b3581676e6fc73b647a4a541fefcbc102d0468573a471785ef1fb06f succeeded and gateway executed flag verified. Assembled fee 0.1663196 test XLM, not actual charged fee. Run #9 https://github.com/PotTy000/MultiLar/actions/runs/47700888343: PONG source tx d01c00ebbd49cabea1048f008cb2ea31553468a7037526b4bbcae8bc88814ef7; payment 0.0536807 test XLM; final state 2/true/true at 20:59:36 UTC, about 77 seconds after submission. Bidirectional live delivery PASS; automatic recovery of PING not established. Added separate read-only security simulation workflow; no secrets, no transaction submission. It locates the unique Ethereum PongReceived event and tests specific error codes on deployed endpoints. Wrong-peer/malformed after genuine approval and business replay using new approved ID remain mock-only; Stellar admin auth is not established by recording-mode simulation. Full Phase 0 gate remains open pending security evidence and fees. No runtime test executed by this commit.
+
+## Deployed security simulation evidence (2026-12-07 ICT)
+Run https://github.com/PotTy000/MultiLar/actions/runs/47701790026: 12/12 named checks PASS (13 conditions including unique PONG event), exact contract errors asserted; state remains 2/true/true. Ethereum PONG execution tx 0x89d33151f21881df87b839a6fba054cb34079028230e14a2a20181b988e8fd89, block 12284550, command 0xe53787c73bfcf610c9f296c3052d2fe766b4aa95638e4a067e5b1c9dc03c8fae, actual execution fee 63504190984 wei. This is live RPC simulation, not submitted negative transactions. No live proof yet of approved wrong-peer, approved malformed payload, distinct approved message with duplicate business ID, or enforced Stellar admin authorization. Original endpoints are immutable and cannot originate arbitrary malformed/duplicate messages; use isolated sender and receiver fixtures without changing the original deployments. Full Phase 0 gate remains open.

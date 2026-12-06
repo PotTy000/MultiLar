@@ -24,3 +24,8 @@ Refresh official deployment configuration, verify live RPC and gateway/gas addre
 
 ## Execution record
 Local environment lacks cargo, rustc, forge, solc, Stellar CLI; npm registry DNS failed and Stellar RPC DNS timed out. No funded disposable wallets available in session. Local contract compilation, contract unit tests and live testnet deployment/round-trip NOT RUN. GitHub Actions configuration is intended to run mock contract tests and compile WASM; confirm actual run outcome separately. Mock gateways are not network verification. No collateral code implemented and ADR 005 gate remains open.
+
+## GitHub Actions evidence (2026-12-06)
+Source commit: 9503d9c0ec2fb3001736dfa699ec4ee05c018830.
+Run: https://github.com/PotTy000/MultiLar/actions/runs/47666336969
+Ethereum job 146135053607: completed success; Solc 0.8.28 compiled 12 files, 3 passed, 0 failed, 0 skipped (testDuplicateSendAndConfig, testRoundTripAndReplay, testWrongPeerMalformedAndUnapproved). Logs inspected. Stellar job 146135053838: Rust toolchain installation passed; cargo test in progress, WASM build pending at last inspection. No Stellar test result asserted. This evidence is for mock gateway tests, not Axelar delivery. RPC reachability, funded disposable accounts, real testnet deployment and both GMP directions remain unverified.

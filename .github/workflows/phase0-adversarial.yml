@@ -1,0 +1,62 @@
+name: Phase 0 adversarial fixture
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [admin_check, deploy_sender, deploy_receiver, configure_receiver, send_wrong_peer, send_positive, send_malformed, send_replay, verify_wrong_peer, verify_positive, verify_malformed, verify_replay]
+        default: admin_check
+        required: true
+      sender:
+        description: Verified fixture sender address (after deployment)
+        type: string
+      receiver:
+        description: Verified fixture receiver address (after deployment)
+        type: string
+      source_tx:
+        description: Source transaction hash for verify actions
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: phase0-testnet
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - if: inputs.action == 'deploy_sender'
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - if: inputs.action == 'deploy_sender'
+        run: |
+          cd contracts/ethereum
+          mkdir -p lib
+          git clone https://github.com/axelarnetwork/axelar-gmp-sdk-solidity.git lib/axelar-gmp-sdk-solidity
+          git -C lib/axelar-gmp-sdk-solidity checkout 30196ca7cb9479fd5f79f0668523bd2a488093ed
+          forge build
+      - run: npm install --prefix scripts/phase0 --ignore-scripts --no-audit --no-fund
+      - run: node --check scripts/phase0/adversarial.mjs
+      - env:
+          MODE: ${{ inputs.action }}
+          SENDER: ${{ inputs.sender }}
+          RECEIVER: ${{ inputs.receiver }}
+          SOURCE_TX: ${{ inputs.source_tx }}
+          SEPOLIA_PRIVATE_KEY: ${{ secrets.SEPOLIA_PRIVATE_KEY }}
+          STELLAR_SECRET_KEY: ${{ secrets.STELLAR_SECRET_KEY }}
+        run: node scripts/phase0/adversarial.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase0-adversarial-evidence
+          path: phase0-adversarial-evidence.json
+          if-no-files-found: warn

@@ -17,3 +17,6 @@ Separate deployment, send, verification, and authorization stages; preserve hash
 
 ## Current evidence
 12/12 live security simulation checks passed in run 47701790026. The four remaining cases are NOT RUN. The sender source is not compiled or deployed by this commit.
+
+## Workflow implementation
+Manual workflow .github/workflows/phase0-adversarial.yml and scripts/phase0/adversarial.mjs added. Start admin_check (no transaction, raw RPC enforce/record differential controls). Source: https://stellar.github.io/js-stellar-sdk/reference/network-rpc/ and https://docs.infura.io/reference/stellar/json-rpc-methods/simulatetransaction/. Then deploy_sender once, record address; deploy_receiver once with sender, record receiver; configure_receiver with both; send and verify each case with both addresses and recorded source tx. Positive verification may submit a manual destination transaction, all negative verifications simulate only. Use positive before replay. Fee caps 0.005 ETH execution per source transaction, 0.00005 ETH per probe payment, 300 XLM creation and 100 XLM other Stellar operations. Do not re-run deployment if a hash was recorded; inspect it first. All stages remain untested in runtime, including synthetic account auth control, contract XDR accessor and exact event index. If any check fails, stop and diagnose. No transaction submitted by commit.

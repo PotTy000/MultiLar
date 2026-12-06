@@ -18,7 +18,7 @@ This repository is the canonical source of truth for MultiLar. The human project
 
 ## Initial design status
 
-The agreed product direction is cross-chain RWA collateral infrastructure on Stellar, with collateral remaining on its source chain and a lending demo. The owner has approved using existing Stellar lending pools rather than operating a MultiLar lending pool. Partner selection, collateral recognition and technical integration are not yet approved or verified. The detailed MVP scope and technology stack are not yet finalized. Proposed integrations must be validated before adoption.
+The agreed product direction is cross-chain RWA collateral infrastructure on Stellar, with collateral remaining on its source chain and a lending demo. The owner has approved using existing Stellar lending pools rather than operating a MultiLar lending pool. The owner has approved issuing collateral receipt tokens on Stellar as the collateral representation approach. Token standard, mint/burn/redeem semantics, asset mapping, partner listing, risk parameters and technical integration remain open; no integration is verified. Tokenless research remains historical alternative analysis. The detailed MVP scope and technology stack are not yet finalized. Proposed integrations must be validated before adoption.
 
 ## Documentation convention
 

@@ -38,3 +38,6 @@ Run #8 https://github.com/PotTy000/MultiLar/actions/runs/47700554217: exact gate
 
 ## Phase 0 final review (2026-12-07 ICT)
 The planned testnet messaging and security checks passed. See [final evidence](docs/validation/phase0-final.md) for run IDs, transaction identifiers and limitations. Fee reconciliation remains incomplete; Phase 1 design is proposed, implementation remains gated. No production approval.
+
+## Phase 1 source precision (2026-12-07 ICT)
+Owner approved 18 decimals for TEST-AAPL ERC-20. Do not force source assets to match Stellar precision. Receipt standard, 7-decimal receipt candidate, 1:1 backing, conversion policy and burn semantics remain open; see docs/design/phase1-collateral.md. No collateral code implemented.

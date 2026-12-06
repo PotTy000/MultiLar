@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: Preflight or deploy and configure testnet endpoints
+        description: Preflight or resume the recorded partial deployment
         type: choice
-        options: [preflight, deploy]
+        options: [preflight, resume]
         default: preflight
         required: true
 permissions:

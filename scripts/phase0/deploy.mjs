@@ -10,7 +10,7 @@ const STELLAR_WALLET = "GC2D5NTQMKBABV3FP67J6TAACS6POWRVXT4VWDAVIZEDGSAP3ZYOIAHA
 const configUrl = "https://raw.githubusercontent.com/axelarnetwork/axelar-contract-deployments/main/axelar-chains-config/info/testnet.json";
 const evidence = { mode: process.env.MODE, status:"started", stage:"initialization", transactions: [], rpcAttempts: [] };
 const save = () => writeFileSync("phase0-evidence.json", JSON.stringify(evidence,null,2));
-function fail(msg) { throw new Error(msg); }
+function fail(msg) { const e=new Error(msg); e.safeReason=msg; throw e; }
 function stage(name) { evidence.stage=name; save(); console.log("Stage:",name); }
 function category(e) { return String(e?.code ?? e?.name ?? "UNKNOWN").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,80); }
 async function chooseProvider() {
@@ -39,7 +39,7 @@ function artifact(name) {
 }
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 async function main() {
-  check(["preflight","deploy"].includes(process.env.MODE),"Invalid mode");
+  check(["preflight","resume"].includes(process.env.MODE),"Invalid mode");
   const ethKey=process.env.SEPOLIA_PRIVATE_KEY?.trim();
   const stellarKey=process.env.STELLAR_SECRET_KEY?.trim();
   check(ethKey&&stellarKey,"Both testnet secrets must be configured");
@@ -103,38 +103,52 @@ async function main() {
     check(["PENDING","DUPLICATE"].includes(sent.status),"Stellar submission failed: "+label);
     for(let i=0;i<60;i++){
       const result=await server.getTransaction(sent.hash);
-      if(result.status==="SUCCESS") return result;
-      check(result.status!=="FAILED","Stellar transaction failed: "+label);
+      if(result.status==="SUCCESS") { evidence.transactions.at(-1).status="SUCCESS"; save(); return result; }
+      if(result.status==="FAILED"){ evidence.transactions.at(-1).status="FAILED"; save(); fail("Stellar transaction failed: "+label); }
       await sleep(2000);
     }
     fail("Stellar transaction pending; inspect hash before retrying: "+label);
   }
-  stage("deployment");
+  stage("recover_evm_deployment");
+  const evmAddress="0x7474fB32e5bBCb74530Ecc91cDf2C54Be4c54CBc";
+  const evmHash="0xb44a785e107c414164d1b7fc911c97b44e13e29efa34f105b0e18f63751ec00e";
+  const receipt=await provider.getTransactionReceipt(evmHash);
+  check(receipt && receipt.status===1 && receipt.contractAddress?.toLowerCase()===evmAddress.toLowerCase() && receipt.from.toLowerCase()===ETH_WALLET,"Existing EVM deployment receipt not verified");
   const abi=JSON.parse(artifact("PingPong.json").toString());
-  const factory=new ethers.ContractFactory(abi.abi,abi.bytecode.object,wallet);
-  const request=await factory.getDeployTransaction(eg,es);
-  const estimated=await wallet.estimateGas(request);
-  const fees=await provider.getFeeData();
-  const maxFee=fees.maxFeePerGas??fees.gasPrice;
-  check(maxFee!==null && estimated*maxFee*2n<=ethers.parseEther("0.01"),"EVM deployment fee exceeds budget");
-  const app=await factory.deploy(eg,es,{gasLimit:estimated*12n/10n,maxFeePerGas:maxFee,maxPriorityFeePerGas:fees.maxPriorityFeePerGas??0n});
-  const dep=app.deploymentTransaction();
-  evidence.transactions.push({chain:"ethereum",label:"deploy",hash:dep.hash});save();
-  await app.waitForDeployment();
-  const evmAddress=await app.getAddress();
-  evidence.evmAddress=evmAddress;save();
-  const wasm=artifact("multilar_ping_pong.wasm");
-  const upload=await stellarTx(Operation.uploadContractWasm({wasm}),"upload_wasm");
+  const app=new ethers.Contract(evmAddress,abi.abi,wallet);
+  check((await provider.getCode(evmAddress))!=="0x","Existing EVM contract missing");
+  check((await app.owner()).toLowerCase()===ETH_WALLET,"Existing EVM owner mismatch");
+  check((await app.gateway()).toLowerCase()===eg.toLowerCase() && (await app.gasService()).toLowerCase()===es.toLowerCase(),"Existing EVM gateway configuration mismatch");
+  check(!(await app.configured()),"Existing EVM peer already configured; inspect state before resuming");
+  evidence.evmAddress=evmAddress;
+  evidence.transactions.push({chain:"ethereum",label:"recovered_deploy",hash:evmHash,status:"SUCCESS"});save();
+  stage("recover_stellar_wasm");
+  const uploadHash="84d917f5fc28c06cee2565ea533e2061626fd1cfa796ef53d9ca311559923133";
+  const upload=await server.getTransaction(uploadHash);
+  evidence.transactions.push({chain:"stellar",label:"previous_upload_wasm",hash:uploadHash,status:upload.status});save();
+  if(upload.status==="FAILED"){
+    const result=upload.resultXdr;
+    if(result){const code=result.result().switch().name; evidence.stellarResultCode=code;save();console.log("Stellar upload result code:",code);}
+    fail("Previous Stellar WASM upload failed; inspect result before retrying");
+  }
+  check(upload.status==="SUCCESS" && upload.returnValue,"Previous WASM upload not confirmed successful; do not resubmit");
   const wasmHash=upload.returnValue.bytes();
+  const codeKey=xdr.LedgerKey.contractCode(new xdr.LedgerKeyContractCode({hash:wasmHash}));
+  const codeEntries=await server.getLedgerEntries(codeKey);
+  check(codeEntries.entries.length===1,"Uploaded WASM code not available in live ledger");
+  evidence.wasmHash=Buffer.from(wasmHash).toString("hex");save();
+  stage("stellar_create_contract");
   const deploy=await stellarTx(Operation.createCustomContract({address:Address.fromString(kp.publicKey()),wasmHash,salt:randomBytes(32),constructorArgs:[kp.publicKey(),sg,ss].map(a=>Address.fromString(a).toScVal())}),"deploy");
   const stellarAddress=Address.fromScVal(deploy.returnValue).toString();
   evidence.stellarAddress=stellarAddress;save();
+  stage("configure_evm");
   const cfg=await app.configure(stellarChain,stellarAddress);
   evidence.transactions.push({chain:"ethereum",label:"configure",hash:cfg.hash});save();
   check((await cfg.wait()).status===1,"EVM configure failed");
+  stage("configure_stellar");
   await stellarTx(new Contract(stellarAddress).call("configure",nativeToScVal("ethereum-sepolia",{type:"string"}),nativeToScVal(evmAddress,{type:"string"})),"configure");
   check(await app.configured(),"EVM peer config not confirmed");
   evidence.status="deployed_and_configured";save();
   console.log("Deployment evidence:",JSON.stringify(evidence));
 }
-main().catch(e=>{evidence.status="failed";evidence.errorCategory=category(e);save();console.error("Phase 0 stopped at:",evidence.stage,"Error category:",category(e));process.exitCode=1;});
+main().catch(e=>{evidence.status="failed";evidence.errorCategory=category(e);if(e.safeReason)evidence.reason=e.safeReason;save();console.error("Phase 0 stopped at:",evidence.stage,"Error category:",category(e),e.safeReason??"");process.exitCode=1;});

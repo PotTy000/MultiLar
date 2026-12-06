@@ -41,7 +41,7 @@ async function quote(source,destination,cap){
 }
 async function main(){
  stage("network");
- check(["status","ping","pong"].includes(process.env.MODE),"Invalid action");
+ check(["status","ping","pong","recover_check","recover_gas"].includes(process.env.MODE),"Invalid action");
  provider=await connect();
  const server=new rpc.Server("https://soroban-testnet.stellar.org");
  check((await server.getNetwork()).passphrase===Networks.TESTNET,"Wrong Stellar network");
@@ -64,6 +64,50 @@ async function main(){
  stage("read_status");
  let current=await status();
  if(process.env.MODE==="status"){evidence.status=current.state===2&&current.received&&current.replied?"round_trip_observed":"status_checked";save();return;}
+ if(["recover_check","recover_gas"].includes(process.env.MODE)){
+  check(current.state===1&&!current.received&&!current.replied,"No outstanding undelivered PING");
+  stage("recover_verify_original");
+  const hash="0x4a0615c1d186a5f2217de480df77ef99675cc7ffcd7116383467579e4a8bafd5";
+  const gateway="0xe432150cce91c13a887f7D836923d5597adD8E31";
+  const gasService="0xbE406F0189A0B4cf3A05C286473D23791Dd44Cc6";
+  const receipt=await provider.getTransactionReceipt(hash);
+  check(receipt?.status===1&&receipt.to?.toLowerCase()===EVM.toLowerCase()&&receipt.from.toLowerCase()===ETH_OWNER,"Original PING receipt mismatch");
+  const iface=new ethers.Interface(["event ContractCall(address indexed sender,string destinationChain,string destinationContractAddress,bytes32 indexed payloadHash,bytes payload)"]);
+  const log=receipt.logs.find(l=>l.index===26&&l.address.toLowerCase()===gateway.toLowerCase());
+  check(log,"Missing original Gateway event");
+  const event=iface.parseLog(log);
+  const payload=ethers.AbiCoder.defaultAbiCoder().encode(["uint8","uint8","bytes32"],[1,1,ID]);
+  check(event&&event.args.sender.toLowerCase()===EVM.toLowerCase()&&event.args.destinationChain===CHAIN&&event.args.destinationContractAddress===STELLAR&&event.args.payload===payload,"Gateway event mismatch");
+  check(await provider.getCode(gasService)!=="0x","Missing Gas Service");
+  const key=process.env.SEPOLIA_PRIVATE_KEY?.trim();check(key,"Missing EVM signer");
+  const signer=new ethers.Wallet(key.startsWith("0x")?key:"0x"+key,provider);
+  check(signer.address.toLowerCase()===ETH_OWNER,"Wrong signer");
+  const gasContract=new ethers.Contract(gasService,["function addNativeGas(bytes32 txHash,uint256 logIndex,address refundAddress) payable","event NativeGasAdded(bytes32 indexed txHash,uint256 indexed logIndex,uint256 gasFeeAmount,address refundAddress)"],signer);
+  stage("recover_estimate");
+  // Explicit bounded test-only top-up, not a guaranteed delivery quote.
+  const amount=ethers.parseEther("0.00005");
+  const raw=process.env.GAS_AMOUNT?.trim();
+  check(!raw,"Leave gas_amount blank for fixed recovery budget");
+  const topic=gasContract.interface.getEvent("NativeGasAdded").topicHash;
+  const prior=await provider.getLogs({address:gasService,fromBlock:receipt.blockNumber,toBlock:"latest",topics:[topic,hash,ethers.zeroPadValue(ethers.toBeHex(log.index),32)]});
+  check(prior.length===0,"Existing top-up found; inspect delivery instead of paying twice");
+  const call=await gasContract.addNativeGas.populateTransaction(hash,log.index,signer.address,{value:amount});
+  const gas=await provider.estimateGas({...call,from:signer.address,gasLimit:300000n});
+  const fees=await provider.getFeeData();
+  const fee=fees.maxFeePerGas??fees.gasPrice;
+  const limit=gas*12n/10n;
+  check(fee!==null&&limit<=300000n&&limit*fee<=ethers.parseEther("0.001"),"Recovery execution fee exceeds cap");
+  check(await provider.getBalance(signer.address)>=amount+limit*fee,"Insufficient test ETH for recovery");
+  evidence.recovery={originalHash:hash,logIndex:log.index,valueWei:amount.toString(),gasLimit:limit.toString(),maxExecutionWei:(limit*fee).toString(),balanceWei:(await provider.getBalance(signer.address)).toString()};save();console.log("Recovery estimate:",JSON.stringify(evidence.recovery));
+  if(process.env.MODE==="recover_check"){evidence.status="recovery_estimated";save();return;}
+  current=await status();check(current.state===1&&!current.received&&!current.replied,"Message no longer needs recovery");
+  stage("recover_submit");
+  const tx=await signer.sendTransaction({...call,gasLimit:limit,...(fees.maxFeePerGas!==null?{maxFeePerGas:fees.maxFeePerGas,maxPriorityFeePerGas:fees.maxPriorityFeePerGas??0n}:{gasPrice:fees.gasPrice})});
+  evidence.transactions.push({label:"gas_topup",hash:tx.hash});save();console.log("Top-up tx:",tx.hash);
+  const confirmed=await tx.wait(1,120000);check(confirmed?.status===1,"Top-up not confirmed; inspect hash");
+  evidence.transactions[0].feeWei=(confirmed.gasUsed*confirmed.gasPrice).toString();
+  evidence.status="topup_confirmed_delivery_unverified";save();await status();return;
+ }
  if(process.env.MODE==="ping"){
   check(current.state===0&&!current.received&&!current.replied,"PING already sent or inconsistent; use status");
   stage("estimate_ping");

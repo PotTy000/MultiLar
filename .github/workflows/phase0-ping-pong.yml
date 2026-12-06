@@ -4,7 +4,7 @@ on:
     inputs:
       action:
         type: choice
-        options: [status, ping, pong]
+        options: [status, ping, pong, recover_check, recover_gas]
         default: status
         required: true
       gas_amount:

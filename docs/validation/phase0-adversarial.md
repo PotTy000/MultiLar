@@ -1,6 +1,6 @@
 # Phase 0 — approved-message adversarial validation
 Date: 2026-12-07 ICT
-Status: fixture sender source added; deployment and execution not run.
+Status: planned approved-message and authorization checks PASS; see final review.
 
 ## Scope and rationale
 Original Ethereum PingPong only sends a valid PING once per business ID; its Stellar peer is fixed. A different sender can test wrong-peer rejection on the original Stellar receiver, but cannot reach the original receiver's payload or business replay guards because peer validation precedes them. Deploy a second Stellar receiver instance from exactly the existing WASM hash c0af31dbf372ba06a8e692b27117b047d2ad1a9d1297b725704086401aeb49f0, trusting the disposable SecurityProbeSender on Sepolia. Do not reconfigure or replace existing endpoints. Fixture has no custody or receipt token logic. Use real Axelar approval, not a mock or fabricated proof.
@@ -23,3 +23,6 @@ Manual workflow .github/workflows/phase0-adversarial.yml and scripts/phase0/adve
 
 ## Admin check recovery (2026-12-07 ICT)
 Run 47703037538 failed positive control: both unsigned enforce simulations returned Auth InvalidAction while recording mode reached BadConfig (#2). Explicit source-account SorobanAuthorizationEntry now binds exact configure invocation for both admin and outsider; the outsider's entry cannot authorize admin. Require admin and record controls to reach #2 and outsider to return Auth error; no submission, signing or relaxed assertion. XDR construction and RPC behavior not runtime verified yet.
+
+## Phase 0 final review (2026-12-07 ICT)
+The planned testnet messaging and security checks passed. See [final evidence](phase0-final.md) for run IDs, transaction identifiers and limitations. Fee reconciliation remains incomplete; Phase 1 design is proposed, implementation remains gated. No production approval.

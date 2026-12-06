@@ -1,5 +1,5 @@
 # Axelar bidirectional ping-pong validation runbook
-Date: 2026-12-06 | Status: BIDIRECTIONAL DELIVERY PASS / SECURITY GATE OPEN
+Date: 2026-12-06 | Status: BIDIRECTIONAL DELIVERY AND PLANNED SECURITY CHECKS PASS / FEE REVIEW OPEN
 
 ## Scope
 Two minimal testnet endpoints only; no collateral, receipt mint, lending or real funds. Manual pong as a separate funded send is sufficient; automatic callback is unnecessary. Use disposable testnet identities, local secret storage, and never commit private keys.
@@ -37,7 +37,7 @@ Proposed payload ABI encoding (uint8 version, uint8 kind, bytes32 correlationId)
 | Testnet endpoints deployed | PASS | run #7 |
 | EVM to Stellar | PASS (manual execution) | run #8 |
 | Stellar to EVM | PASS | run #9 |
-| Wrong-peer and replay checks | PARTIAL PASS | 12/12 deployed RPC simulations; approved adversarial messages pending |
+| Wrong-peer and replay checks | PASS (planned scope) | 12/12 deployed RPC simulations and approved adversarial checks |
 | Gas/recovery checks | PARTIAL PASS | top-up and manual execution; automatic recovery unverified |
 
 No code, runtime RPC calls, transactions, funded identities or deployment evidence produced in this documentation step. Do not claim integration complete.
@@ -50,3 +50,6 @@ Run #8 https://github.com/PotTy000/MultiLar/actions/runs/47700554217: exact gate
 
 ## Deployed security simulation evidence (2026-12-07 ICT)
 Run https://github.com/PotTy000/MultiLar/actions/runs/47701790026: 12/12 named checks PASS (13 conditions including unique PONG event), exact contract errors asserted; state remains 2/true/true. Ethereum PONG execution tx 0x89d33151f21881df87b839a6fba054cb34079028230e14a2a20181b988e8fd89, block 12284550, command 0xe53787c73bfcf610c9f296c3052d2fe766b4aa95638e4a067e5b1c9dc03c8fae, actual execution fee 63504190984 wei. This is live RPC simulation, not submitted negative transactions. No live proof yet of approved wrong-peer, approved malformed payload, distinct approved message with duplicate business ID, or enforced Stellar admin authorization. Original endpoints are immutable and cannot originate arbitrary malformed/duplicate messages; use isolated sender and receiver fixtures without changing the original deployments. Full Phase 0 gate remains open.
+
+## Phase 0 final review (2026-12-07 ICT)
+The planned testnet messaging and security checks passed. See [final evidence](phase0-final.md) for run IDs, transaction identifiers and limitations. Fee reconciliation remains incomplete; Phase 1 design is proposed, implementation remains gated. No production approval.

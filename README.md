@@ -14,7 +14,7 @@ MultiLar is a proposed cross-chain RWA collateral infrastructure built on Stella
 - Receipt granularity (approved): asset-specific receipt tokens, not a pooled multi-asset basket. Exact source-chain and issuer identity mapping remains to be specified.
 - Hackathon delivery principle (approved): Zero Partnership Dependency. The MVP must be demonstrable without third-party partnership approval, private API access, or real third-party capital. See [ADR 003](docs/decisions/003-zero-partnership-dependency.md).
 - MVP collateral category (approved): tokenized stocks / ETFs (Option B). Initial demo uses a clearly labelled team-issued mock Apple-stock-like asset (TEST-AAPL) and its asset-specific receipt (mlAAPL); no real equity backing or issuer integration is claimed. See [ADR 004](docs/decisions/004-mvp-collateral-category.md).
-- MVP messaging route (approved for validation): Ethereum Sepolia to Stellar Testnet and back via Axelar GMP, with Solidity and Soroban Rust endpoints. Live bidirectional messaging passed on testnet; security validation remains open. See [ADR 005](docs/decisions/005-source-chain-messaging.md).
+- MVP messaging route (approved for validation): Ethereum Sepolia to Stellar Testnet and back via Axelar GMP, with Solidity and Soroban Rust endpoints. Live bidirectional messaging passed on testnet; planned security checks passed; fee reconciliation remains open. See [ADR 005](docs/decisions/005-source-chain-messaging.md).
 - Vision: make Stellar a credit hub for cross-chain tokenized assets.
 
 ## Hackathon vs production
@@ -38,12 +38,12 @@ Remote collateral vault, cross-chain verification, receipt-token contract, lendi
 
 ## Status
 
-Product discovery and Phase 0 connectivity prototype. Endpoint source and mock test suites are added; 7 mock unit tests and both endpoint deployments/configuration passed; live bidirectional message delivery passed (manual PING recovery; automatic PONG delivery). No collateral implementation, supported production assets, verified integrations, or mainnet deployment are claimed. Detailed MVP scope beyond the approved delivery principle, production chain/asset eligibility, messaging runtime validation, oracle coverage, liquidation execution, partner pool selection, receipt-token specification, collateral listing and technology stack remain open decisions. Cross-chain RWA lending already has adjacent competitors; novelty of the full workflow has not been conclusively verified.
+Product discovery and Phase 0 connectivity prototype. Endpoint source and mock test suites are added; 7 mock unit tests and both endpoint deployments/configuration passed; live bidirectional message delivery passed (manual PING recovery; automatic PONG delivery). No collateral or lending implementation, supported production assets, or mainnet deployment are claimed. Detailed MVP scope beyond the approved delivery principle, production chain/asset eligibility, messaging runtime validation, oracle coverage, liquidation execution, partner pool selection, receipt-token specification, collateral listing and technology stack remain open decisions. Cross-chain RWA lending already has adjacent competitors; novelty of the full workflow has not been conclusively verified.
 
 See [AGENTS.md](AGENTS.md) for collaboration rules.
 
 ## Phase 0 connectivity prototype
-See [implementation and test instructions](docs/validation/phase0-implementation.md). The [live bidirectional validation gate](docs/validation/axelar-ping-pong.md) remains open.
+See [implementation and test instructions](docs/validation/phase0-implementation.md). The planned connectivity/security checks passed; cost evidence and implementation review remain open. See [Phase 1 design proposal](docs/design/phase1-collateral.md).
 
 ## Deployment evidence and next test (2026-12-07 ICT)
 Run #7 https://github.com/PotTy000/MultiLar/actions/runs/47691987758 succeeded. Ethereum endpoint 0x7474fB32e5bBCb74530Ecc91cDf2C54Be4c54CBc; Stellar endpoint CAN3J7XBTGYWKD72BDIZ7JZXMUNHAH5EIU74QRFIBVE3KYWHJ5QCBXXU. Stellar deployment 1b6d8d09704172857acdaa7411e9a6954a30f214844232ede7f9838366e8f73c; EVM configure 0x9b8953d012a4ac71dd21dd724b32c00745adfee1dbf06ba8c18d6cec0a88c15c; Stellar configure b6e05b93f2dc5ae74e23b06756d73a7a799367ee5d9143bbbab2dd505e14348c. New manual workflow phase0-ping-pong.yml: status first, then ping, then pong after receipt; fixed correlation ID prevents duplicate business sends. Gas estimator testnet endpoint and response parser not runtime verified; fail closed, explicit override only after independent quote. Pending delivery is not PASS. No message sent in this commit; destination execution hashes, fees, security cases and recovery remain open. Do not rerun deployment.
@@ -53,3 +53,6 @@ Run #8 https://github.com/PotTy000/MultiLar/actions/runs/47700554217: exact gate
 
 ## Deployed security simulation evidence (2026-12-07 ICT)
 Run https://github.com/PotTy000/MultiLar/actions/runs/47701790026: 12/12 named checks PASS (13 conditions including unique PONG event), exact contract errors asserted; state remains 2/true/true. Ethereum PONG execution tx 0x89d33151f21881df87b839a6fba054cb34079028230e14a2a20181b988e8fd89, block 12284550, command 0xe53787c73bfcf610c9f296c3052d2fe766b4aa95638e4a067e5b1c9dc03c8fae, actual execution fee 63504190984 wei. This is live RPC simulation, not submitted negative transactions. No live proof yet of approved wrong-peer, approved malformed payload, distinct approved message with duplicate business ID, or enforced Stellar admin authorization. Original endpoints are immutable and cannot originate arbitrary malformed/duplicate messages; use isolated sender and receiver fixtures without changing the original deployments. Full Phase 0 gate remains open.
+
+## Phase 0 final review (2026-12-07 ICT)
+The planned testnet messaging and security checks passed. See [final evidence](docs/validation/phase0-final.md) for run IDs, transaction identifiers and limitations. Fee reconciliation remains incomplete; Phase 1 design is proposed, implementation remains gated. No production approval.

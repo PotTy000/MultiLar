@@ -1,5 +1,8 @@
 # Progress and resume checkpoint
 
+## ACTIVE storage decision checkpoint — 2026-12-07 ICT
+Owner selected Option B, persistent critical state ([ADR 012](../decisions/012-persistent-storage-ttl.md)). Durable instance configuration/counters remain appropriate; temporary storage is restricted to non-authoritative reconstructible data. G06 remains READY for exact keys, TTL targets, restoration, upkeep budgets, authorization and replay/cancel tests. D01/D02/B06 unresolved. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No new code, tests or transactions.
+
 ## ACTIVE oracle and hackathon criteria checkpoint — 2026-12-07 ICT
 Owner selected external oracle pricing (ADR 011), prioritize Reflector subject to verified coverage. [Hackathon criteria](hackathon-criteria.md) records owner screenshot bonus and track prizes, distinguishes separate payments challenge and delegates ecosystem tool selection. G05 updated; G14 READY for meaningful second-tool research; G13 must include G14. Synthetic oracle baseline retained only for isolated deterministic tests. No integrations verified, code changed, signing or transactions. D01/D02/B06 unchanged; RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED.
 

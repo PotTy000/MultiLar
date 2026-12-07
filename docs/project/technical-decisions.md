@@ -8,12 +8,13 @@
 | Stocks/ETFs, mock TEST-AAPL 18 decimals | OWNER APPROVED | [004](../decisions/004-mvp-collateral-category.md) |
 | Sepolia/Stellar Axelar GMP | OWNER APPROVED for MVP validation; testnet delivery verified | [005](../decisions/005-source-chain-messaging.md), [evidence](../validation/phase0-final.md) |
 | Custom receipt, exact one-to-one 18-to-7 normalization | DELEGATED DESIGN; final burn semantics pending D01 | [Collateral contract](../design/e2e-collateral-control.md) |
-| Wire v1, bounded TTL and same-intent recovery | DELEGATED DESIGN; current wire tested, controller runtime unverified | [Wire v1](../design/phase1-wire-v1.md), [contract](../design/e2e-collateral-control.md) |
+| Wire v1 and same-intent recovery | DELEGATED DESIGN; current wire tested, controller runtime unverified | [Wire v1](../design/phase1-wire-v1.md), [contract](../design/e2e-collateral-control.md) |
 | Independent unmodified Blend v2 fixture with team-issued mock assets (Option B) | OWNER APPROVED route; funding/activation unverified | [ADR 006](../decisions/006-isolated-blend-fixture.md), [credit fixture](../design/e2e-credit-fixture.md) |
 | Team-operated funded test liquidator (Option B) | OWNER APPROVED actor model; execution unverified | [ADR 007](../decisions/007-team-test-liquidator.md) |
 | Authenticated one-way vault readiness (Option B) | OWNER APPROVED direction; wire/runtime unverified | [ADR 008](../decisions/008-authenticated-vault-readiness.md) |
 | Bounded retry and authenticated cancellation/refund for never-minted locks | OWNER APPROVED policy; protocol unverified | [ADR 009](../decisions/009-safe-lock-cancellation.md) |
 | Hybrid gas payment (Option C) | OWNER APPROVED responsibility policy; mechanism and limits unverified | [ADR 010](../decisions/010-hybrid-gas-payment.md) |
+| Persistent critical state and TTL restoration (Option B) | OWNER APPROVED policy; exact lifetime/schema and runtime unverified | [ADR 012](../decisions/012-persistent-storage-ttl.md) |
 | External oracle pricing, Reflector preferred | OWNER APPROVED direction; exact feed/provider compatibility unverified | [ADR 011](../decisions/011-external-oracle.md) |
 | Synthetic SEP-40 feed | Isolated deterministic tests only; not external oracle demo evidence | [Credit fixture](../design/e2e-credit-fixture.md) |
 | EIP-1193/Varial wallets, read-only observer and PostgreSQL | DELEGATED DESIGN; no product implementation | [Operations](../design/e2e-operations.md) |

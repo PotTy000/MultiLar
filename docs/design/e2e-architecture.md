@@ -1,6 +1,6 @@
 # MultiLar end-to-end MVP architecture
 
-2026-12-07 ICT. RESEARCH_AND_DESIGN_ONLY. Conditional design. See [validation and gate](e2e-verification.md) for evidence and unresolved exit criteria. This entry point supersedes proposal-era design choices where explicitly identified, subject to ADRs 001–011.
+2026-12-07 ICT. RESEARCH_AND_DESIGN_ONLY. Conditional design. See [validation and gate](e2e-verification.md) for evidence and unresolved exit criteria. This entry point supersedes proposal-era design choices where explicitly identified, subject to ADRs 001–012.
 
 ## Scope and actor model
 
@@ -46,3 +46,6 @@ The vault accepts locks only after authenticated one-way READY activation from t
 
 ## Approved hybrid gas responsibility
 [ADR 010](../decisions/010-hybrid-gas-payment.md): users fund ordinary lock/redeem and user-attributable shortfalls; team funds initialization and conditionally supports MultiLar-attributable recovery within bounded test budgets. Exact cancellation/ACK coverage, attribution and sponsorship mechanism remain G04 design work. The read-only observer does not sign or control backing.
+
+## Approved durable state policy
+[ADR 012](../decisions/012-persistent-storage-ttl.md) requires persistent critical per-key state and durable instance configuration/counters as appropriate, with restoration-aware execution. Never infer unused message identity from unavailable archived state; no temporary terminal cancellation or replay markers. Exact TTL and maintenance design remain G06 work.

@@ -4,7 +4,7 @@
 | ID | Risk | Severity | Mitigation / verification required | Status |
 |---|---|---|---|---|
 | R01 | Gateway trust/finality and delay | High | Exact peer/domain/auth, original-message recovery, no unilateral timeout release; authenticated cancellation only under ADR 009 | Open; Phase 0 partial evidence |
-| R02 | Duplicate mint/release including TTL expiry | Critical | Persistent IDs, restoration, replay tests on asset contracts | Open |
+| R02 | Duplicate mint/release including TTL expiry | Critical | ADR 012 persistent terminal IDs, restoration, fail-closed behavior and replay tests on asset contracts | Open |
 | R03 | Decimal loss, overflow, aggregate backing mismatch | Critical | Exact integer normalization, caps, invariant/property tests | Open |
 | R04 | Unauthorized mint/release, reentrancy | Critical | Restricted controller, no admin drain, atomic accounting, negative tests | Open |
 | R05 | Ordinary burn loses redemption right | High | Standard burn has no EVM recipient; Blend source paths inspected use transfer methods. Preserve claims pending D01 | Open |

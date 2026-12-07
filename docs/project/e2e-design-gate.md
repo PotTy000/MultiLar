@@ -1,12 +1,16 @@
 # Mandatory E2E research and system design gate
 
+## Binding design-only stage boundary (2026-12-08 ICT)
+
+Owner clarification (2026-12-08 ICT): the active stage is strictly research and system design. Design acceptance requires a coherent, sufficiently precise blueprint supported by official documentation, pinned source/ABI and existing verified evidence; resolve actual architecture, interface, security, accounting and compatibility contradictions. No new code (including feasibility harnesses), builds/compilation, contract-execution simulations, local host experiments, live deployment, wallet creation/provisioning, signing, funding, actual gas measurement or E2E execution is required or authorized in this stage. Read-only research of public data and existing artifacts is allowed; do not execute contract simulations as a prerequisite. Symbolic role/contract identifiers, exact parameter schemas, deterministic binding rules, dependency order, fee methodology and explicit assumptions/acceptance criteria are sufficient design artifacts; actual addresses, runtime auth traces, resource limits, fee measurements and live behavior are future implementation/validation prerequisites. Record them with owner/role, timing, pass/fail criteria and consequences; do not claim runtime verification or silently relax security. A genuine unresolved design contradiction still blocks design closure; absence of future execution evidence alone does not. Preserve all approved product/trust boundaries and existing evidence. Technical Design Gate PASS stops design work; implementation requires a separate explicit owner request, and actual E2E validation is a separate later gate.
+
 ## Current gate disposition — D05
 
 Effective 2026-12-08 ICT. Technical Design Gate **NOT PASSED**. Mode RESEARCH_AND_DESIGN_ONLY. [D05 qualification](../design/e2e-credit-fixture.md#d05-observed-prices-and-selected-fixture--2026-12-08-ict) closes B08 at the design level. Both approved reference candidates have fresh observed Mainnet frames. TEST-USTRY/mlUSTRY is selected for the isolated mock fixture. The selected adapter and role-separated writer designs are reviewed, and pinned auction math supports a timelocked fixture scenario.
 
 ## Latest design review
 
-The [criterion review](../design/e2e-verification.md#d05-selected-route-review--2026-12-08-ict) identifies B06 as the remaining required root: exact combined initializer, role identifiers and fee/authorization feasibility for the selected manifest. [Manifest preflight](../design/e2e-credit-fixture.md#selected-manifest-inputs-and-remaining-feasibility) defines the exact evidence. The [canonical architecture](../design/e2e-architecture.md), [active registry](e2e-gap-worklist.md), and [progress checkpoint](progress.md) link interfaces, observed evidence and still-blocked tasks. Publication status D02 and bonus G14.b are independent of technical PASS. Separate implementation authorization still applies.
+The prior [criterion review](../design/e2e-verification.md#d05-selected-route-review--2026-12-08-ict) identified B06. Its runtime portion is now deferred to implementation validation; complete the selected fixture design specification and dependent reviews under the new stage boundary. [Manifest preflight](../design/e2e-credit-fixture.md#selected-manifest-inputs-and-remaining-feasibility) defines the exact evidence. The [canonical architecture](../design/e2e-architecture.md), [active registry](e2e-gap-worklist.md), and [progress checkpoint](progress.md) link interfaces, observed evidence and still-blocked tasks. Publication status D02 and bonus G14.b are independent of technical PASS. Separate implementation authorization still applies.
 
 ## Continuous execution
 The sole execution/dispatch/termination authority is the [Work controller](autonomous-rd.md#chatgpt-work--dependency-driven-execution-controller-2026-12-07-ict). The following describes required deliverables, not a second scheduler.
@@ -30,13 +34,13 @@ Use existing detailed documents where appropriate; create a canonical docs/desig
 |---|---|
 | Product/business | Actors, normal lifecycle, partial amounts, transfers, liquidation, capital model, assumptions, demo vs production, user journeys |
 | Ethereum | Mock token, vault, exact amount normalization, asset identity, lock/release, peer binding, auth, events, limits and deployment |
-| Messaging | Axelar chain identities, wire format, gateway verification, finality, gas, retries, replay, asynchronous recovery and transaction evidence |
+| Messaging | Axelar chain identities, wire format, gateway verification, finality, gas, retries, replay, asynchronous recovery and transaction evidence requirements |
 | Stellar | Receipt/controller interfaces, SEP-41/SAC compatibility, mint/burn/redeem rights, storage/TTL, auth and invariant accounting |
 | Lending | Compare protocols, exact pinned reserve/pool/backstop/factory calls, collateral token behavior, oracle listing, funding, stablecoin, supply/borrow/repay/withdraw, actual liquidation/debt assumptions; no custom production pool |
-| Oracle and liquidation | Actual Mainnet feed coverage, exact issuer/NAV/FX mapping, trusted Testnet publisher disclosure and least privilege, precision/freshness/replay/key recovery, risk parameters, actual auction/settlement semantics, funded liquidator, receipt ownership and redemption |
+| Oracle and liquidation | Actual Mainnet feed coverage, exact issuer/NAV/FX mapping, trusted Testnet publisher disclosure and least privilege, precision/freshness/replay/key recovery, risk parameters, actual auction/settlement semantics, liquidator funding plan, receipt ownership and redemption |
 | Backend/operations | Justified minimal indexer/API/DB/SDK, schema, state transitions, retries/idempotency, reconciliation, monitoring, secrets and no unauthorized custody |
 | Frontend | Wallet/network/identity mapping, transaction construction/signing, UI routes and states, errors/recovery, lending/repay/redeem/liquidation visibility |
-| Infrastructure | Pinned stack, deployment/config sequence, testnet identities, funding, CI, security, reproducibility, licenses and hackathon eligibility |
+| Infrastructure | Pinned stack, deployment/config sequence, symbolic identities and binding rules, funding plan, CI design, security, reproducibility, licenses and hackathon eligibility |
 | Validation | Requirements-to-interface-to-test traceability; local, simulation and real testnet acceptance criteria; negative and cross-component tests |
 
 ## Gate checklist
@@ -47,12 +51,12 @@ All criteria must have concrete linked evidence, not merely file existence. Mark
 - Exact interfaces/data contracts and dependencies are reconciled across boundaries: identifiers, amounts, decimals, auth, events, timestamps, state and error semantics.
 - Lending/oracle/receipt/liquidation compatibility established at appropriate design evidence level; distinguish source review, read-only live checks and actual integration tests; no unverified capability presented as proved.
 - Security/trust model, accounting invariants, replay/TTL/recovery, operational and test-fund prerequisites reviewed.
-- All material decisions necessary for a finalized design resolved; no critical unresolved compatibility, safety or implementation-blocking evidence gaps.
+- All material decisions necessary for a finalized design resolved; no critical unresolved design-level compatibility or safety contradictions; implementation/runtime evidence requirements are separately tracked.
 - Existing token/vault/wire code assessed against the complete blueprint; list retain/change/retest decisions, no silent architectural lock-in.
 - Implementation plan and E2E test matrix are derived from the complete design; actual product integration remains unverified until executed.
 
 ## Implementation restriction
-While mode is RESEARCH_AND_DESIGN_ONLY, do not add/extend product contracts, backend or frontend, deploy new product contracts or submit new asset transactions. Preserve existing code, CI and evidence. Read-only checks and isolated minimal feasibility experiments are allowed only when necessary to answer a concrete design question, safe, labelled and separate from product implementation; no unauthorized funding/signing or repeat of completed Phase 0. Record experiment scope/evidence. Do not use the exception to build the product incrementally.
+While mode is RESEARCH_AND_DESIGN_ONLY, do not add/extend product contracts, backend or frontend, deploy new product contracts or submit new asset transactions. Preserve existing code, CI and evidence. Read-only document/source/ABI and public-data research is allowed. New code, compilation, execution simulations and isolated host experiments are deferred; do not use an earlier feasibility exception to bypass this owner clarification. Preserve existing experiment evidence as historical evidence.
 Even after gate PASS, stop and report the completed blueprint. Start implementation only on a separate explicit owner execution request, with gate PASS and existing material/evidence gates intact. No additional routine owner approval required during research/design. This mode supersedes older instructions to implement dependency-ready packages now.
 
 ## Hackathon tool review extension

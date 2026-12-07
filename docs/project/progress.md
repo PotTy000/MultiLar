@@ -1,6 +1,10 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — D05 source, writer and selected fixture design (2026-12-08 ICT)
+## Current checkpoint — strict design-only stage boundary (2026-12-08 ICT)
+
+Mode RESEARCH_AND_DESIGN_ONLY. Baseline e8f775d976ebbe4a2e39be0ef3696a385a15d3f0. Technical Design Gate NOT PASSED. Owner clarified no new code, compile, simulation, deployment, actual IDs/fees or runtime testing at design stage. B06 actual runtime validation deferred, not closed as verified. RD12 and RD12.b READY for remaining design-level fixture specification; then G07.b, G12.b, G13.b, RD14.b. Registry counts: 47 DONE, 9 BLOCKED_EXTERNAL (including optional G14.b), 1 BLOCKED_OWNER (RD13.b release only), 2 READY, 0 IN_PROGRESS, 59 total. Dependent BLOCKED_EXTERNAL rows denote pending design prerequisites, not an actual unavailable external resource. Reclassify on dependency closure. No new simulation/code or gate assessment executed in this policy update. Previous checkpoint and termination ledger below are historical. See [design handoff](../design/e2e-credit-fixture.md#design-only-fixture-handoff) and D06.
+
+## Historical checkpoint — D05 source, writer and selected fixture design (2026-12-08 ICT)
 
 Mode RESEARCH_AND_DESIGN_ONLY. Baseline `5da82015129c4db5ab6ce93538cf21b700f077d2`. Technical Design Gate **NOT PASSED**. [Registry](e2e-gap-worklist.md) is authoritative. Stellar Raven resolved Reflector and Etherfuse; public unsigned Mainnet RPC verified two advancing matched CETES, USTRY and USDC/USD frames. Chose TEST-USTRY/mlUSTRY and documented exact SEP-40 price path, isolated publisher and guardian, trust limits and auction/bridge accounting. G05/G05.b, G11/G11.a, G02/G02.b and independent G12.c are complete at the stated evidence level. B08 closed at design level. [Price and ABI](../design/e2e-credit-fixture.md#d05-observed-prices-and-selected-fixture--2026-12-08-ict) · [Operations](../design/e2e-operations.md#d05-isolated-oracle-relayer-operations) · [Gate review](../design/e2e-verification.md#d05-selected-route-review--2026-12-08-ict).
 

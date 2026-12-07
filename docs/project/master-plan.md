@@ -1,4 +1,8 @@
 # E2E master plan
+
+## Stage separation (owner clarification)
+
+1. DESIGN: final architecture/specification, compatibility/security source review and implementation/acceptance plans. 2. IMPLEMENTATION: separately authorized code, compile, local/unsigned simulations, deployment preflight, actual IDs and fees, and Testnet deployment. 3. E2E VALIDATION: execute normal/liquidation/failure paths and reconcile actual evidence. No automatic transition. B06 runtime checks are in stage 2/3, not stage 1.
 2026-12-07 ICT. Execution policy: [autonomous R&D](autonomous-rd.md). Current checkpoint: [progress](progress.md).
 
 ## Active stage: continuous full-system research and design

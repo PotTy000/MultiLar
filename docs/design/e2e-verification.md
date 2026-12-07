@@ -1,5 +1,9 @@
 # E2E design review, evidence and continuation
 
+## Current design-only review boundary (2026-12-08 ICT)
+
+Prior D05 review remains evidence; its BLOCKED runtime criteria are historical stage classification. Reassess each criterion using source/ABI, coherent symbolic manifest and explicit future acceptance. B06 actual initializer/auth/fee/identity and V2.d/V3.c/V4.c/V6.c execution are deferred under the [binding stage boundary](../project/e2e-design-gate.md). RD12.b READY; final design review not yet performed. Do not automatically PASS the gate.
+
 ## Current D05 review (2026-12-08 ICT)
 
 The [selected route review](#d05-selected-route-review--2026-12-08-ict) records observed prices, closed D05 design decisions, exact remaining fixture feasibility and the updated V2/V3/V4/V6 acceptance. Previous gate results and alternative oracle exercises are historical. Technical Design Gate NOT PASSED (B06).

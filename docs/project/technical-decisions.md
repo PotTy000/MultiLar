@@ -14,6 +14,7 @@
 | Authenticated one-way vault readiness (Option B) | OWNER APPROVED direction; wire/runtime unverified | [ADR 008](../decisions/008-authenticated-vault-readiness.md) |
 | Bounded retry and authenticated cancellation/refund for never-minted locks | OWNER APPROVED policy; protocol unverified | [ADR 009](../decisions/009-safe-lock-cancellation.md) |
 | Hybrid gas payment (Option C) | OWNER APPROVED responsibility policy; mechanism and limits unverified | [ADR 010](../decisions/010-hybrid-gas-payment.md) |
+| Sequential deployment and authenticated one-time binding (Option A) | OWNER APPROVED strategy; exact runbook and runtime unverified | [ADR 013](../decisions/013-sequential-deployment.md) |
 | Persistent critical state and TTL restoration (Option B) | OWNER APPROVED policy; exact lifetime/schema and runtime unverified | [ADR 012](../decisions/012-persistent-storage-ttl.md) |
 | External oracle pricing, Reflector preferred | OWNER APPROVED direction; exact feed/provider compatibility unverified | [ADR 011](../decisions/011-external-oracle.md) |
 | Synthetic SEP-40 feed | Isolated deterministic tests only; not external oracle demo evidence | [Credit fixture](../design/e2e-credit-fixture.md) |

@@ -31,6 +31,8 @@ This repository is the canonical source of truth for MultiLar. The human owner r
 
 ## Initial design status
 
+- ADR 013 selects sequential MultiLar deployment, authenticated one-time binding and verified READY activation. Preserve immutable routes and resume from finalized evidence; no blind redeployment. Upstream-required deterministic bootstrap remains permitted.
+
 - ADR 012 selects persistent storage for critical per-key asset/security state and durable instance storage where suitable; no temporary replay or cancellation records. Restore archived entries safely, fail closed when unavailable, and preserve terminal states. Exact TTL upkeep and tests remain delegated.
 
 - ADR 010 selects hybrid gas payment: user-funded ordinary operations and user-attributable gas shortfalls, bounded team sponsorship for MultiLar-attributable recovery and team-funded infrastructure setup. Detailed fee attribution, cancellation coverage and budgets remain open; no custody override or real spend authorization.

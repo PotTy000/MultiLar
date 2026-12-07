@@ -1,6 +1,6 @@
 # MultiLar end-to-end MVP architecture
 
-2026-12-07 ICT. RESEARCH_AND_DESIGN_ONLY. Conditional design. See [validation and gate](e2e-verification.md) for evidence and unresolved exit criteria. This entry point supersedes proposal-era design choices where explicitly identified, subject to ADRs 001–012.
+2026-12-07 ICT. RESEARCH_AND_DESIGN_ONLY. Conditional design. See [validation and gate](e2e-verification.md) for evidence and unresolved exit criteria. This entry point supersedes proposal-era design choices where explicitly identified, subject to ADRs 001–013.
 
 ## Scope and actor model
 
@@ -49,3 +49,6 @@ The vault accepts locks only after authenticated one-way READY activation from t
 
 ## Approved durable state policy
 [ADR 012](../decisions/012-persistent-storage-ttl.md) requires persistent critical per-key state and durable instance configuration/counters as appropriate, with restoration-aware execution. Never infer unused message identity from unavailable archived state; no temporary terminal cancellation or replay markers. Exact TTL and maintenance design remain G06 work.
+
+## Approved deployment strategy
+[ADR 013](../decisions/013-sequential-deployment.md) selects sequential MultiLar deployment, authenticated one-time binding, then verified READY. Upstream-required deterministic bootstrap remains permitted. Collateral readiness and lending readiness are separate. G07 must finalize the dependency DAG and immutable manifest; no deployment performed.

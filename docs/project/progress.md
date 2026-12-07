@@ -1,5 +1,8 @@
 # Progress and resume checkpoint
 
+## ACTIVE deployment decision checkpoint — 2026-12-07 ICT
+Owner selected Option A, sequential MultiLar deployment and authenticated one-time binding ([ADR 013](../decisions/013-sequential-deployment.md)). ADR 008 READY remains mandatory; upstream-required deterministic bootstrap is permitted. G07 remains READY for exact DAG, manifest, stage checks and recovery. D01/D02/B06 unresolved. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No new code, deployment, tests or transactions.
+
 ## ACTIVE storage decision checkpoint — 2026-12-07 ICT
 Owner selected Option B, persistent critical state ([ADR 012](../decisions/012-persistent-storage-ttl.md)). Durable instance configuration/counters remain appropriate; temporary storage is restricted to non-authoritative reconstructible data. G06 remains READY for exact keys, TTL targets, restoration, upkeep budgets, authorization and replay/cancel tests. D01/D02/B06 unresolved. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No new code, tests or transactions.
 

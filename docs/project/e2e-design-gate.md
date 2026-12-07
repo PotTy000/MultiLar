@@ -53,3 +53,6 @@ Even after gate PASS, stop and report the completed blueprint. Start implementat
 
 ## Hackathon tool review extension
 Evaluate G14 alongside G01–G13 and RD01–RD14. External oracle ADR 011 and the [hackathon criteria](hackathon-criteria.md) require meaningful tool feasibility review and evidence planning; two listed categories earn a bonus, not mandatory eligibility. Do not sacrifice core security or misrepresent a mock as a live integration.
+
+## Autonomous decision enforcement (owner clarification)
+Apply the autonomous-by-default classification in autonomous-rd.md. Routine and significant in-scope technical decisions are chosen and recorded without approval gates; REVIEW_ONLY never blocks continuation. Escalate only actual authority-boundary changes with isolated dependencies. Reassess D01 under the rights-preserving delegated interface rule; do not waive compatibility evidence or approve rights changes. D02 still requires explicit publication authorization. Neither a review-only decision nor a completed phase is a valid termination condition. Preserve the design gate, execution mode and separate implementation authorization.

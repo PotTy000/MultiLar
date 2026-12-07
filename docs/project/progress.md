@@ -1,5 +1,8 @@
 # Progress and resume checkpoint
 
+## ACTIVE autonomy clarification checkpoint — 2026-12-07 ICT
+Owner explicitly requests autonomous technical decisions without repeated A/B approval questions. Updated classification and escalation filters in AGENTS.md, autonomous-rd.md, backlog, gate, worklist and decision index: choose and document in-scope technical decisions, REVIEW_ONLY is non-blocking, escalate only actual authority-boundary changes, isolate blocked actions. Reassess D01's rights-preserving interface on compatibility evidence; D02 publication remains pending and B06 feasibility open. Continue G01–G14 and RD inventory, including G09–G12/G14 without routine owner review. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED; no new technical feasibility or runtime evidence and no implementation authorized.
+
 ## ACTIVE reconciliation decision checkpoint — 2026-12-07 ICT
 Owner selected Option B, read-only cross-chain backend indexer and PostgreSQL ([ADR 014](../decisions/014-read-only-cross-chain-indexer.md)). G08/G09 remain READY for exact reconciliation, state transitions, ingestion/checkpoint recovery, schema and API; G10–G12 dependent design continues. Chain state is authoritative, never database custody. D01/D02/B06 unresolved. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No new code, tests or transactions.
 

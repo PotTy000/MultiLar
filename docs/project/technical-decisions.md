@@ -28,3 +28,6 @@ For future delegated decisions record date, alternatives, choice, rationale, pin
 - [Phase 0 receipt evidence](../validation/phase0-receipts.md) closes ADR 005's original testnet evidence gate.
 - [Collateral wire v1](../design/phase1-wire-v1.md) and the Sepolia vault use a fixed demo cap, exact precision conversion and immutable deployment identity. Solidity and Rust matched the same wire vectors.
 - [Receipt/Blend compatibility](../research/receipt-lending-compatibility.md) is source-level evidence. Ordinary burn policy D01 remains pending.
+
+## Retrospective review convention
+Owner clarification 2026-12-07 ICT: significant authorized technical choices may be tagged REVIEW_ONLY with selected option, rationale, evidence, trade-offs and remaining verification. These are not approval requests and never block work. Only concrete decisions outside delegated authority go to decision-backlog.md. Existing owner-approved ADRs remain binding; do not reopen them without a material reason.

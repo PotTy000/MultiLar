@@ -63,6 +63,11 @@ Owner approved 18 decimals for TEST-AAPL ERC-20. Do not force source assets to m
 ## Autonomous delegation (2026-12-07 ICT)
 The owner explicitly delegates routine technical design, research, implementation and testing and requests all designs/questions be recorded in the repository. This supersedes prior routine owner-review requirements in historical design documents, not material approval boundaries or evidence gates such as ADR 005. Start at [project control center](docs/project/README.md). Maintain the backlog and checkpoint each work package. Do not claim background execution or fabricate verification.
 
+## Autonomous by default — owner clarification
+
+- The owner explicitly delegates technical trade-offs, including architecture, security engineering within approved rights, storage, deployment, integration, database, API, frontend, infrastructure and tests. Research, choose, document, continue; do not ask routine A/B questions or stop for review. Follow the [decision classification and escalation rules](docs/project/autonomous-rd.md#autonomous-by-default--owner-clarification-2026-12-07-ict).
+- Record significant authorized technical choices for retrospective review in the decision index/design docs; review-only is non-blocking. Queue only concrete decisions outside approved authority in the owner backlog, block only affected actions, and continue independent work. Preserve all approved ADRs and execution restrictions.
+
 ## Continuous research and design
 
 - Active continuation inventory: [E2E design gap worklist](docs/project/e2e-gap-worklist.md). Baseline RD completion does not close detailed gaps. Before stopping, reconcile both inventories, newly discovered gaps and the termination ledger; continue any feasible independent subset.

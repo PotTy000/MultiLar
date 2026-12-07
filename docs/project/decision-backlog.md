@@ -1,6 +1,9 @@
 # Product Owner decision backlog
 2026-12-07 ICT. This is the only consolidated queue for actual material approval requests. Do not create approval requests for routine engineering. Queue material questions with dependency IDs, then continue independent research/design; stop only when no feasible task remains, complete design, or actual limits. See e2e-design-gate.md.
 
+## Escalation filter (owner clarification, 2026-12-07 ICT)
+Only concrete decisions outside approved authority belong here. A routine or significant in-scope technical choice is delegated; retrospective review belongs in technical-decisions.md and is never blocking. Every new approval request must identify the exact product/rights/custody/cost/publication boundary affected, explain why an in-scope solution is inadequate, and isolate dependent actions. Reassess existing entries: D01's rights-preserving restricted MVP interface can be finalized by delegated engineering if compatibility is established; any actual change to holder rights remains pending owner authorization. D02 publication authorization remains pending. Do not treat these entries as a reason to stop independent work.
+
 ## Pending
 ### D01 — Ordinary receipt burn / Phase 1 / PENDING (2026-12-07 ICT)
 

@@ -54,7 +54,7 @@ The following design supersedes the sampled public-pool estimate and older fixtu
 
 ### Source-to-release manifest
 
-On 2026-12-07 downloaded the six unmodified official release Wasms and their corresponding bundled Wasms at blend-utils b05242d. Validated Wasm headers and SHA-256; all six pairs match. Use the official release bytes, never a moving default branch. This establishes public release/source identity and repository provenance; there was no independent byte-identical rebuild.
+On 2026-12-07 downloaded the six unmodified official release Wasms and their corresponding bundled Wasms at blend-utils b05242d. Validated Wasm headers and SHA-256; all six pairs match. Use the official release bytes, never a moving default branch. This establishes public release/source identity and repository provenance; there was no independent byte-identical rebuild. Parsed the six release-identical Wasms with Stellar SDK 14.4.2 contract.Spec.fromWasm: Blend constructor/deploy and reserve/submit/auction signatures, backstop constructor field order and deposit/pool_data, Comet factory and Comet init signatures and emitter initializer all match the selected source. Backstop constructor argument order is LP token, emitter, BLND, USDC, factory, drop_list. This checks ABI, not initializer execution.
 
 | Artifact | Official release / source | SHA-256 |
 |---|---|---|

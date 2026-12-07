@@ -49,3 +49,6 @@ Read Ethereum by bounded finalized eth_getLogs and receipts. Read Stellar getEve
 2. Build/review and pin contracts and ABI using CI. Establish Stellar controller and receipt, EVM mock token and vault, verify one-time binding on both sides and exact domain byte vectors. Withhold test asset distribution until outbound and inbound setup verification.
 3. Demonstrate a separate collateral round trip, including transfer/partial redemption and historical evidence retention; provision pinned Blend fixture, synthetic oracle and role inventory including backstop and lender/maker funding. Set and verify reserves and active state. If test funds unavailable keep fixture blocked.
 4. Publish test build and start read-only observer from exact deployment ledgers, complete normal and liquidation runs, export public transaction hashes and non-secret manifest, validate restart/recovery. Prepare reproducible demo and evidence bundle; external repo publication requires D02 approval.
+
+## Approved cancellation policy extension
+ADR 009 requires a separate cancellation-requested, destination-cancelled, refund-final/reconciled lifecycle for never-minted locks. UI distinguishes eligibility to request cancellation from confirmed refund; observers do not authorize refund. G08/G09/G10 must finalize exact projection and API fields; no fixed refund SLA.

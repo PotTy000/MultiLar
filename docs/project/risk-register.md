@@ -3,7 +3,7 @@
 
 | ID | Risk | Severity | Mitigation / verification required | Status |
 |---|---|---|---|---|
-| R01 | Gateway trust/finality and delay | High | Exact peer/domain/auth, original-message recovery, no timeout release | Open; Phase 0 partial evidence |
+| R01 | Gateway trust/finality and delay | High | Exact peer/domain/auth, original-message recovery, no unilateral timeout release; authenticated cancellation only under ADR 009 | Open; Phase 0 partial evidence |
 | R02 | Duplicate mint/release including TTL expiry | Critical | Persistent IDs, restoration, replay tests on asset contracts | Open |
 | R03 | Decimal loss, overflow, aggregate backing mismatch | Critical | Exact integer normalization, caps, invariant/property tests | Open |
 | R04 | Unauthorized mint/release, reentrancy | Critical | Restricted controller, no admin drain, atomic accounting, negative tests | Open |
@@ -19,3 +19,5 @@
 | R14 | Data gaps from Stellar RPC retention or testnet resets | High | Persist checkpoints, archive/backfill, isolate deployments by epoch, halt false completion | Open |
 | R15 | Early lock before controller binding | High | ADR 008 requires authenticated one-way READY gate; withhold distribution until verified; exact wire and tests pending | Open |
 | R16 | Public submission exposes private history or mismatches license | High | D02 sanitized release decision, source and notices, eligibility and history review | Open |
+
+ADR 009 adds a critical mint/cancel race and late-message risk; persistent mutually exclusive terminal states, authenticated ACK and one-time depositor refund must be verified. Risk remains OPEN.

@@ -1,5 +1,8 @@
 # Progress and resume checkpoint
 
+## ACTIVE recovery decision checkpoint — 2026-12-07 ICT
+Owner approved bounded retry followed by safe cancellation and refund for never-minted locks ([ADR 009](../decisions/009-safe-lock-cancellation.md)). No unilateral timeout refund; no additional bridge. Exact timeout, wire, fees, race handling, storage and accounting remain open. G03/G04/G06/G07/G08/G12 continue; D01/D02/B06 unchanged. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No new code, tests or transactions.
+
 ## ACTIVE readiness decision checkpoint — 2026-12-07 ICT
 Owner selected Option B authenticated one-way vault readiness ([ADR 008](../decisions/008-authenticated-vault-readiness.md)). G03 remains READY for exact wire, authorization/state and compatibility design; R15 remains open pending verification. ADR 006/007 unchanged; D01/D02/B06 unresolved. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No code or runtime changes. Prior checkpoints are historical.
 

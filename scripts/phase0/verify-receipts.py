@@ -11,10 +11,13 @@ EVM_TRANSACTIONS = {
     "ping_send": "0x4a0615c1d186a5f2217de480df77ef99675cc7ffcd7116383467579e4a8bafd5",
     "ping_top_up": "0x6e6b220c94d26463b2895d712e0ea19350c7602e83e5b7a00b84d489e5bf1e7a",
     "pong_execute": "0x89d33151f21881df87b839a6fba054cb34079028230e14a2a20181b988e8fd89",
+    "fixture_ping_send": "0x4ae6f40318bf477a0e3863a663596c6ad89ed429db643dc73172c6eea28d0439",
 }
 STELLAR_TRANSACTIONS = {
     "ping_execute": "3e13e9b9b3581676e6fc73b647a4a541fefcbc102d0468573a471785ef1fb06f",
     "pong_send": "d01c00ebbd49cabea1048f008cb2ea31553468a7037526b4bbcae8bc88814ef7",
+    "fixture_ping_approve": "a5f07c9f850a10057a70f4888bcff1301251452d56c8d75d72c05fc0d3e8e0ed",
+    "fixture_ping_execute": "ce32ca30cb2abdfa4edaf52fcf0713f234bbb814336c3b2de5f2b7edcf43806b",
 }
 
 
@@ -93,6 +96,7 @@ def main():
         "observed_chain_timestamp_deltas_seconds": {
             "ping": elapsed(receipts["ping_send"], receipts["ping_execute"]),
             "pong": elapsed(receipts["pong_send"], receipts["pong_execute"]),
+            "fixture_ping": elapsed(receipts["fixture_ping_send"], receipts["fixture_ping_execute"]),
         },
     }, indent=2))
 

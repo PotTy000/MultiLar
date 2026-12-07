@@ -30,6 +30,7 @@ Status: PASS for testnet connectivity and planned PoC security checks; original 
 - Positive fixture source: 0x4ae6f40318bf477a0e3863a663596c6ad89ed429db643dc73172c6eea28d0439
 - Malformed source: 0x1be2ac7c7fb77dc1ddaf5bc7ba2e1e5c11017bd2ae9ef5e00782167ea90cc91a
 - Replay source: 0x3d048413482a37e9f4cd2d25855331d53e1c60f7d96258f2b9a29ef178fd11c0
+- Positive fixture Stellar approval: a5f07c9f850a10057a70f4888bcff1301251452d56c8d75d72c05fc0d3e8e0ed; execution: ce32ca30cb2abdfa4edaf52fcf0713f234bbb814336c3b2de5f2b7edcf43806b. See [receipt evidence](phase0-receipts.md).
 - Positive and replay message IDs differ (each source tx + "-3"), identical payload hash 0xd007e22b137d13ace36ae634ff7496534f8954c555a2415c02878a5a73abf9c0.
 
 ## Costs and limitations (original review)

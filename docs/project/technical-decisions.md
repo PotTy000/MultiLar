@@ -12,3 +12,9 @@
 | Testnet lending protocol, oracle and liquidation adapter | Research candidates only | [lending research](../research/lending-pool-integration.md) |
 
 For future delegated decisions record date, alternatives, choice, rationale, pinned sources, E2E compatibility, risks, acceptance tests and implementation/verification status. Material owner decisions go to backlog, not this table as accepted.
+
+## Implemented testnet decisions (2026-12-07 ICT)
+
+- [Phase 0 receipt evidence](../validation/phase0-receipts.md) closes ADR 005's original testnet evidence gate.
+- [Collateral wire v1](../design/phase1-wire-v1.md) and the Sepolia vault use a fixed demo cap, exact precision conversion and immutable deployment identity. Solidity and Rust matched the same wire vectors.
+- [Receipt/Blend compatibility](../research/receipt-lending-compatibility.md) is source-level evidence. Ordinary burn policy D01 remains pending.

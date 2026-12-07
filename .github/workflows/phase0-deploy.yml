@@ -47,6 +47,7 @@ jobs:
             contracts/stellar/ping-pong/target/wasm32v1-none/release/multilar_ping_pong.wasm
           if-no-files-found: error
   testnet:
+    if: github.ref == 'refs/heads/main'
     needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 15

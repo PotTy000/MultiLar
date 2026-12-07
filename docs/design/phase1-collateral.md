@@ -42,3 +42,7 @@ Routine technical choices are delegated under [autonomous R&D](../project/autono
 
 ## Source token implementation (2026-12-07 ICT)
 The [Phase 0 gate](../validation/phase0-receipts.md) passed. `product/evm` now implements TEST-AAPL with OpenZeppelin Contracts v5.4.0 at `c64a1ed`, 18 decimals and a fixed initial allocation of 100,000 mock units to a constructor-specified test distributor. The artifact compiled and passed local tests; it is not deployed. Remaining contract components are still under design. The [pinned compatibility review](../research/receipt-lending-compatibility.md) and [D01](../project/decision-backlog.md) refine the earlier ordinary-burn proposal. No ordinary burn forfeiture is approved.
+
+## Wire and vault implementation checkpoint (2026-12-07 ICT)
+
+[Wire v1](phase1-wire-v1.md) fixes testnet deployment identity, the 7-decimal normalized scale, supply cap, binary message layouts, business nonces and recovery constraints for the single test asset. `product/evm/src/CollateralVault.sol` implements and locally tests the Sepolia side with mock Axelar; the Rust wire library builds for the Stellar WASM target and passes shared vectors. This supersedes the earlier tentative schema, precision and source-vault design where they differ. Controller authorization, persistent replay entries, deployed receipt behavior, deployment preflight and live messaging are still required.

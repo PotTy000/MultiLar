@@ -17,10 +17,10 @@ The 32-byte domain is SHA-256 over the following concatenation, with exact byte 
 3. Source token then vault address, 20 raw bytes each.
 4. SHA-256 of exact UTF-8 Axelar Stellar chain label, then SHA-256 of exact 56-character uppercase Stellar controller StrKey.
 
-Verify the live current Stellar Testnet Axelar alias and the controller StrKey against the deployed account before configuration. Stellar must also validate the exact authorized Sepolia chain alias and vault address from the gateway, comparing normalized 20-byte EVM addresses. Bind all configuration before accepting any mint. A Stellar testnet reset requires a new test deployment and domain. Do not reuse endpoints across epochs.
+Verify the live current Stellar Testnet Axelar alias and the controller StrKey against the deployed account before configuration. Stellar must also validate the exact authorized Sepolia chain alias and vault address from the gateway, comparing normalized 20-byte EVM addresses. Bind all configuration before accepting any mint. A Stellar testnet reset requires a new test deployment and domain. Do not reuse old contract identities across replacement deployments.
 
 ## Approved readiness extension (not implemented)
-[ADR 008](../decisions/008-authenticated-vault-readiness.md) requires an authenticated READY control message from the fully bound Stellar controller before the vault accepts LOCK. G03 must finalize its exact encoding and compatibility with existing v1 messages. The following LOCK/RELEASE layout and test vectors remain unchanged historical feasibility evidence; they do not yet specify READY.
+[ADR 008](../decisions/008-authenticated-vault-readiness.md) requires an authenticated READY control message from the fully bound Stellar controller before the vault accepts LOCK. G03 finalized exact encoding and compatibility in the [canonical control-plane specification](e2e-collateral-control.md#detailed-v1-control-plane-specification--2026-12-07-ict). The following LOCK/RELEASE layout and test vectors remain unchanged historical feasibility evidence; they do not yet specify READY.
 
 ## Binary messages
 
@@ -41,9 +41,9 @@ LOCK length 87; RELEASE length 74. LOCK rejects all-zero raw address and unknown
 
 ## State and recovery
 
-A LOCK atomically debits exact tokens, allocates a nonce, increments accounted backing, pays the funded Axelar gas service and submits the call. An approved RELEASE atomically consumes its business nonce, decrements accounted backing and transfers the exact source amount to the specified holder destination. Gateway validation and business validation must both pass; all effects roll back on transfer or transport failure. There is no admin mint, unlock, force release or surplus recovery. Direct deposits are excluded from accounted backing. No unilateral timeout refund or replacement lock intent for a delayed message. ADR 009 requires a separately specified authenticated cancellation/acknowledgment extension; current LOCK/RELEASE vectors remain historical evidence. Recover the existing message after checking exact source, approval, payload and destination state.
+A LOCK atomically debits exact tokens, allocates a nonce, increments accounted backing, pays the funded Axelar gas service and submits the call. An approved RELEASE atomically consumes its business nonce, decrements accounted backing and transfers the exact source amount to the specified holder destination. Gateway validation and business validation must both pass; all effects roll back on transfer or transport failure. There is no admin mint, unlock, force release or surplus recovery. Direct deposits are excluded from accounted backing. No unilateral timeout refund or replacement lock intent for a delayed message. ADR 009 uses the authenticated CANCEL/CANCEL_ACK extension specified in the canonical control-plane design; current LOCK/RELEASE vectors remain historical evidence. Recover the existing message after checking exact source, approval, payload and destination state.
 
-The Stellar implementation must preserve persistent replay data across archival, use bounded TTL extension/restoration, test enforced holder/controller authorization and emit reconciliable operation IDs. Receipt burn/claim accounting and exhaustion/deployment preflight remain blocking Stellar work. Confirm both languages against the same golden vectors before any cross-chain deployment.
+The Stellar implementation must preserve persistent replay data across archival, use bounded TTL extension/restoration, test enforced holder/controller authorization and emit reconciliable operation IDs. Restricted ordinary burn and exact accounting are specified; exhaustion/deployment preflight remains future runtime validation. Confirm both languages against the same golden vectors before any cross-chain deployment.
 
 ## Golden vectors
 

@@ -42,6 +42,42 @@ This file is the sole authoritative task-status register for both RD and G IDs. 
 
 READY on a parent with prerequisites is an aggregate hint only. Before dispatch, create stable child IDs (e.g. G02.a) in this same registry with scope, hard dependencies, acceptance evidence, status and next action; dispatch only READY children whose hard dependencies are satisfied. Soft dependencies permit explicitly conditional analysis but not final closure. Parent DONE requires all required children and closure evidence; release-only children are tagged RELEASE_ONLY and excluded from technical gate closure. Record subtask IDs when only part is blocked. Do not mark an entire task blocked if its source review, conditional analysis, test design or fallback comparison can still proceed.
 
+## Stable execution children
+
+Dependency IDs in this table are hard for closure. Conditional design uses explicitly separate children. READY with unmet dependencies is queued and is not dispatchable. D02 is an owner decision reference, not a technical task.
+
+| ID | Hard dependencies | Status | Acceptance evidence / next action |
+|---|---|---|---|
+| G01.a | RD04 | READY | Independent threshold, role allocation and constructor sequence from pinned source. |
+| G01.b | G01.a | READY | Artifact source/license lineage and reproducible independent manifest. |
+| G02.a | RD05 | READY | Integer healthy exit and conditional auction accounting, reserve config and role budgets. |
+| G02.b | G01.b, G02.a, G05.b | READY | Reconcile loan and liquidation feasibility against selected external feed and executable fixture manifest. |
+| G03.a | RD02, RD03 | READY | Exact READY and CANCEL-family format, binding and authenticated state transition review. |
+| G04.a | G03.a | READY | Per-leg fees, evidence attribution, immutable identity and bounded fee recovery. |
+| G04.b | G04.a | READY | Verify pinned route-specific top-up/refund interfaces and funded ACK feasibility. |
+| G05.a | RD03, RD05 | READY | Unsigned Reflector coverage discovery, alternative provider and action-by-action stale handling. |
+| G05.b | G05.a | READY | Verify qualifying live external stock/reference prices and reproducible live liquidation scenario. |
+| G06.a | G03.a | READY | Specify persistent schema, restoration, TTL upkeep, allowance and supply accounting. |
+| G07.a | G03.a, G04.a, G06.a | READY | Sequential deployment and immutable manifest, per-stage recovery. |
+| G07.b | G07.a, G01.b, G04.b, G05.b | READY | Exact integration manifest feasibility with selected release and route. |
+| G08.a | RD06 | READY | Reconcile finalized evidence, conflicts, retention gap and recovery; conditional gas overlays. |
+| G09.a | G08.a | READY | Exact relational schema, transaction boundaries and read API contract. |
+| G10.a | RD07, G08.a | READY | Decoded wallet signing, network resets, custody UX and optional smart-wallet boundary. |
+| G11.a | RD08 | READY | Pin candidate app/worker stack, deployment, operational budgets and runbook. |
+| G12.a | RD10 | READY | Independent acceptance vectors and deferred runtime cases across all domains. |
+| G12.b | G02.b, G04.b, G07.b, G12.a | READY | Review final selected-interface acceptance matrix. |
+| G14.a | RD07, RD08 | READY | Compare four listed categories and define feasible bonus evidence. |
+| G14.b | G14.a, G05.b | READY | Substantiate oracle plus optional second-category combination if feasible. |
+| RD11.a | RD03, RD04 | READY | Exact supported transfer/burn and Blend call-path source compatibility. |
+| RD12.a | G01.a | READY | Determine fixture release and budget feasibility against approved sources. |
+| RD12.b | G01.b, RD12.a | READY | Close reproducible fixture identity and critical feasibility evidence (B06). |
+| RD13.a | RD08 | READY | Verify technical eligibility, provenance/attribution and safe release design. |
+| RD13.b | D02 | BLOCKED_OWNER | RELEASE_ONLY: public repository and Stellar Passport submission authorization. |
+| G13.a | RD09 | READY | Independent review of available exact interfaces, accounting and risks. |
+| G13.b | G01.b, G02.b, G03.a, G04.b, G05.b, G06.a, G07.b, G08.a, G09.a, G10.a, G11.a, G12.b, G14.b, RD11.a, RD12.b, RD13.a, G13.a | READY | Reconcile all critical interfaces and provide gate evidence. |
+| RD14.a | G13.a | READY | Review each gate criterion and existing product prototype. |
+| RD14.b | G13.b, RD14.a | READY | Final Technical Design Gate closure and verification. |
+
 ## Concrete static review findings and initial design constraints
 - Vault source at baseline has no activation flag; lock checks gas/amount then transfers and sends. It can accept locks before destination binding is verified. Operational token distribution alone is not a contract guarantee. Owner selected authenticated one-time READY bound to exact domain/peer/config (ADR 008); wire details remain open. Existing release behavior and custody boundaries must remain intact. G03 must finalize the design and prove no activation bypass or new asset-control privilege.
 - Existing redeem signature uses gas_max_stroops but exact gas charge versus authorized maximum is not specified. G04 must bind actual payment and refund recipient to the signed intent and exact SDK behavior, and distinguish a source rollback from a committed pending message.

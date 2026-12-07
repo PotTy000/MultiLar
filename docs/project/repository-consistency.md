@@ -63,3 +63,6 @@ Owner approved Option B. Reconciled singular DB overlay with array API, canonica
 
 ### AUD03 — complete partial liquidation acceptance
 Owner approved Option B. Added residual borrower exit and full scenario accounting to V4.c; existing architecture, upstream guards and bounded test budgets unchanged. Design gap addressed, no execution. AUD04–AUD06 and final audit reassessment remain open.
+
+### AUD04 — separate demo scope from full E2E validation
+Owner approved D08. Healthy V3.c is the required demo, V4.c/AUD03 and recovery remain full technical acceptance. Timelock no longer gates the healthy demo. Updated governance, fixture, manifest, acceptance, operations, hackathon and risk documents. No runtime execution or eligibility claim. AUD05–AUD06 and final audit reassessment remain open.

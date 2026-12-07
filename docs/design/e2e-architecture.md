@@ -1,6 +1,6 @@
 # MultiLar end-to-end MVP architecture
 
-2026-12-07 ICT. RESEARCH_AND_DESIGN_ONLY. Conditional design. See the [current gate review](e2e-verification.md#asset-first-follow-up-gate-review-2026-12-07-ict) and [registry](../project/e2e-gap-worklist.md) for exact evidence and open criteria. The detailed specifications linked here supersede baseline interface sketches. This entry point supersedes proposal-era design choices where explicitly identified, subject to ADRs 001–014.
+2026-12-07 ICT. RESEARCH_AND_DESIGN_ONLY. Conditional design. See the [current gate review](e2e-verification.md#option-a-gate-follow-up) and [registry](../project/e2e-gap-worklist.md) for exact evidence and open criteria. The detailed specifications linked here supersede baseline interface sketches. This entry point supersedes proposal-era design choices where explicitly identified, subject to ADRs 001–014.
 
 ## Scope and actor model
 
@@ -56,3 +56,5 @@ The vault accepts locks only after authenticated one-way READY activation from t
 
 ## Asset-selection continuation note (2026-12-07 ICT)
 TEST-AAPL/mlAAPL remains the existing conditional mock baseline; a different single illustrative stock/ETF reference may be selected under ADR 004/011 and the [asset-first oracle resolution protocol](e2e-credit-fixture.md#asset-first-oracle-resolution). No alternative has been selected. If selection changes, reconcile all affected identity, accounting, oracle, fixture, application, and acceptance specifications before final gate review; retain historical evidence and do not modify product code in this mode.
+
+**Option A oracle path.** Pyth Pro AAPL/USD Lazer 922 via the designated Stellar Testnet verifier is the provisional first path, with independently accessed Reflector USDC/USD for the quote-side reference. Deployed verifier verification is demonstrated for a historical fixture. The choice remains conditional on no-cost approved trial entitlement and fresh independently verified spot data. [Evidence and adapter contract](e2e-credit-fixture.md#option-a-execution-evidence)

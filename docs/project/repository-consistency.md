@@ -60,3 +60,6 @@ Baseline e1d80f1817401779a4f7be65b0bdf57c7c9c0c47. Owner chose removal rather th
 
 ### AUD02 — operation projection consistency
 Owner approved Option B. Reconciled singular DB overlay with array API, canonical enum set and evidence-based independent clearing, atomic projection versioning and future V6.a criteria. Fixed duplicate config domain after D07. AUD02 addressed at design level; remaining audit findings and final gate reassessment are not closed. No runtime execution.
+
+### AUD03 — complete partial liquidation acceptance
+Owner approved Option B. Added residual borrower exit and full scenario accounting to V4.c; existing architecture, upstream guards and bounded test budgets unchanged. Design gap addressed, no execution. AUD04–AUD06 and final audit reassessment remain open.

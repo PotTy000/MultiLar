@@ -10,3 +10,5 @@ Start with [AGENTS.md](../../AGENTS.md) and [autonomous operating prompt](autono
 - [Phase 0 evidence](../validation/phase0-final.md)
 
 All substantive research, design, questions, decisions, implementation, tests and handoff notes must be persisted in this repository; chat is a reporting channel, not the sole record. Use existing docs/decisions, docs/research, docs/design and docs/validation for detailed artifacts. Keep status current and historical evidence identifiable.
+
+- [Repository consistency and readiness review](repository-consistency.md)

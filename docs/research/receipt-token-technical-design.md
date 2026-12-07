@@ -1,5 +1,5 @@
 # Receipt token technical design proposal
-Date: 2026-12-06 | Status: proposed, pending owner approval
+Date: 2026-12-06 | Status: historical research proposal; routine choices delegated, not yet selected
 
 > **Scope reconciliation (2026-12-06):** Proposal remains unapproved. ADR 003 permits the test deployment to be team-configured using an existing lending protocol, rather than requiring external partner authorization. Production listing and risk gates remain. Custom SEP-41, 1:1 quantity backing and exact asset identity remain open decisions. See [ADR 003](../decisions/003-zero-partnership-dependency.md).
 
@@ -25,4 +25,4 @@ XOXNO scan ref 72879c0935502441d0ce2f9bcce4468c85d8b3b5: documented decimals 0..
 Peridot compatibility not established. No live listing, integration, tests or audit performed.
 
 ## Next gate
-Owner approval of custom SEP-41 and 1:1 quantity backing; select one exact eligible asset/source chain, confirm custody and liquidation rights, messaging trust, precision and oracle availability. Test standard token calls, duplicate/wrong-domain messages, partial redemption, failed release, supply/borrow/repay/liquidation with partner-authorized test deployment. No source code changes yet.
+Delegated research and technical selection of token standard and backing implementation within approved user rights; escalate material changes only; select one exact eligible asset/source chain, confirm custody and liquidation rights, messaging trust, precision and oracle availability. Test standard token calls, duplicate/wrong-domain messages, partial redemption, failed release, supply/borrow/repay/liquidation with a permitted existing-protocol testnet fixture under ADR 003; external partner approval remains a production gate. No source code changes yet.

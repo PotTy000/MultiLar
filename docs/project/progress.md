@@ -13,3 +13,6 @@
 4. Implement and test dependency-ready collateral packages after applicable gate passes; research lending integration in parallel.
 
 See [blockers](blockers.md), [risk register](risk-register.md), [owner backlog](decision-backlog.md), [technical decisions](technical-decisions.md). Update this file after each package with actual commit/test evidence and next tasks.
+
+## Repository consistency review (2026-12-07)
+See [audit findings](repository-consistency.md). Documentation precedence and delegated review clarified; no fee gate waiver. Phase 0 artifacts unchanged. Static review only; no new build or transaction. Next: read-only fee evidence reconciliation, receipt/lender research, exact spec, then product-isolated CI and pinned dependency locks. Remaining open findings are tracked in the audit.

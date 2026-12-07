@@ -46,7 +46,9 @@ See [AGENTS.md](AGENTS.md) for collaboration rules and [Project Control Center](
 ## Phase 0 connectivity prototype
 See [implementation and test instructions](docs/validation/phase0-implementation.md). The planned connectivity/security checks passed; cost evidence and implementation review remain open. See [Phase 1 design proposal](docs/design/phase1-collateral.md).
 
-## Deployment evidence and next test (2026-12-07 ICT)
+## Historical deployment evidence (2026-12-07 ICT)
+
+The following dated snapshots are historical, not current instructions. See [current progress](docs/project/progress.md) and [final validation](docs/validation/phase0-final.md).
 Run #7 https://github.com/PotTy000/MultiLar/actions/runs/47691987758 succeeded. Ethereum endpoint 0x7474fB32e5bBCb74530Ecc91cDf2C54Be4c54CBc; Stellar endpoint CAN3J7XBTGYWKD72BDIZ7JZXMUNHAH5EIU74QRFIBVE3KYWHJ5QCBXXU. Stellar deployment 1b6d8d09704172857acdaa7411e9a6954a30f214844232ede7f9838366e8f73c; EVM configure 0x9b8953d012a4ac71dd21dd724b32c00745adfee1dbf06ba8c18d6cec0a88c15c; Stellar configure b6e05b93f2dc5ae74e23b06756d73a7a799367ee5d9143bbbab2dd505e14348c. New manual workflow phase0-ping-pong.yml: status first, then ping, then pong after receipt; fixed correlation ID prevents duplicate business sends. Gas estimator testnet endpoint and response parser not runtime verified; fail closed, explicit override only after independent quote. Pending delivery is not PASS. No message sent in this commit; destination execution hashes, fees, security cases and recovery remain open. Do not rerun deployment.
 
 ## Live round trip evidence (2026-12-07 ICT)

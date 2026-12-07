@@ -5,10 +5,12 @@
 |---|---|---|
 | 0 Connectivity | existing endpoints | Both live directions, planned security checks, actual fees/latency evidence; outstanding fee reconciliation retained |
 | 1 Collateral | ADR 005 implementation gate; delegated technical review; applicable owner decisions | Exact spec, tested ERC-20/vault/receipt/controller, invariant/security tests, actual lock/mint/transfer/partial burn/release, reconciliation and recovery |
-| 2 Lending | Phase 1 receipt compatibility; research can start now | Existing protocol chosen via documented comparison; genuine testnet supply/borrow/repay/withdraw, recorded balances/transactions |
-| 3 Oracle/liquidation | Phase 2 protocol semantics | Explicit pricing/freshness, actual protocol liquidation with test maker, receipt redemption and debt/collateral reconciliation |
+| 2 Lending | Phase 1 receipt compatibility; verified oracle interface and test price setup before reserve listing/borrow; research can start now | Existing protocol chosen via documented comparison; genuine testnet supply/borrow/repay/withdraw, recorded balances/transactions |
+| 3 Oracle/liquidation | Phase 2 protocol semantics; oracle interface/setup is a prerequisite of Phase 2, not deferred | Explicit pricing/freshness, actual protocol liquidation with test maker, receipt redemption and debt/collateral reconciliation |
 | 4 Infrastructure | stable contract/event APIs | Minimal indexer/API/SDK as justified, durable transaction tracking, safe recovery and reconciliation; no mint authority |
 | 5 Application | stable APIs and protocol integration | Wallets, lock/mint, supply/borrow, repay/withdraw, redeem, actual status/errors; no fake success |
 | 6 E2E/demo | prior implemented flows | Actual testnet normal and liquidation lifecycle, acceptance tests, reproducible setup, license/eligibility review and honest demo |
 
 Parallelize research into receipt standards, lender interfaces, pricing and liquidation now. Prefer dependency-ready implementation only; no premature production architecture or custom lending pool. Each work package needs acceptance criteria, evidence, commit and progress update. Production launch is separate and unapproved.
+
+Phase numbers describe milestones, not a rigid serial schedule. Research and prerequisite oracle work run ahead of lending where required. Keep PoC build/deployment paths independent from new product contracts; add separate product CI and reproducible dependency locks before product deployment.

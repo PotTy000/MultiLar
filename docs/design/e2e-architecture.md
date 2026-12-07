@@ -1,6 +1,6 @@
 # MultiLar end-to-end MVP architecture
 
-2026-12-07 ICT. RESEARCH_AND_DESIGN_ONLY. Conditional design. See [validation and gate](e2e-verification.md) for evidence and unresolved exit criteria. This entry point supersedes proposal-era design choices where explicitly identified, subject to ADRs 001–013.
+2026-12-07 ICT. RESEARCH_AND_DESIGN_ONLY. Conditional design. See [validation and gate](e2e-verification.md) for evidence and unresolved exit criteria. This entry point supersedes proposal-era design choices where explicitly identified, subject to ADRs 001–014.
 
 ## Scope and actor model
 
@@ -28,7 +28,7 @@ Demonstrate testnet credit against TEST-AAPL, a valueless 18-decimal ERC-20 on S
 | Stellar receipt and controller | Custom SEP-41 transfer/authorization surface plus controller-bound mint and explicit cross-chain redemption. SAC issuer behavior doesn't solve burn rights. D01 leaves ordinary burn conformance/rights open. Details in [collateral and message contract](e2e-collateral-control.md). |
 | Lender | Self-contained Blend v2 Option B is owner approved at route-selection level; feasibility remains open. XOXNO is a production discovery candidate whose reviewed listing path assumes existing governance; Peridot lacks equivalent verified fixture evidence. An app-owned lending protocol and shared-pool listing dependency violate approved constraints. See [comparison](../research/lending-pool-integration.md) and [credit fixture](e2e-credit-fixture.md). |
 | Oracle and liquidation | External SEP-40 price consumption (Reflector prioritized) with exact verified underlying/receipt mapping; runtime unverified. Synthetic feed is isolated test-only. Direct funded maker avoids RFQ/flash liquidity dependency. |
-| App and ops | Web app plus one read-only observer backed by PostgreSQL. Static-only polling cannot guarantee two-chain catch-up after browser closure. Managed webhooks or a custody backend would add credentials/trust to the required path. See [application and operations](e2e-operations.md). |
+| App and ops | Owner-approved Option B: web app plus a supervised read-only observer backed by PostgreSQL ([ADR 014](../decisions/014-read-only-cross-chain-indexer.md)). Static-only polling cannot guarantee two-chain catch-up after browser closure. Managed webhooks or a custody backend would add credentials/trust to the required path. See [application and operations](e2e-operations.md). |
 | Infrastructure and validation | Reuse existing pinned product toolchain, add no runtime dependencies to Phase 0. Verify manifests and source, then run separate product acceptance phases if authorized. See [validation](e2e-verification.md). |
 
 ## Trust and cross-boundary invariants

@@ -18,7 +18,8 @@
 | Persistent critical state and TTL restoration (Option B) | OWNER APPROVED policy; exact lifetime/schema and runtime unverified | [ADR 012](../decisions/012-persistent-storage-ttl.md) |
 | External oracle pricing, Reflector preferred | OWNER APPROVED direction; exact feed/provider compatibility unverified | [ADR 011](../decisions/011-external-oracle.md) |
 | Synthetic SEP-40 feed | Isolated deterministic tests only; not external oracle demo evidence | [Credit fixture](../design/e2e-credit-fixture.md) |
-| EIP-1193/Varial wallets, read-only observer and PostgreSQL | DELEGATED DESIGN; no product implementation | [Operations](../design/e2e-operations.md) |
+| Read-only cross-chain indexer and PostgreSQL (Option B) | OWNER APPROVED architecture; exact schema/reconciliation and runtime unverified | [ADR 014](../decisions/014-read-only-cross-chain-indexer.md), [Operations](../design/e2e-operations.md) |
+| EIP-1193/Varial wallets | DELEGATED DESIGN; runtime unverified | [Operations](../design/e2e-operations.md) |
 
 For future delegated decisions record date, alternatives, choice, rationale, pinned sources, E2E compatibility, risks, acceptance tests and implementation/verification status. Material owner decisions go to backlog, not this table as accepted.
 

@@ -29,6 +29,8 @@ Validate connected chain/passphrase, signer address and decoded transaction befo
 
 ## Observer data and contracts
 
+Owner-approved Option B ([ADR 014](../decisions/014-read-only-cross-chain-indexer.md)): continuously supervised read-only backend indexer with PostgreSQL and read API, retaining direct RPC verification for signing. Chain evidence is authoritative; incomplete or causally misaligned data must not authorize transfers or false completion. Exact transition, schema and recovery details remain G08/G09 work.
+
 | PostgreSQL entity | Keys and state |
 |---|---|
 | deployment | (environment,epoch) unique, manifest_digest, network identity, deployment anchors and enabled state. Config version is immutable for in-flight ops. |

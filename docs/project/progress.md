@@ -1,5 +1,8 @@
 # Progress and resume checkpoint
 
+## ACTIVE reconciliation decision checkpoint — 2026-12-07 ICT
+Owner selected Option B, read-only cross-chain backend indexer and PostgreSQL ([ADR 014](../decisions/014-read-only-cross-chain-indexer.md)). G08/G09 remain READY for exact reconciliation, state transitions, ingestion/checkpoint recovery, schema and API; G10–G12 dependent design continues. Chain state is authoritative, never database custody. D01/D02/B06 unresolved. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No new code, tests or transactions.
+
 ## ACTIVE deployment decision checkpoint — 2026-12-07 ICT
 Owner selected Option A, sequential MultiLar deployment and authenticated one-time binding ([ADR 013](../decisions/013-sequential-deployment.md)). ADR 008 READY remains mandatory; upstream-required deterministic bootstrap is permitted. G07 remains READY for exact DAG, manifest, stage checks and recovery. D01/D02/B06 unresolved. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No new code, deployment, tests or transactions.
 

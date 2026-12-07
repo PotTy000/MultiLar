@@ -5,7 +5,7 @@
 |---|---|---|
 | Asset-specific Stellar collateral receipts; external capital | OWNER APPROVED | [001](../decisions/001-collateral-representation.md), [002](../decisions/002-receipt-token-granularity.md) |
 | Zero Partnership Dependency and isolated fixture | OWNER APPROVED | [003](../decisions/003-zero-partnership-dependency.md) |
-| Stocks/ETFs, mock TEST-AAPL 18 decimals | OWNER APPROVED | [004](../decisions/004-mvp-collateral-category.md) |
+| Stocks/ETFs; 18-decimal mock source, 7-decimal receipt | OWNER APPROVED category/precision; AAPL illustrative baseline, alternative stock/ETF selection delegated subject to evidence | [004](../decisions/004-mvp-collateral-category.md), [G05.b selection protocol](../design/e2e-credit-fixture.md#asset-first-oracle-resolution) |
 | Sepolia/Stellar Axelar GMP | OWNER APPROVED for MVP validation; testnet delivery verified | [005](../decisions/005-source-chain-messaging.md), [evidence](../validation/phase0-final.md) |
 | Custom receipt, exact one-to-one 18-to-7 normalization | DELEGATED DESIGN; restricted ordinary burn baseline selected, RD11 closed for pinned Blend source call sites; runtime unverified | [Collateral contract](../design/e2e-collateral-control.md) |
 | Wire v1 and same-intent recovery | DELEGATED DESIGN; current wire tested, controller runtime unverified | [Wire v1](../design/phase1-wire-v1.md), [contract](../design/e2e-collateral-control.md) |

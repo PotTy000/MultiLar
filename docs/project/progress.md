@@ -1,6 +1,12 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — dependency-driven design execution (2026-12-07 ICT)
+## Current checkpoint — asset-first oracle research reopened (2026-12-07 ICT)
+
+Mode RESEARCH_AND_DESIGN_ONLY; Technical Design Gate NOT PASSED. Owner requested the broader Reflector/Ethereum stock/ETF intersection flow. Baseline a958c118ed2303a0e7f0edfef6d8ca64ebde6921. This documentation update is not a research execution or a new termination ledger. G05 and G05.b are READY (parent rollup and dispatchable child); 41 DONE, 13 BLOCKED_EXTERNAL, 1 BLOCKED_OWNER (RD13.b release only), 2 READY, 0 IN_PROGRESS across 57 parent/child entries. B08 remains unresolved, but is OPEN_FEASIBILITY. No new oracle evidence, selected asset, product code, deployment, transaction or test. Prior AAPL evidence and all other completed work are retained.
+
+Next action: execute G05.b using the [asset-first oracle resolution protocol](../design/e2e-credit-fixture.md#asset-first-oracle-resolution), then automatically continue dependent and independent tasks under the canonical controller. Reopen affected previously DONE design artifacts/subtasks if a selected alternative invalidates them; do not reset unaffected evidence. All other blocked task statuses remain until their prerequisites actually close. No need to wait for an AAPL feed or routine owner approval. Only escalate a concrete change beyond approved scope/rights/trust/financial authority. The following prior checkpoint and termination ledger are historical, not current instructions.
+
+## Historical checkpoint — dependency-driven design execution (2026-12-07 ICT)
 
 Mode RESEARCH_AND_DESIGN_ONLY. Technical Design Gate **NOT PASSED**. Termination **BLOCKED_EXTERNAL**. Baseline a2c76dc9ebc394ac023ec7dea6455bcd2c1d0ad7. Resume solely from the [canonical registry](e2e-gap-worklist.md) and [current gate review](../design/e2e-verification.md#dependency-driven-gate-review--2026-12-07-ict). Completed all independently feasible technical design children defined in the reconciled registry. D02 is the previously recorded release-only authorization and does not prevent technical completion.
 

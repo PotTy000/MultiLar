@@ -144,3 +144,6 @@ The following is a plan for future authorized implementation validation. Test be
 | V7.b | Owner-authorized sanitized repository, teammate Stellar Passport accounts and confirmed organizer rules | RELEASE_ONLY D02; public artifact/link and evidence reproducibility; excluded from technical gate |
 
 Implementation dependency order on authorized future run: validate toolchain and baseline wire/ABI → finalize and test exact control/receipt and initializer proof → controlled collateral route acceptance → externally priced Blend fixture and maker acceptance → observer/UI/recovery under live testnet → separate release decision. Design cannot advance to implementation while the gate is open.
+
+## Asset-first reopening note (2026-12-07 ICT)
+The prior gate review remains evidence of the earlier AAPL-specific blocked state. G05.b is READY for the broader [asset-first oracle resolution](e2e-credit-fixture.md#asset-first-oracle-resolution); B08 remains unresolved and the technical gate NOT PASSED. No new source or runtime verification occurred. Re-evaluate affected criteria after qualifying selection, preserving all mandatory evidence requirements. The registry is authoritative for live task status.

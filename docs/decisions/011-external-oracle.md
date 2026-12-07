@@ -9,3 +9,6 @@ If required, design a minimal read-only SEP-40 adapter mapping the exact mlAAPL 
 If Reflector cannot support the approved asset or route, investigate eligible external alternatives and record evidence; do not silently change approved collateral category or custody, or count an unsupported integration toward the bonus. Work is delegated to compare ecosystem tools and choose a viable additional category under the hackathon criteria. No requirement to integrate all four.
 
 RESEARCH_AND_DESIGN_ONLY remains active; no product implementation, deploy, funding, signing or publication authorized. G05 and tool feasibility remain open; D01 is delegated; RD11 compatibility and B06 feasibility remain open. D02 is publication-only.
+
+## Asset-first continuation (2026-12-07 ICT)
+Apply the [asset-first oracle resolution protocol](../design/e2e-credit-fixture.md#asset-first-oracle-resolution) to G05.b. Prefer the full Reflector/Ethereum stock/ETF intersection before alternative providers and authenticated cross-chain routes. AAPL-specific negative evidence is historical and bounded; another qualifying illustrative ticker is delegated under ADR 004. Preserve external authenticated pricing and approved trust/access boundaries; no new feed or integration is verified by this clarification.

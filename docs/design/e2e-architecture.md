@@ -53,3 +53,6 @@ The vault accepts locks only after authenticated one-way READY activation from t
 
 ## Approved deployment strategy
 [ADR 013](../decisions/013-sequential-deployment.md) selects sequential MultiLar deployment, authenticated one-time binding, then verified READY. Upstream-required deterministic bootstrap remains permitted. Collateral readiness and lending readiness are separate. The collateral control and credit fixture designs specify the dependency sequence and manifest schema. The final integration manifest awaits external price and exact fixture prerequisites; no deployment performed.
+
+## Asset-selection continuation note (2026-12-07 ICT)
+TEST-AAPL/mlAAPL remains the existing conditional mock baseline; a different single illustrative stock/ETF reference may be selected under ADR 004/011 and the [asset-first oracle resolution protocol](e2e-credit-fixture.md#asset-first-oracle-resolution). No alternative has been selected. If selection changes, reconcile all affected identity, accounting, oracle, fixture, application, and acceptance specifications before final gate review; retain historical evidence and do not modify product code in this mode.

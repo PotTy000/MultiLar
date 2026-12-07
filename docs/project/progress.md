@@ -1,6 +1,12 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — securities scope reaffirmed, bond research reopened (2026-12-07 ICT)
+## Current checkpoint — D05 Mainnet Reflector relayer approval (2026-12-07 ICT)
+
+Mode RESEARCH_AND_DESIGN_ONLY; Technical Design Gate NOT PASSED. Baseline 49586a63cb97c66731d6edefb062487c2442a685. Owner-approved D05 (2026-12-07 ICT): prioritize real Reflector Stellar Mainnet public Pulse price reads for CETES and USTRY, using a narrowly authorized MultiLar-operated price relayer to publish those observations to an isolated Stellar Testnet SEP-40 adapter for valueless mock collateral and test stablecoins only. The relayer is a trusted price publisher, not an independently verified Mainnet proof. This explicitly supersedes the independent on-chain provider-proof requirement for this test-only path; D03 remains available for signed-provider alternatives. No real fees, paid RPC/subscription, Mainnet writes, production reliance on the relayer, custody/release/admin override, or product implementation are authorized. The approved Ethereum Sepolia/Axelar route and one-asset required MVP remain unchanged; Base is a research candidate only. Qualify both assets, select one on evidence; no final ticker or live quote is verified by approval.
+
+Policy update only; no new RPC probe, deployment, transaction or Work execution. Registry unchanged: 42 DONE, 13 BLOCKED_EXTERNAL, 1 BLOCKED_OWNER (RD13.b release only), 2 READY (G05/G05.b), 0 IN_PROGRESS, 58 entries. B08 OPEN_FEASIBILITY. Next dispatch G05.b: [Mainnet Reflector relayer qualification](../design/e2e-credit-fixture.md#mainnet-reflector-relayer-qualification). Do not wait for a Testnet-native collateral feed or Pyth trial if D05 qualifies. Reconcile dependent design tasks and continue canonical controller on actual evidence. Prior checkpoint below is historical.
+
+## Historical checkpoint — securities scope reaffirmed, bond research reopened (2026-12-07 ICT)
 
 Latest narrow screening: owner selected CETES and USTRY as two test/research candidates, Reflector first; retain one-asset required MVP and approved route. Historical governance evidence corroborates both, CETES Testnet inventory retained, USTRY Testnet unverified. Live price read not established: local DNS failed and web config body unavailable. [Evidence](../design/e2e-credit-fixture.md#reflector-first-two-candidate-screening-2026-12-07-ict). Registry counts unchanged; G05.b READY, B08 OPEN_FEASIBILITY.
 

@@ -1,4 +1,8 @@
 # Mandatory E2E research and system design gate
+
+## Current gate disposition — D05
+
+G05.b READY; B08 remains OPEN_FEASIBILITY pending actual Mainnet Pulse price evidence, exact asset mapping and Testnet adapter/Blend design. D05 waives independent provider-proof requirement only for the isolated trusted test relayer; no other gate criteria waived. See [Mainnet Reflector relayer qualification](../design/e2e-credit-fixture.md#mainnet-reflector-relayer-qualification). Gate NOT PASSED. Earlier AAPL-specific missing prerequisites are historical alternatives, not mandatory for D05.
 Effective 2026-12-07 ICT. Status: NOT PASSED. Execution mode: RESEARCH_AND_DESIGN_ONLY.
 This is a completion criterion, not an intermediate owner approval meeting. The owner has authorized continuous research-to-design, not further product implementation. Existing code is feasibility evidence, not an approved architecture.
 

@@ -69,3 +69,7 @@ Continuous autonomous full-system research and E2E design before implementation.
 ## End-to-end design
 
 See the [canonical MVP architecture](docs/design/e2e-architecture.md) and [design review](docs/design/e2e-verification.md). The current stage remains research and design only. Existing implementation and test evidence cover feasibility components, and the full integration remains subject to the design gate.
+
+## Current Oracle direction (D05)
+
+Owner approved Reflector Mainnet public Pulse pricing with a trusted MultiLar-operated relayer exclusively for the isolated valueless Testnet demo. CETES and USTRY are research candidates; no final collateral or source-route change, actual integration or production trust approval. See [ADR 011](docs/decisions/011-external-oracle.md).

@@ -1,4 +1,8 @@
 # MultiLar — autonomous R&D operating prompt
+
+## Current binding Oracle exception — D05
+
+Owner-approved D05 (2026-12-07 ICT): prioritize real Reflector Stellar Mainnet public Pulse price reads for CETES and USTRY, using a narrowly authorized MultiLar-operated price relayer to publish those observations to an isolated Stellar Testnet SEP-40 adapter for valueless mock collateral and test stablecoins only. The relayer is a trusted price publisher, not an independently verified Mainnet proof. This explicitly supersedes the independent on-chain provider-proof requirement for this test-only path; D03 remains available for signed-provider alternatives. No real fees, paid RPC/subscription, Mainnet writes, production reliance on the relayer, custody/release/admin override, or product implementation are authorized. The approved Ethereum Sepolia/Axelar route and one-asset required MVP remain unchanged; Base is a research candidate only. Qualify both assets, select one on evidence; no final ticker or live quote is verified by approval. See [Mainnet Reflector relayer qualification](../design/e2e-credit-fixture.md#mainnet-reflector-relayer-qualification). Earlier statements mandating independent Testnet verification or prohibiting any team price publisher are historical or apply outside this exact exception.
 Effective 2026-12-07 ICT. Owner delegation: routine technical design, research, implementation, verification and repository updates are autonomous. Material product decisions are queued, not repeatedly asked in chat.
 
 ## Current execution mode — RESEARCH_AND_DESIGN_ONLY

@@ -44,3 +44,7 @@ Owner clarification 2026-12-07 ICT: significant authorized technical choices may
 
 ## Owner-approved oracle access exception (2026-12-07 ICT)
 Option A accepted: narrow free official self-service API credentials for provider-signed data retrieval, with independent on-chain verification. See ADR 003/011 and [credential-enabled resolution](../design/e2e-credit-fixture.md#credential-enabled-oracle-resolution). Provider selection delegated; access, terms and compatibility remain unverified. No change to business model, funds, custody or signing authority.
+
+## D05 — Oracle trust exception
+
+OWNER APPROVED: Mainnet Reflector Pulse to isolated Testnet trusted price relayer; CETES/USTRY candidates, live feed and adapter feasibility unverified. [ADR 011](../decisions/011-external-oracle.md), [Mainnet Reflector relayer qualification](../design/e2e-credit-fixture.md#mainnet-reflector-relayer-qualification)

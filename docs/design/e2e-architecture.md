@@ -1,5 +1,9 @@
 # MultiLar end-to-end MVP architecture
 
+## Current Oracle direction — D05
+
+The previous AAPL/Pyth architecture below is a conditional historical baseline for asset-specific parameters. Owner-approved D05 (2026-12-07 ICT): prioritize real Reflector Stellar Mainnet public Pulse price reads for CETES and USTRY, using a narrowly authorized MultiLar-operated price relayer to publish those observations to an isolated Stellar Testnet SEP-40 adapter for valueless mock collateral and test stablecoins only. The relayer is a trusted price publisher, not an independently verified Mainnet proof. This explicitly supersedes the independent on-chain provider-proof requirement for this test-only path; D03 remains available for signed-provider alternatives. No real fees, paid RPC/subscription, Mainnet writes, production reliance on the relayer, custody/release/admin override, or product implementation are authorized. The approved Ethereum Sepolia/Axelar route and one-asset required MVP remain unchanged; Base is a research candidate only. Qualify both assets, select one on evidence; no final ticker or live quote is verified by approval. See [qualification](e2e-credit-fixture.md#mainnet-reflector-relayer-qualification). The price relayer is separate from the read-only indexer; all other custody, messaging and lending boundaries remain binding.
+
 2026-12-07 ICT. RESEARCH_AND_DESIGN_ONLY. Conditional design. See the [current gate review](e2e-verification.md#option-a-gate-follow-up) and [registry](../project/e2e-gap-worklist.md) for exact evidence and open criteria. The detailed specifications linked here supersede baseline interface sketches. This entry point supersedes proposal-era design choices where explicitly identified, subject to ADRs 001–014.
 
 ## Scope and actor model

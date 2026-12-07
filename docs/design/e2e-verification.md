@@ -3,7 +3,7 @@
 2026-12-07 ICT. Checkpoint STATUS: NOT PASSED. This document supports the [canonical architecture](e2e-architecture.md). No product implementation or transactions were initiated in this design run.
 
 ## Current review — 2026-12-07 ICT
-The sole live task status is [e2e-gap-worklist.md](../project/e2e-gap-worklist.md). D01 is a delegated restricted ordinary burn baseline; RD11 compatibility remains READY. RD12/B06 feasibility remains READY; actual execution resources are not established. D02 gates publication only. G01–G14 contain the detailed work; no owner answer is required for routine engineering. Gate NOT PASSED. The historical tables below retain original evidence/status, not executable instructions.
+The sole live task status is [e2e-gap-worklist.md](../project/e2e-gap-worklist.md). D01 is a delegated restricted ordinary burn baseline; RD11 compatibility remains READY. RD12/B06 feasibility remains READY; actual execution resources are not established. D02 gates publication only. G01–G14 contain the detailed work; no owner answer is required for routine engineering. Technical gate NOT PASSED; D02 and release-only RD13/V7 actions do not block technical PASS, while necessary technical license/eligibility evidence remains mandatory. The historical tables below retain original evidence/status, not executable instructions.
 
 ## Follow-up review (historical, 2026-12-07 ICT)
 Baseline task completion below is retained as historical evidence. A subsequent review found independent detailed design gaps; the [canonical RD/G task registry](../project/e2e-gap-worklist.md) supersedes the previous termination conclusion. Gate NOT PASSED; do not treat D01/B06 as the only remaining work. Reassess checklist after resolving these gaps.

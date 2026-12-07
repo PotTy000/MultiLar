@@ -7,6 +7,7 @@ This is a completion criterion, not an intermediate owner approval meeting. The 
 The [canonical E2E architecture](../design/e2e-architecture.md) links the completed conditional design, retained evidence and precise interfaces. The [review and task inventory](../design/e2e-verification.md) record the per-criterion result. Gate remains NOT PASSED pending RD11 compatibility, B06 feasibility and independent detailed design gaps listed in [active gap worklist](e2e-gap-worklist.md); D02 applies to public submission. No further product implementation is authorized.
 
 ## Continuous execution
+The sole execution/dispatch/termination authority is the [Work controller](autonomous-rd.md#chatgpt-work--dependency-driven-execution-controller-2026-12-07-ict). The following describes required deliverables, not a second scheduler.
 1. Discover latest repository, approved ADRs, evidence, existing implementation, pending decisions and scope.
 2. Research ALL MVP domains before synthesizing and selecting the architecture. Use Stellar Raven plus official specs, pinned original source, deployed interfaces and reproducible evidence. Reuse verified findings; do not restart or duplicate completed research. Record coverage and missing evidence. Research across domains, not build one component before researching its downstream dependencies.
 3. Synthesize alternatives, requirements, incompatibilities, dependencies and tradeoffs; design complete business flows and system architecture from this evidence.
@@ -16,7 +17,7 @@ The [canonical E2E architecture](../design/e2e-architecture.md) links the comple
 
 ## Dependency-driven continuation
 Maintain the sole live RD/G task inventory in e2e-gap-worklist.md with stable IDs, dependencies, evidence, status, blockers and next action. Progress is a single resume pointer, not a competing registry. At each checkpoint inspect the full inventory, select the next feasible task and continue in the same run. A phase boundary, completed document, report, or isolated pending decision is not a stop condition. When a material owner decision arises, record options, recommendation, evidence, affected dependencies and unblocked work in decision-backlog.md. Leave the dependent choice unresolved; conditional alternatives may be analyzed without selecting or implementing them. Continue independent research and design across all domains, including later stages. Do not invent an approval or use an unresolved assumption as a finalized interface.
-Only stop when (a) full design gate passes, (b) no feasible remaining task exists because all remaining work is blocked, or (c) actual tool/access/runtime limit prevents further progress. For (b)/(c), save a verified checkpoint with blocked task IDs, cause, remaining work, exact resume action and any owner question. A checkpoint does not pass the gate. Do not claim background activity or schedule work unless explicitly requested.
+Apply the controller's dispatch and termination algorithm. A checkpoint does not pass the gate. Do not claim background activity or schedule work unless explicitly requested.
 
 ## Mandatory gap closure and termination evidence
 The canonical [task registry](e2e-gap-worklist.md) contains RD01–RD14 and G01–G14. Baseline coverage is not final specification. Require concrete design artifacts, evidence and per-task closure, not just an acceptance test deferred to implementation. Split partially blocked tasks and continue independent subsets. Before stopping, record the termination ledger defined in the worklist. Any READY or feasible IN_PROGRESS task requires continuation unless an actual documented execution limit prevents it. Re-open previously completed criteria when review finds unresolved design issues.
@@ -37,6 +38,7 @@ Use existing detailed documents where appropriate; create a canonical docs/desig
 | Validation | Requirements-to-interface-to-test traceability; local, simulation and real testnet acceptance criteria; negative and cross-component tests |
 
 ## Gate checklist
+This is the technical design gate. D02/publication-only RD13 actions and V7 publication execution do not block technical PASS. Necessary dependency license, attribution, technical eligibility and reproducibility design evidence remain mandatory. Implementation requires separate explicit execution authorization; public release requires separate owner authorization. Neither is implied by technical PASS.
 All criteria must have concrete linked evidence, not merely file existence. Mark PASS/OPEN/BLOCKED individually with rationale and reviewer self-check; retain unresolved material decisions as BLOCKED.
 - Complete full-system research coverage and synthesis, with sources/versions and remaining uncertainty.
 - Complete blueprint covers normal and liquidation flows, failure paths and all required domains.

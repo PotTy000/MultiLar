@@ -1,5 +1,5 @@
 # MultiLar project control center
-Start with [AGENTS.md](../../AGENTS.md), [autonomous operating prompt](autonomous-rd.md), and [mandatory E2E research/design gate](e2e-design-gate.md).
+Start with [AGENTS.md](../../AGENTS.md), [sole Work execution controller](autonomous-rd.md#chatgpt-work--dependency-driven-execution-controller-2026-12-07-ict), and [mandatory E2E research/design gate](e2e-design-gate.md).
 
 Active mode: RESEARCH_AND_DESIGN_ONLY. Read the active checkpoint before historical milestones; no incremental product implementation.
 - [E2E master plan](master-plan.md)

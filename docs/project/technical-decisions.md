@@ -7,7 +7,7 @@
 | Zero Partnership Dependency and isolated fixture | OWNER APPROVED | [003](../decisions/003-zero-partnership-dependency.md) |
 | Stocks/ETFs, mock TEST-AAPL 18 decimals | OWNER APPROVED | [004](../decisions/004-mvp-collateral-category.md) |
 | Sepolia/Stellar Axelar GMP | OWNER APPROVED for MVP validation; testnet delivery verified | [005](../decisions/005-source-chain-messaging.md), [evidence](../validation/phase0-final.md) |
-| Custom receipt, exact one-to-one 18-to-7 normalization | DELEGATED DESIGN; restricted ordinary burn baseline selected, RD11 compatibility open | [Collateral contract](../design/e2e-collateral-control.md) |
+| Custom receipt, exact one-to-one 18-to-7 normalization | DELEGATED DESIGN; restricted ordinary burn baseline selected, RD11 closed for pinned Blend source call sites; runtime unverified | [Collateral contract](../design/e2e-collateral-control.md) |
 | Wire v1 and same-intent recovery | DELEGATED DESIGN; current wire tested, controller runtime unverified | [Wire v1](../design/phase1-wire-v1.md), [contract](../design/e2e-collateral-control.md) |
 | Independent unmodified Blend v2 fixture with team-issued mock assets (Option B) | OWNER APPROVED route; funding/activation unverified | [ADR 006](../decisions/006-isolated-blend-fixture.md), [credit fixture](../design/e2e-credit-fixture.md) |
 | Team-operated funded test liquidator (Option B) | OWNER APPROVED actor model; execution unverified | [ADR 007](../decisions/007-team-test-liquidator.md) |
@@ -34,3 +34,10 @@ Selected restricted ordinary burn rather than residual-claim complexity or forfe
 
 ## Retrospective review convention
 Owner clarification 2026-12-07 ICT: significant authorized technical choices may be tagged REVIEW_ONLY with selected option, rationale, evidence, trade-offs and remaining verification. These are not approval requests and never block work. Only concrete decisions outside delegated authority go to decision-backlog.md. Existing owner-approved ADRs remain binding; do not reopen them without a material reason.
+
+## Design execution decisions — 2026-12-07 ICT
+- **DELEGATED DECISION:** preserve controller-bound custom receipt and restricted ordinary burns. The pinned Blend lending and auction-settlement paths require transfer and transfer_from operations, so preserve explicit redeem and acknowledge partial SEP-41 support. Source-level result only. [Evidence](../research/receipt-lending-compatibility.md#rd11-source-closure)
+- **REVIEW ONLY:** 3600-second request eligibility, immutable READY fingerprint, mutually exclusive terminal Stellar outcomes and separately funded CANCEL_ACK. Source timeout never authorizes asset payment; no new custody or operator power. [Exact design](../design/e2e-collateral-control.md)
+- **DELEGATED DECISION:** choose the six matching official Blend v2/Comet v1/emitter v1 releases, isolated test budgets and atomic setup for unguarded legacy initializers. No modification or production pool commitment. [Manifest](../design/e2e-credit-fixture.md)
+- **REVIEW ONLY:** optional passkey controlled receipt flow via direct RPC smart account and the team/user's own fee source. No hosted relayer dependence. Reflector stablecoin reference is conditional on full external stock pricing for the credit lane. [Category review](hackathon-criteria.md#technical-eligibility-and-ecosystem-selection--2026-12-07-ict)
+- **DELEGATED DECISION:** candidate explicit schema, WAL/backup replay, documented observer error contracts, Varial core wallet, pinned design application stack and independent gas sponsorship. [Operations](../design/e2e-operations.md)

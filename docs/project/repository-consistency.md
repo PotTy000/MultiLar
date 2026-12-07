@@ -57,3 +57,6 @@ Reconciled active AAPL-vs-USTRY wording and native Testnet-oracle fallback with 
 
 ## Independent audit — AUD01 / D07 (2026-12-08 ICT)
 Baseline e1d80f1817401779a4f7be65b0bdf57c7c9c0c47. Owner chose removal rather than normalizing UUID to 32 bytes. Retain domain, exact network/contract addresses, plan digest for setup only and per-contract salts. Reconcile DB/API, oracle publish/outbox and bootstrap; no new implementation. Other independent audit issues are not closed by this decision.
+
+### AUD02 — operation projection consistency
+Owner approved Option B. Reconciled singular DB overlay with array API, canonical enum set and evidence-based independent clearing, atomic projection versioning and future V6.a criteria. Fixed duplicate config domain after D07. AUD02 addressed at design level; remaining audit findings and final gate reassessment are not closed. No runtime execution.

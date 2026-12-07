@@ -7,7 +7,7 @@
 | Zero Partnership Dependency and isolated fixture | OWNER APPROVED | [003](../decisions/003-zero-partnership-dependency.md) |
 | Stocks/ETFs, mock TEST-AAPL 18 decimals | OWNER APPROVED | [004](../decisions/004-mvp-collateral-category.md) |
 | Sepolia/Stellar Axelar GMP | OWNER APPROVED for MVP validation; testnet delivery verified | [005](../decisions/005-source-chain-messaging.md), [evidence](../validation/phase0-final.md) |
-| Custom receipt, exact one-to-one 18-to-7 normalization | DELEGATED DESIGN; final burn semantics pending D01 | [Collateral contract](../design/e2e-collateral-control.md) |
+| Custom receipt, exact one-to-one 18-to-7 normalization | DELEGATED DESIGN; restricted ordinary burn baseline selected, RD11 compatibility open | [Collateral contract](../design/e2e-collateral-control.md) |
 | Wire v1 and same-intent recovery | DELEGATED DESIGN; current wire tested, controller runtime unverified | [Wire v1](../design/phase1-wire-v1.md), [contract](../design/e2e-collateral-control.md) |
 | Independent unmodified Blend v2 fixture with team-issued mock assets (Option B) | OWNER APPROVED route; funding/activation unverified | [ADR 006](../decisions/006-isolated-blend-fixture.md), [credit fixture](../design/e2e-credit-fixture.md) |
 | Team-operated funded test liquidator (Option B) | OWNER APPROVED actor model; execution unverified | [ADR 007](../decisions/007-team-test-liquidator.md) |
@@ -27,7 +27,10 @@ For future delegated decisions record date, alternatives, choice, rationale, pin
 
 - [Phase 0 receipt evidence](../validation/phase0-receipts.md) closes ADR 005's original testnet evidence gate.
 - [Collateral wire v1](../design/phase1-wire-v1.md) and the Sepolia vault use a fixed demo cap, exact precision conversion and immutable deployment identity. Solidity and Rust matched the same wire vectors.
-- [Receipt/Blend compatibility](../research/receipt-lending-compatibility.md) is source-level evidence. Ordinary burn policy D01 remains pending.
+- [Receipt/Blend compatibility](../research/receipt-lending-compatibility.md) is source-level evidence. D01 is delegated: reject positive ordinary burn/burn_from, preserve all claims through explicit holder-authorized redeem; disclose partial SEP-41 conformance. Exact compatibility remains RD11 work; no runtime claim.
+
+## D01 delegated interface baseline (2026-12-07 ICT)
+Selected restricted ordinary burn rather than residual-claim complexity or forfeiture. The pinned SEP-41/Blend source review supports transfer-based integration; the restricted interface must still be verified against exact upstream paths. Existing redemption rights are preserved; no new privilege or economic rights change. REVIEW_ONLY; no owner approval gate. See RD11 in the canonical registry.
 
 ## Retrospective review convention
 Owner clarification 2026-12-07 ICT: significant authorized technical choices may be tagged REVIEW_ONLY with selected option, rationale, evidence, trade-offs and remaining verification. These are not approval requests and never block work. Only concrete decisions outside delegated authority go to decision-backlog.md. Existing owner-approved ADRs remain binding; do not reopen them without a material reason.

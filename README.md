@@ -14,7 +14,7 @@ MultiLar is a proposed cross-chain RWA collateral infrastructure built on Stella
 - Receipt granularity (approved): asset-specific receipt tokens, not a pooled multi-asset basket. Exact source-chain and issuer identity mapping remains to be specified.
 - Hackathon delivery principle (approved): Zero Partnership Dependency. The MVP must be demonstrable without third-party partnership approval, private API access, or real third-party capital. See [ADR 003](docs/decisions/003-zero-partnership-dependency.md).
 - MVP collateral category (approved): tokenized stocks / ETFs (Option B). Initial demo uses a clearly labelled team-issued mock Apple-stock-like asset (TEST-AAPL) and its asset-specific receipt (mlAAPL); no real equity backing or issuer integration is claimed. See [ADR 004](docs/decisions/004-mvp-collateral-category.md).
-- MVP source token precision (approved): TEST-AAPL ERC-20 uses 18 decimals. Stellar receipt precision and exact normalization policy remain proposed in the [Phase 1 design](docs/design/phase1-collateral.md).
+- MVP source token precision (approved): TEST-AAPL ERC-20 uses 18 decimals. The current delegated design uses 7-decimal receipts, exact normalized 1:1 backing and restricted ordinary burn with explicit redemption; compatibility and runtime remain unverified. See [canonical architecture](docs/design/e2e-architecture.md).
 - MVP messaging route (approved for validation): Ethereum Sepolia to Stellar Testnet and back via Axelar GMP, with Solidity and Soroban Rust endpoints. Live bidirectional messaging passed on testnet; planned security checks passed; original round-trip fees and timing are reconciled. See [ADR 005](docs/decisions/005-source-chain-messaging.md).
 - Vision: make Stellar a credit hub for cross-chain tokenized assets.
 
@@ -61,7 +61,7 @@ Run https://github.com/PotTy000/MultiLar/actions/runs/47701790026: 12/12 named c
 The planned testnet messaging and security checks passed. See [final evidence](docs/validation/phase0-final.md) for run IDs, transaction identifiers and limitations. The [original receipt reconciliation](docs/validation/phase0-receipts.md) closes the Phase 0 prerequisite; Phase 1 technical review continues. No production approval.
 
 ## Active development mode (2026-12-07 ICT)
-Continuous autonomous full-system research and E2E design before implementation. See [design gate](docs/project/e2e-design-gate.md) and [active progress](docs/project/progress.md). Historical phase implementation instructions do not authorize new product code. Existing code/tests remain feasibility evidence; no product deployment is claimed. Implementation is a separate execution request after design gate PASS.
+Continuous autonomous full-system research and E2E design before implementation. [Canonical task registry](docs/project/e2e-gap-worklist.md) and [single current checkpoint](docs/project/progress.md) govern continuation; routine technical decisions do not require owner approval. See [design gate](docs/project/e2e-design-gate.md) and [active progress](docs/project/progress.md). Historical phase implementation instructions do not authorize new product code. Existing code/tests remain feasibility evidence; no product deployment is claimed. Implementation is a separate execution request after design gate PASS.
 
 ## End-to-end design
 

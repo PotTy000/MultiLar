@@ -1,41 +1,50 @@
 # Progress and resume checkpoint
 
-## ACTIVE autonomy clarification checkpoint — 2026-12-07 ICT
+## Current checkpoint — governance consistency cleanup (2026-12-07 ICT)
+Mode: RESEARCH_AND_DESIGN_ONLY. Design gate: NOT PASSED. Reviewed baseline f39b37a6744d6e16255bb5ba3c7a131404708d22. Owner-approved ADRs 001–014 remain binding. Autonomous technical decisions and retrospective review are nonblocking. D01 is now delegated rights-preserving interface design; RD11 compatibility still open. D02 is publication-only; B06 feasibility research remains READY, actual execution requires authorized test resources.
+
+Canonical task state: [RD01–RD14 and G01–G14 registry](e2e-gap-worklist.md). Resume the highest-priority feasible independent work (G01/G02/G03 and RD11/RD12), then all remaining independent subsets, including G14. Do not stop for routine decisions, a document/phase, or a pending publication question. Use the registry for exact statuses and closure evidence. Update this single checkpoint and termination ledger when a research run ends. No new product code, transaction, deployment, test or integration evidence was produced by governance cleanup.
+
+Existing evidence: [Phase 0 final](../validation/phase0-final.md), [fees](../validation/phase0-receipts.md), [product wire/vault](../design/phase1-wire-v1.md), [conditional architecture](../design/e2e-architecture.md), [review and acceptance matrix](../design/e2e-verification.md). Existing EVM 13/13 and Rust 5/5 local/CI evidence is historical, not integrated product validation. No product deployment.
+
+## Historical checkpoints (non-executable)
+The following original records are preserved for provenance. Instructions, task statuses and next actions in this section were valid only at their original checkpoint and must never be treated as current execution instructions.
+### Historical autonomy clarification checkpoint — 2026-12-07 ICT
 Owner explicitly requests autonomous technical decisions without repeated A/B approval questions. Updated classification and escalation filters in AGENTS.md, autonomous-rd.md, backlog, gate, worklist and decision index: choose and document in-scope technical decisions, REVIEW_ONLY is non-blocking, escalate only actual authority-boundary changes, isolate blocked actions. Reassess D01's rights-preserving interface on compatibility evidence; D02 publication remains pending and B06 feasibility open. Continue G01–G14 and RD inventory, including G09–G12/G14 without routine owner review. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED; no new technical feasibility or runtime evidence and no implementation authorized.
 
-## ACTIVE reconciliation decision checkpoint — 2026-12-07 ICT
+### Historical reconciliation decision checkpoint — 2026-12-07 ICT
 Owner selected Option B, read-only cross-chain backend indexer and PostgreSQL ([ADR 014](../decisions/014-read-only-cross-chain-indexer.md)). G08/G09 remain READY for exact reconciliation, state transitions, ingestion/checkpoint recovery, schema and API; G10–G12 dependent design continues. Chain state is authoritative, never database custody. D01/D02/B06 unresolved. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No new code, tests or transactions.
 
-## ACTIVE deployment decision checkpoint — 2026-12-07 ICT
+### Historical deployment decision checkpoint — 2026-12-07 ICT
 Owner selected Option A, sequential MultiLar deployment and authenticated one-time binding ([ADR 013](../decisions/013-sequential-deployment.md)). ADR 008 READY remains mandatory; upstream-required deterministic bootstrap is permitted. G07 remains READY for exact DAG, manifest, stage checks and recovery. D01/D02/B06 unresolved. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No new code, deployment, tests or transactions.
 
-## ACTIVE storage decision checkpoint — 2026-12-07 ICT
+### Historical storage decision checkpoint — 2026-12-07 ICT
 Owner selected Option B, persistent critical state ([ADR 012](../decisions/012-persistent-storage-ttl.md)). Durable instance configuration/counters remain appropriate; temporary storage is restricted to non-authoritative reconstructible data. G06 remains READY for exact keys, TTL targets, restoration, upkeep budgets, authorization and replay/cancel tests. D01/D02/B06 unresolved. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No new code, tests or transactions.
 
-## ACTIVE oracle and hackathon criteria checkpoint — 2026-12-07 ICT
+### Historical oracle and hackathon criteria checkpoint — 2026-12-07 ICT
 Owner selected external oracle pricing (ADR 011), prioritize Reflector subject to verified coverage. [Hackathon criteria](hackathon-criteria.md) records owner screenshot bonus and track prizes, distinguishes separate payments challenge and delegates ecosystem tool selection. G05 updated; G14 READY for meaningful second-tool research; G13 must include G14. Synthetic oracle baseline retained only for isolated deterministic tests. No integrations verified, code changed, signing or transactions. D01/D02/B06 unchanged; RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED.
 
-## ACTIVE hybrid gas decision checkpoint — 2026-12-07 ICT
+### Historical hybrid gas decision checkpoint — 2026-12-07 ICT
 Owner selected Option C ([ADR 010](../decisions/010-hybrid-gas-payment.md)): user-funded normal operations and attributable underfunding, team-funded infrastructure and bounded support for MultiLar-attributable recovery. Cancellation/ACK allocation, fault attribution, exact fee interfaces, limits and sponsorship feasibility remain G04 work. ADR 009 unchanged except fee-policy reference. D01/D02/B06 unresolved. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No new code, tests, funding or transactions.
 
-## ACTIVE recovery decision checkpoint — 2026-12-07 ICT
+### Historical recovery decision checkpoint — 2026-12-07 ICT
 Owner approved bounded retry followed by safe cancellation and refund for never-minted locks ([ADR 009](../decisions/009-safe-lock-cancellation.md)). No unilateral timeout refund; no additional bridge. Exact timeout, wire, fees, race handling, storage and accounting remain open. G03/G04/G06/G07/G08/G12 continue; D01/D02/B06 unchanged. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No new code, tests or transactions.
 
-## ACTIVE readiness decision checkpoint — 2026-12-07 ICT
+### Historical readiness decision checkpoint — 2026-12-07 ICT
 Owner selected Option B authenticated one-way vault readiness ([ADR 008](../decisions/008-authenticated-vault-readiness.md)). G03 remains READY for exact wire, authorization/state and compatibility design; R15 remains open pending verification. ADR 006/007 unchanged; D01/D02/B06 unresolved. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No code or runtime changes. Prior checkpoints are historical.
 
-## ACTIVE liquidation decision checkpoint — 2026-12-07 ICT
+### Historical liquidation decision checkpoint — 2026-12-07 ICT
 Owner selected liquidation Option B: separate team-controlled mock-funded liquidator ([ADR 007](../decisions/007-team-test-liquidator.md)). ADR 006 remains selected. G02 remains READY for exact auction/settlement math, separate budgets and feasibility; B06 remains open. D01/D02 unchanged. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No runtime actions or product implementation. Earlier checkpoints below are historical.
 
-## ACTIVE owner decision checkpoint — 2026-12-07 ICT
+### Historical owner decision checkpoint — 2026-12-07 ICT
 Owner selected Option B, the self-contained unmodified Blend v2/Comet testnet fixture with team-issued mock assets ([ADR 006](../decisions/006-isolated-blend-fixture.md)). Route selection is resolved; B06 remains open for source/license, initializer, independent threshold and test resource feasibility. G01/G02 continue on the selected route; other independent gaps remain READY. D01/D02 unchanged. RESEARCH_AND_DESIGN_ONLY, gate NOT PASSED. No new runtime evidence or product deployment; prior checkpoints below retain historical context.
 
-## ACTIVE continuation checkpoint — E2E gap resolution (2026-12-07 ICT)
+### Historical continuation checkpoint — E2E gap resolution (2026-12-07 ICT)
 Supersedes previous active checkpoint. Baseline 5b7f740c40246ecd50e4ca981abf7650e8aea3b6. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. The first design run completed conditional blueprint coverage but did not exhaust independent detailed design work. [G01–G13 active worklist](e2e-gap-worklist.md) is now mandatory alongside RD01–RD14. Start P0 and independent P1/P2 subsets; do not wait for D01 or B06. D02 remains submission-only. Review exact source, resolve gaps in canonical design docs, update task evidence and termination ledger. This governance/static-review update does not close research tasks or authorize product implementation. Existing code, evidence and owner decisions unchanged.
 
 ## Prior checkpoint (historical)
 
-## ACTIVE checkpoint — 2026-12-07 ICT
+### Historical checkpoint — 2026-12-07 ICT
 
 Mode: RESEARCH_AND_DESIGN_ONLY. E2E design gate NOT PASSED. This run resumed main 602aa5654b757c0d795eb2932701f7768ce71316. [Complete conditional blueprint](../design/e2e-architecture.md) and [task inventory/review](../design/e2e-verification.md) cover product, Ethereum, Axelar, Stellar, lending, oracle/liquidation, indexer, app, infrastructure and future validation. Previous code, CI and Phase 0 evidence preserved.
 
@@ -51,7 +60,7 @@ Mode: RESEARCH_AND_DESIGN_ONLY. E2E design gate NOT PASSED. This run resumed mai
 - Phase 2–6: research or planned only; no working lending, oracle, liquidation, backend or frontend claimed.
 - This work package establishes durable project controls and delegation; no new research verification, contract execution or transaction.
 
-## Next executable tasks
+### Historical next executable tasks
 1. Read existing research and official SEP-41/SAC and lending protocol sources; pin exact interfaces and assess normal burn, custody and liquidator ownership. Record findings, choose delegated technical options, queue any actual material user-rights decision.
 2. Finalize exact collateral wire, normalized accounting, state machine, auth, TTL/recovery and test vectors; only unaffected work proceeds if a material decision is pending.
 3. Implement and test dependency-ready collateral packages after applicable gate passes; research lending integration in parallel.

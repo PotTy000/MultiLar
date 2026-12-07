@@ -12,4 +12,4 @@ This is a test-only actor, not a production liquidation service, guaranteed liqu
 G02 must derive exact auction eligibility, partial/full fill amounts, debt accrual and rounding, maker budget, combined versus sequential settlement, failure recovery and acceptance cases from pinned upstream code. Verify actual testnet fill, repayment, wallet receipt balance, redemption and source release when separately authorized. Actor selection alone does not close G02 or B06.
 
 ## Execution boundary
-RESEARCH_AND_DESIGN_ONLY remains active. No signing, funding, deployment or product implementation is authorized by this decision. D01 is delegated; RD11 compatibility remains open. D02 is publication-only.
+RESEARCH_AND_DESIGN_ONLY remains active. No signing, funding, deployment or product implementation is authorized by this decision. D01 is delegated; RD11 pinned source-level compatibility is DONE; product runtime acceptance remains pending. D02 is publication-only.

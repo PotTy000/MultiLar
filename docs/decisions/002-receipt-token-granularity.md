@@ -20,4 +20,4 @@ Related: [ADR 001](001-collateral-representation.md).
 Scope clarification: [ADR 003](003-zero-partnership-dependency.md) removes external partnership approval from the hackathon critical path without changing receipt granularity or production listing requirements.
 
 ## Current scope reference (2026-12-07 ICT)
-ADR 004/005 select the mock stock-like asset and Sepolia/Stellar route; current delegated design uses exact 18-to-7 normalization and 1:1 backing. See canonical architecture and RD11 for remaining interface compatibility. Earlier open questions are historical, not owner approval gates.
+ADR 004/005 retain one selected mock stock/ETF/bond asset (CETES/USTRY candidates under D05) and the Sepolia/Stellar route; current delegated design uses exact 18-to-7 normalization and 1:1 backing. See canonical architecture and RD11 for completed pinned source-level compatibility (runtime acceptance pending). Earlier open questions are historical, not owner approval gates.

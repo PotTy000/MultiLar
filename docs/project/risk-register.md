@@ -11,12 +11,12 @@
 | R06 | External protocol listing/compatibility/liquidity | High | Independent unmodified Blend v2 fixture (ADR 006), actual supply/borrow/repay | Open |
 | R07 | Stale/manipulated prices, liquidation delays | High | Oracle freshness, risk limits, funded test liquidation, actual redemption | Open |
 | R08 | Issuer restrictions/corporate actions | High | Mock-only MVP; separate production asset eligibility gate | Open |
-| R09 | Gas shortage, fee uncertainty, testnet reset | Medium/High | Fee reconciliation, bounded estimates, recovery, epoch preflight | Open |
+| R09 | Gas shortage, fee uncertainty, testnet reset | Medium/High | Fee reconciliation, bounded estimates, recovery, deployment preflight | Open |
 | R10 | Admin key compromise/upgrades | High | Minimal privileges, no arbitrary custody, review material changes | Open |
 | R11 | Dependency/license/hackathon eligibility | Medium | Pin sources, verify license and current rules | Open |
 | R12 | Misleading mock/E2E claims | High | Evidence labels and actual end-to-end receipts | Open |
 | R13 | Published contracts but no disposable test inventory or activated new pool | High | B06, fund backstop and test lender/maker budgets separately, verify live quote/state | Open |
-| R14 | Data gaps from Stellar RPC retention or testnet resets | High | Persist checkpoints, archive/backfill, isolate deployments by epoch, halt false completion | Open |
+| R14 | Data gaps from Stellar RPC retention or testnet resets | High | Persist checkpoints, archive/backfill, isolate deployments by domain and verified chain anchors, halt false completion | Open |
 | R15 | Early lock before controller binding | High | ADR 008 requires authenticated one-way READY gate; withhold distribution until verified; wire specified, runtime tests pending | Open |
 | R17 | Unauthenticated upstream first initialization can bind unintended Comet/emitter dependencies | High | Atomic deploy and initialize in a dedicated restricted setup helper and verify resulting configuration; specify atomic init and auth/rollback acceptance now; execute targeted Wasm feasibility only in implementation | Open runtime/feasibility |
 | R18 | Reflector market coverage or the reference feed changes after the observed window | High | Two advancing D05 frames supported selection. Validate unchanged exact identities, current quotes and source freshness under separate implementation authorization | Prior observation gap closed; operating risk remains |
@@ -38,10 +38,10 @@ New approved testnet-only operational dependency, not an established provider: f
 | R21 | Trusted publisher can falsify valid-looking prices or be compromised | Critical (demo integrity) | Isolated valueless Testnet only, scoped update auth, separate role, revocation/rotation, independent readback and audit, disclose residual trust; never use in production | Open |
 | R22 | Mainnet RPC outage, stale NAV or timestamp/retry replay | High | Preserve source time, monotonic per-feed checks, bounded backoff and freshness, no synthetic fallback, fail closed | Open |
 | R23 | Wrong issuer, USD/MXN conversion, accrued NAV vs spot mismatch | High | Exact SAC/asset/base verified; atomic same-frame USTRY/USDC × USDC/USD, checked arithmetic, verify acceptance and disclose spot/NAV distinction | Design mitigated; runtime open |
-| R24 | Testnet reset, signer sequence race, unknown transaction result | High | Manifest epoch fencing, one writer, durable intent and hash/readback reconciliation, isolate key and test gas, pause on ambiguous result | Open |
+| R24 | Testnet reset, signer sequence race, unknown transaction result | High | Manifest network/contract/domain fencing, one writer, durable intent and hash/readback reconciliation, isolate key and test gas, pause on ambiguous result | Open |
 | R25 | Bond prices do not cross liquidation threshold during demonstration | High | Pinned Blend one-week collateral factor change with fresh live marks; integer path passes, tip and auction guards require preflight | Design mitigated; runtime open |
 | R26 | Relayed Reflector data may not qualify for bonus | Medium | Demonstrate actual Blend consumption and transparent provenance; no organizer eligibility claim without confirmation | Open |
 
-| R27 | Active-pool one-week reserve delay or a Testnet reset displaces liquidation demo | High | Queue after activation, establish position before public apply becomes available, retain timestamp and epoch; halt the lane on state drift or reset | Open |
+| R27 | Active-pool one-week reserve delay or a Testnet reset displaces liquidation demo | High | Queue after activation, establish position before public apply becomes available, retain timestamp and deployment; halt the lane on state drift or reset | Open |
 
 | R28 | Public calls to unmodified pool can change configuration application timing, cash or maker assumptions | High | Permissionless set_reserve applies only the queued configuration after unlock. Verify state before opening any lane, refuse execution on cash/CPAL/rate/auction drift; validate absence of unintended residual receipt debt directly against the pool | Design reviewed; runtime acceptance pending |

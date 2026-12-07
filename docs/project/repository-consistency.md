@@ -54,3 +54,6 @@ Follow-up to 4fada7e: reconciled current fixture/verification references, select
 ## D06 final design closure (2026-12-08 ICT)
 
 Reconciled active AAPL-vs-USTRY wording and native Testnet-oracle fallback with the selected D05 route; clarified B06 runtime obligations, reserve queue/apply authority, backstop constructor order, and exact role/manifest boundaries. Final [gate assessment](../design/e2e-verification.md#d06-final-design-gate-review) passes at design evidence level. Prior checkpoints and prototype artifacts retain their timestamps and evidence labels.
+
+## Independent audit — AUD01 / D07 (2026-12-08 ICT)
+Baseline e1d80f1817401779a4f7be65b0bdf57c7c9c0c47. Owner chose removal rather than normalizing UUID to 32 bytes. Retain domain, exact network/contract addresses, plan digest for setup only and per-contract salts. Reconcile DB/API, oracle publish/outbox and bootstrap; no new implementation. Other independent audit issues are not closed by this decision.

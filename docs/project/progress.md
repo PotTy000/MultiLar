@@ -1,5 +1,8 @@
 # Progress and resume checkpoint
 
+## ACTIVE liquidation decision checkpoint — 2026-12-07 ICT
+Owner selected liquidation Option B: separate team-controlled mock-funded liquidator ([ADR 007](../decisions/007-team-test-liquidator.md)). ADR 006 remains selected. G02 remains READY for exact auction/settlement math, separate budgets and feasibility; B06 remains open. D01/D02 unchanged. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No runtime actions or product implementation. Earlier checkpoints below are historical.
+
 ## ACTIVE owner decision checkpoint — 2026-12-07 ICT
 Owner selected Option B, the self-contained unmodified Blend v2/Comet testnet fixture with team-issued mock assets ([ADR 006](../decisions/006-isolated-blend-fixture.md)). Route selection is resolved; B06 remains open for source/license, initializer, independent threshold and test resource feasibility. G01/G02 continue on the selected route; other independent gaps remain READY. D01/D02 unchanged. RESEARCH_AND_DESIGN_ONLY, gate NOT PASSED. No new runtime evidence or product deployment; prior checkpoints below retain historical context.
 

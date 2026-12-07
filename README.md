@@ -59,3 +59,6 @@ Run https://github.com/PotTy000/MultiLar/actions/runs/47701790026: 12/12 named c
 
 ## Phase 0 final review (2026-12-07 ICT)
 The planned testnet messaging and security checks passed. See [final evidence](docs/validation/phase0-final.md) for run IDs, transaction identifiers and limitations. The [original receipt reconciliation](docs/validation/phase0-receipts.md) closes the Phase 0 prerequisite; Phase 1 technical review continues. No production approval.
+
+## Active development mode (2026-12-07 ICT)
+Continuous autonomous full-system research and E2E design before implementation. See [design gate](docs/project/e2e-design-gate.md) and [active progress](docs/project/progress.md). Historical phase implementation instructions do not authorize new product code. Existing code/tests remain feasibility evidence; no product deployment is claimed. Implementation is a separate execution request after design gate PASS.

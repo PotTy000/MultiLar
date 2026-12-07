@@ -1,5 +1,7 @@
 # MultiLar project control center
-Start with [AGENTS.md](../../AGENTS.md) and [autonomous operating prompt](autonomous-rd.md).
+Start with [AGENTS.md](../../AGENTS.md), [autonomous operating prompt](autonomous-rd.md), and [mandatory E2E research/design gate](e2e-design-gate.md).
+
+Active mode: RESEARCH_AND_DESIGN_ONLY. Read the active checkpoint before historical milestones; no incremental product implementation.
 - [E2E master plan](master-plan.md)
 - [Progress / resume checkpoint](progress.md)
 - [Owner decisions and questions](decision-backlog.md)

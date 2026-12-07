@@ -1,5 +1,5 @@
 # Product Owner decision backlog
-2026-12-07 ICT. This is the only consolidated queue for actual material approval requests. Do not create approval requests for routine engineering.
+2026-12-07 ICT. This is the only consolidated queue for actual material approval requests. Do not create approval requests for routine engineering. Queue material questions with dependency IDs, then continue independent research/design; stop only when no feasible task remains, complete design, or actual limits. See e2e-design-gate.md.
 
 ## Pending
 ### D01 — Ordinary receipt burn / Phase 1 / PENDING (2026-12-07 ICT)
@@ -7,7 +7,7 @@
 - [SEP-41 and Blend source review](../research/receipt-lending-compatibility.md) confirms that the standard burn calls lack a destination and that relevant Blend settlement consumes transfer interfaces. A standard destructive burn with no separate claim would permanently remove the holder's redemption right. Existing bearer redemption rights remain the baseline.
 - Recommended for the MVP: preserve every backing claim. Use explicit authorized redemption with an EVM recipient, and reject positive ordinary burn calls. Disclose partial SEP-41 conformance and prove that the targeted lending paths work.
 - If full SEP-41 burn behavior is required, evaluate a nontransferable residual redemption claim credited to the original holder (including delegated burn), with independent authorization and liability reconciliation. This extends redemption rights and adds state and custody complexity. An irreversible waiver of the burned quantity is another policy option with direct holder loss risk and is not recommended.
-- Owner decision: confirm the deliberately restricted MVP token interface, or prioritize full burn behavior with preserved claims. This blocks positive ordinary burn semantics and receipt finalization only. Implement the independent source token, vault and authenticated wire where their semantics do not depend on the decision. No forfeiture or special admin scope is authorized.
+- Owner decision: confirm the deliberately restricted MVP token interface, or prioritize full burn behavior with preserved claims. This blocks positive ordinary burn semantics and receipt finalization only. Under the active E2E research/design mode, continue all independent research and design; preserve existing source token, vault and authenticated wire code and assess compatibility. Do not implement further product code. No forfeiture or special admin scope is authorized.
 
 ## Watchlist (not requests, not approved)
 - Emergency pause/upgrade/rescue: if research recommends privileges changing custody or user rights, submit concrete options before implementation. Default boundary remains no arbitrary admin mint/release.

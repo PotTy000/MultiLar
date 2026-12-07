@@ -1,6 +1,11 @@
 # E2E master plan
 2026-12-07 ICT. Execution policy: [autonomous R&D](autonomous-rd.md). Current checkpoint: [progress](progress.md).
 
+## Active stage: continuous full-system research and design
+[Mandatory E2E design protocol](e2e-design-gate.md) is NOT PASSED. The phase table below describes future implementation milestones, not the current execution sequence. Research all domains now, synthesize, design and validate the entire MVP in one continuous run; refine with supplemental research. Skip owner-blocked tasks and continue independent work. Stop only on complete design, all remaining tasks blocked, or actual limits. Product implementation requires gate PASS and a separate explicit owner execution request.
+
+## Future implementation milestones
+
 | Phase | Dependency | Acceptance evidence |
 |---|---|---|
 | 0 Connectivity | existing endpoints | Both live directions, planned security checks, [actual fees/latency evidence](../validation/phase0-receipts.md) — verified for original round trip |
@@ -11,6 +16,6 @@
 | 5 Application | stable APIs and protocol integration | Wallets, lock/mint, supply/borrow, repay/withdraw, redeem, actual status/errors; no fake success |
 | 6 E2E/demo | prior implemented flows | Actual testnet normal and liquidation lifecycle, acceptance tests, reproducible setup, license/eligibility review and honest demo |
 
-Parallelize research into receipt standards, lender interfaces, pricing and liquidation now. Prefer dependency-ready implementation only; no premature production architecture or custom lending pool. Each work package needs acceptance criteria, evidence, commit and progress update. Production launch is separate and unapproved.
+Parallelize research into receipt standards, lender interfaces, pricing and liquidation now. During the active design run, prefer dependency-ready research/design only; no premature production architecture or custom lending pool. Each work package needs acceptance criteria, evidence, commit and progress update. Production launch is separate and unapproved.
 
 Phase numbers describe milestones, not a rigid serial schedule. Research and prerequisite oracle work run ahead of lending where required. Keep PoC build/deployment paths independent from new product contracts; add separate product CI and reproducible dependency locks before product deployment.

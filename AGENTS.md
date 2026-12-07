@@ -7,7 +7,7 @@ This repository is the canonical source of truth for MultiLar. The human owner r
 ## Working agreement
 
 - Read this file, README.md and relevant existing documents before proposing or editing anything.
-- Follow this sequence: product definition, business workflow, feature requirements, system architecture, technology selection, data and smart-contract design, implementation and verification.
+- Current execution mode is RESEARCH_AND_DESIGN_ONLY. Follow [mandatory E2E design protocol](docs/project/e2e-design-gate.md): full-system research first, synthesis, complete system design, compatibility/security review and refinement in one continuous run. Do not implement product modules until the design gate passes AND a separate implementation execution request is received. Historical next-implementation instructions are superseded.
 - Independently research, choose and document routine technical decisions within approved scope; no individual owner approval needed. Material changes to product, capital, custody/trust, user rights, real funds or irreversible actions require owner approval. Queue actual questions in docs/project/decision-backlog.md; continue independent work.
 - Distinguish proposed, approved, implemented and verified work. Do not describe planned integrations as working features.
 - For delegated work or after material approval, update the relevant repository documentation or code directly. Preserve existing decisions and unrelated changes; use focused commits with descriptive messages. Inspect the current branch and files before editing. Verify the committed changes by reading them back; report file paths, commit SHAs, tests performed and blockers honestly.
@@ -42,10 +42,15 @@ Run #8 https://github.com/PotTy000/MultiLar/actions/runs/47700554217: exact gate
 The planned testnet messaging and security checks passed. See [final evidence](docs/validation/phase0-final.md) for run IDs, transaction identifiers and limitations. The [original receipt reconciliation](docs/validation/phase0-receipts.md) closes the Phase 0 prerequisite; Phase 1 design review and applicable material decisions still apply. No production approval.
 
 ## Phase 1 source precision (2026-12-07 ICT)
-Owner approved 18 decimals for TEST-AAPL ERC-20. Do not force source assets to match Stellar precision. Receipt standard, 7-decimal receipt candidate, 1:1 backing, conversion policy and burn semantics remain open; see docs/design/phase1-collateral.md. No collateral code implemented.
+Owner approved 18 decimals for TEST-AAPL ERC-20. Do not force source assets to match Stellar precision. Receipt standard, 7-decimal receipt candidate, 1:1 backing, conversion policy and burn semantics remain open; see docs/design/phase1-collateral.md. Existing source token/vault/wire feasibility code and local tests are recorded in docs/project/progress.md; no product deployment. Reassess against the complete design.
 
 ## Autonomous delegation (2026-12-07 ICT)
 The owner explicitly delegates routine technical design, research, implementation and testing and requests all designs/questions be recorded in the repository. This supersedes prior routine owner-review requirements in historical design documents, not material approval boundaries or evidence gates such as ADR 005. Start at [project control center](docs/project/README.md). Maintain the backlog and checkpoint each work package. Do not claim background execution or fabricate verification.
+
+## Continuous research and design
+
+- Queue material owner decisions, skip only dependent tasks, and continue every feasible independent research/design task. Stop only at complete design, no feasible remaining work, or actual execution limit; persist verified checkpoint. Do not stop at a phase/document boundary or routine review.
+- Discussion is not execution. Preserve prior code and evidence; only isolated necessary feasibility checks within the design protocol are allowed.
 
 ## Canonical document precedence
 Owner-approved ADRs govern product constraints; AGENTS.md and docs/project/autonomous-rd.md govern delegation; docs/project/progress.md is the current status; validation documents govern test evidence. Historical observations do not override later verified evidence. Research proposals do not override ADRs. Routine evidence review is delegated; actual evidence gates must still pass. Preserve Phase 0 as test-only; no automatic probe redeployment or resend.

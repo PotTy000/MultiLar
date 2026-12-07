@@ -1,4 +1,11 @@
 # Progress and resume checkpoint
+
+## ACTIVE checkpoint — 2026-12-07 ICT
+Mode: RESEARCH_AND_DESIGN_ONLY. E2E design gate NOT PASSED. Baseline: 329d098ccced65975f9c45026a8d512b778cf29c. Earlier checkpoints below are historical, not active execution instructions. Phase 0 evidence gate passed. Existing EVM token/vault and cross-language wire have local/CI tests; no product deployment. D01 remains pending. Preserve all artifacts and re-evaluate against the eventual blueprint.
+
+Next run: restore existing research; inventory full-system coverage and dependencies using [E2E design protocol](e2e-design-gate.md); research all missing domains (receipt/lending/oracle/liquidation/backend/frontend/infrastructure/security), synthesize and complete design, validate cross-component compatibility and refine. Continue independent tasks despite D01; no finalized burn policy. No product implementation. Record task inventory, evidence and gate checklist as work progresses. Stop only under protocol conditions; implementation requires separate owner request.
+
+## Historical checkpoints
 2026-12-07 ICT. Baseline commit ddfa6bc11de66f7590e318108748e1ede073d124.
 
 - Phase 0: 7/7 mock unit tests, 12/12 named deployed RPC checks, real bidirectional delivery, four advanced security cases verified in planned scope. See [final evidence](../validation/phase0-final.md). [Actual fees and timings reconciled](../validation/phase0-receipts.md); manual PING recovery was not automatic; no production approval.

@@ -41,7 +41,7 @@ Remote collateral vault, cross-chain verification, receipt-token contract, lendi
 
 Product discovery and Phase 0 connectivity prototype. Endpoint source and mock test suites are added; 7 mock unit tests and both endpoint deployments/configuration passed; live bidirectional message delivery passed (manual PING recovery; automatic PONG delivery). No collateral or lending implementation, supported production assets, or mainnet deployment are claimed. Detailed MVP scope beyond the approved delivery principle, production chain/asset eligibility, messaging runtime validation, oracle coverage, liquidation execution, partner pool selection, receipt-token specification, collateral listing and technology stack remain open decisions. Cross-chain RWA lending already has adjacent competitors; novelty of the full workflow has not been conclusively verified.
 
-See [AGENTS.md](AGENTS.md) for collaboration rules.
+See [AGENTS.md](AGENTS.md) for collaboration rules and [Project Control Center](docs/project/README.md) for autonomous R&D, roadmap, progress, design decisions, owner questions, risks and blockers.
 
 ## Phase 0 connectivity prototype
 See [implementation and test instructions](docs/validation/phase0-implementation.md). The planned connectivity/security checks passed; cost evidence and implementation review remain open. See [Phase 1 design proposal](docs/design/phase1-collateral.md).

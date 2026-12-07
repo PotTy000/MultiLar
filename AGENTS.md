@@ -2,15 +2,15 @@
 
 ## Purpose
 
-This repository is the canonical source of truth for MultiLar. The human project owner and AI collaborators jointly discuss product design, features, architecture and technology selection.
+This repository is the canonical source of truth for MultiLar. The human owner retains product and material decision authority; AI collaborators autonomously research, design, implement and verify routine engineering under [the autonomous R&D policy](docs/project/autonomous-rd.md).
 
 ## Working agreement
 
 - Read this file, README.md and relevant existing documents before proposing or editing anything.
 - Follow this sequence: product definition, business workflow, feature requirements, system architecture, technology selection, data and smart-contract design, implementation and verification.
-- Discuss alternatives, trade-offs, assumptions, security risks and feasibility before making material decisions. Do not silently finalize architecture, scope or technology choices that the owner has not approved.
+- Independently research, choose and document routine technical decisions within approved scope; no individual owner approval needed. Material changes to product, capital, custody/trust, user rights, real funds or irreversible actions require owner approval. Queue actual questions in docs/project/decision-backlog.md; continue independent work.
 - Distinguish proposed, approved, implemented and verified work. Do not describe planned integrations as working features.
-- After agreement, update the relevant repository documentation or code directly. Preserve existing decisions and unrelated changes; use focused commits with descriptive messages. Inspect the current branch and files before editing. Verify the committed changes by reading them back; report file paths, commit SHAs, tests performed and blockers honestly.
+- For delegated work or after material approval, update the relevant repository documentation or code directly. Preserve existing decisions and unrelated changes; use focused commits with descriptive messages. Inspect the current branch and files before editing. Verify the committed changes by reading them back; report file paths, commit SHAs, tests performed and blockers honestly.
 - Use authoritative sources and current documentation for research. Record source links and dates when relevant. Do not claim market novelty solely from an unsuccessful search.
 - Evaluate RWA transfer restrictions, liquidity, oracle freshness, messaging trust, replay protection, liquidation delays and failure recovery before claiming safety or production readiness.
 - Never commit secrets, private keys or credentials. Do not deploy mainnet contracts, transfer funds, change repository visibility, or perform destructive operations without explicit authorization.
@@ -31,7 +31,7 @@ The agreed product direction is cross-chain RWA collateral infrastructure on Ste
 
 ## Documentation convention
 
-Create additional documents under docs/ as needed. Record significant approved decisions with rationale, alternatives, consequences and status. Avoid generating speculative or redundant files before discussion.
+Create additional documents under docs/ as needed. Record significant decisions with rationale, alternatives, consequences, evidence and status. Persist all substantive research, designs, questions, progress and blockers in the repository; avoid redundant documents.
 
 ## Live round trip evidence (2026-12-07 ICT)
 Run #8 https://github.com/PotTy000/MultiLar/actions/runs/47700554217: exact gateway-approved PING message 0x4a0615c1d186a5f2217de480df77ef99675cc7ffcd7116383467579e4a8bafd5-3; manual Stellar execute tx 3e13e9b9b3581676e6fc73b647a4a541fefcbc102d0468573a471785ef1fb06f succeeded and gateway executed flag verified. Assembled fee 0.1663196 test XLM, not actual charged fee. Run #9 https://github.com/PotTy000/MultiLar/actions/runs/47700888343: PONG source tx d01c00ebbd49cabea1048f008cb2ea31553468a7037526b4bbcae8bc88814ef7; payment 0.0536807 test XLM; final state 2/true/true at 20:59:36 UTC, about 77 seconds after submission. Bidirectional live delivery PASS; automatic recovery of PING not established. Added separate read-only security simulation workflow; no secrets, no transaction submission. It locates the unique Ethereum PongReceived event and tests specific error codes on deployed endpoints. Wrong-peer/malformed after genuine approval and business replay using new approved ID remain mock-only; Stellar admin auth is not established by recording-mode simulation. Full Phase 0 gate remains open pending security evidence and fees. No runtime test executed by this commit.
@@ -41,3 +41,6 @@ The planned testnet messaging and security checks passed. See [final evidence](d
 
 ## Phase 1 source precision (2026-12-07 ICT)
 Owner approved 18 decimals for TEST-AAPL ERC-20. Do not force source assets to match Stellar precision. Receipt standard, 7-decimal receipt candidate, 1:1 backing, conversion policy and burn semantics remain open; see docs/design/phase1-collateral.md. No collateral code implemented.
+
+## Autonomous delegation (2026-12-07 ICT)
+The owner explicitly delegates routine technical design, research, implementation and testing and requests all designs/questions be recorded in the repository. This supersedes prior routine owner-review requirements in historical design documents, not material approval boundaries or evidence gates such as ADR 005. Start at [project control center](docs/project/README.md). Maintain the backlog and checkpoint each work package. Do not claim background execution or fabricate verification.

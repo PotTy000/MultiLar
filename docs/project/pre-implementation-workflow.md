@@ -16,17 +16,17 @@ Owner-supplied archive `tosbi-tdd-main.zip` (archive revision ba7e8bbf93fe3e7350
 
 | Stage | Deliverable and acceptance | Status |
 |---|---|---|
-| SD1 Database | Exact PostgreSQL tables, types, keys/FKs, constraints, indexes, lifecycle/overlay rules, nullable partial observations, event identity, transactions, idempotency, migration and retention design. Identify chain-authoritative versus derived data; reconcile contract event fields and D07. No SQL execution. | NEXT |
-| SD2 Backend | Derive modules and data flows from SD1; explicit indexer, RPC/Axelar adapters, price relayer isolation, projection and reconciliation, API routes/types/errors, concurrency/recovery, signing boundaries, configuration and security. Trace every API field to DB/chain evidence. | WAITING SD1 |
-| SD3 Frontend | Derive routes, screens, wallet roles, components, state, query/action contracts, unsigned transaction preparation and signing, loading/error/recovery, responsive demo journey from SD2; no API-derived asset authority. | WAITING SD2 |
-| TDD | Consolidate the reviewed SD1–SD3 and existing contract/fixture specifications into an indexed implementation baseline; resolve interface contradictions, trace all required cases, preserve design evidence, verify links and record reviewed commit. | WAITING SD3 |
+| SD1 Database | Exact PostgreSQL tables, types, keys/FKs, constraints, indexes, lifecycle/overlay rules, nullable partial observations, event identity, transactions, idempotency, migration and retention design. Identify chain-authoritative versus derived data; reconcile contract event fields and D07. No SQL execution. | COMPLETE |
+| SD2 Backend | Derive modules and data flows from SD1; explicit indexer, RPC/Axelar adapters, price relayer isolation, projection and reconciliation, API routes/types/errors, concurrency/recovery, signing boundaries, configuration and security. Trace every API field to DB/chain evidence. | COMPLETE |
+| SD3 Frontend | Derive routes, screens, wallet roles, components, state, query/action contracts, unsigned transaction preparation and signing, loading/error/recovery, responsive demo journey from SD2; no API-derived asset authority. | COMPLETE |
+| TDD | Consolidate the reviewed SD1–SD3 and existing contract/fixture specifications into an indexed implementation baseline; resolve interface contradictions, trace all required cases, preserve design evidence, verify links and record reviewed commit. | REVIEWED |
 | Implementation | Separate explicit owner execution authorization after TDD acceptance; dependency-driven work with tests and documented deviations. | NOT AUTHORIZED |
 
 The requested ordering is documentation/design order, not physical on-chain deployment order. Smart-contract ABI, events, storage and authorization are upstream inputs to SD1, not postponed until UI design. Preserve C0–C3/F0–F6 dependencies, D08 healthy demo scope, D09 oracle validity only, and D02 release boundary.
 
 ## TDD package plan
 
-Place the indexed package under `docs/tdd/` within the canonical MultiLar repo. Prefer links to exact existing specifications for facts that should not be duplicated; the package must be usable without guessing which interface version is authoritative.
+The [indexed package](../tdd/README.md) is the implementation design handoff within the canonical MultiLar repo. The [current checkpoint](progress.md) records the reviewed commit and acceptance. Prefer links to exact existing specifications for facts that should not be duplicated; the package must be usable without guessing which interface version is authoritative.
 
 | Document | Scope |
 |---|---|

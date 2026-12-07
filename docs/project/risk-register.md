@@ -7,8 +7,8 @@
 | R02 | Duplicate mint/release including TTL expiry | Critical | ADR 012 persistent terminal IDs, restoration, fail-closed behavior and replay tests on asset contracts | Open |
 | R03 | Decimal loss, overflow, aggregate backing mismatch | Critical | Exact integer normalization, caps, invariant/property tests | Open |
 | R04 | Unauthorized mint/release, reentrancy | Critical | Restricted controller, no admin drain, atomic accounting, negative tests | Open |
-| R05 | Ordinary burn loses redemption right | High | Standard burn has no EVM recipient; Blend source paths inspected use transfer methods. Preserve claims pending D01 | Open |
-| R06 | External protocol listing/compatibility/liquidity | High | Public testnet fixture using existing protocol, actual supply/borrow/repay | Open |
+| R05 | Ordinary burn loses redemption right | High | Standard burn has no EVM recipient; Blend source paths inspected use transfer methods. D01 restricted ordinary burn baseline preserves claims; RD11 compatibility and runtime tests remain open | Open |
+| R06 | External protocol listing/compatibility/liquidity | High | Independent unmodified Blend v2 fixture (ADR 006), actual supply/borrow/repay | Open |
 | R07 | Stale/manipulated prices, liquidation delays | High | Oracle freshness, risk limits, funded test liquidation, actual redemption | Open |
 | R08 | Issuer restrictions/corporate actions | High | Mock-only MVP; separate production asset eligibility gate | Open |
 | R09 | Gas shortage, fee uncertainty, testnet reset | Medium/High | Fee reconciliation, bounded estimates, recovery, epoch preflight | Open |

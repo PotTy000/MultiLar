@@ -1,5 +1,5 @@
 # Phase 1 — collateral infrastructure design proposal
-Date: 2026-12-07 ICT | Status: source token precision approved; remaining design proposed, not implemented.
+Date: 2026-12-07 ICT | Historical proposal and implementation checkpoint. Current design is [E2E architecture](e2e-architecture.md), subject to ADRs 001–014. The historical proposals below do not override ADR 006/008–014, delegated D01, or RESEARCH_AND_DESIGN_ONLY.
 Prerequisite: [Phase 0 final evidence](../validation/phase0-final.md). Existing ADRs 001–005 govern product direction. This proposal does not select a production asset or lending protocol.
 
 ## Scope and proposed decisions
@@ -23,7 +23,7 @@ Let L = accounted source locked raw units, S = receipt supply raw units, M = loc
 ## Security and recovery
 - Immutable trusted peer/gateway bindings after setup; restricted setup and explicit pause policy review. No admin rescue that can drain backing or manufacture receipts. Avoid public arbitrary controller mint/burn entry points.
 - Lock and redeem record + message send are atomic on originating chain; duplicate delivery may never mint/release twice. Same ID/different payload must reject. Out-of-order distinct locks/releases must not assume a global sequential destination nonce.
-- A delayed message is not evidence of failure. Recover original approval with top-up/manual execute. If a source send was committed, do not refund, unlock, remint or generate a new business intent just because destination is delayed. Cancellation protocol deferred, no unsafe timeout refund.
+- A delayed message is not evidence of failure. Recover original approval with top-up/manual execute. If a source send was committed, do not refund, unlock, remint or generate a new business intent just because destination is delayed. Historical baseline deferred cancellation; ADR 009 now requires authenticated cancellation/refund for never-minted locks, never unilateral timeout refund.
 - Persistent replay/claim storage TTL and restoration strategy required; do not treat archived state as unused. Limit resource fees; avoid unconditional max TTL extension for all writes. Test restore behavior before claiming production readiness.
 - Reentrancy guard, checks-effects-interactions, exact token deltas, checked arithmetic, recipient validation, positive amounts and caps. Source and destination testnet epochs pinned and checked. No mainnet or real value.
 
@@ -32,7 +32,7 @@ Let L = accounted source locked raw units, S = receipt supply raw units, M = loc
 2. Source mock token and vault; unit tests for lock/release, authorization, balance delta, duplicate IDs, wrong peer, malformed message, failure rollback.
 3. Stellar receipt/controller; test SEP-41 interface, allowances/transfer, mint gate, burn/redeem auth, replay, TTL and integer limits.
 4. Testnet deploy and configure new asset endpoints; do not reuse Phase 0 probes for custody. Test lock 10 -> mint 10, transfer 3 -> second holder redeems 3 -> release 3, original holder redeems remaining 7 -> release 7; check supply/backing and pending states at each stage. Test recovery and invalid messages. No collateral implementation until applicable evidence gates and technical review pass.
-5. Phase 2 independently validates external lending protocol compatibility, oracle, reserve listing, liquidity and liquidation. Blend remains candidate, not selected partner.
+5. Phase 2 independently validates external lending protocol compatibility, oracle, reserve listing, liquidity and liquidation. ADR 006 selects the independent unmodified Blend v2 fixture, not a partnership; feasibility remains open.
 
 ## References already recorded in repository
 [Receipt design research](../research/receipt-token-technical-design.md), [ADR 001](../decisions/001-collateral-representation.md), [ADR 002](../decisions/002-receipt-token-granularity.md), [ADR 004](../decisions/004-mvp-collateral-category.md), [ADR 005](../decisions/005-source-chain-messaging.md). Interface references https://developers.stellar.org/docs/tokens/token-interface and https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md require fresh implementation-level verification.

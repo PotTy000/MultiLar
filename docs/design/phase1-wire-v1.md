@@ -53,14 +53,14 @@ Inputs: token `0x1111111111111111111111111111111111111111`, vault `0x22222222222
 
 Sources: [Axelar executable at 30196ca](https://github.com/axelarnetwork/axelar-gmp-sdk-solidity/blob/30196ca7cb9479fd5f79f0668523bd2a488093ed/contracts/executable/AxelarExecutable.sol), [Stellar persistent state archival](https://github.com/stellar/stellar-protocol/blob/f00668e450b9df6f541061f78d104d095cce8ee9/core/cap-0062.md).
 
-## Stellar implementation checkpoint
+## Historical Stellar implementation checkpoint (future implementation only)
 
 The wire library is compiled and tested. The contract adapter remains to implement. Use the pinned [Stellar Axelar executable](https://github.com/axelarnetwork/axelar-amplifier-stellar/blob/6bcf034cd2cacc1899d2231c9b9cd362f4c6e2eb/contracts/stellar-axelar-gateway/src/executable.rs) and [gas service interface](https://github.com/axelarnetwork/axelar-amplifier-stellar/blob/6bcf034cd2cacc1899d2231c9b9cd362f4c6e2eb/contracts/stellar-axelar-gas-service/src/interface.rs). The probe demonstrates its SDK usage, but its unconditional maximum TTL and mock-auth coverage are poor defaults for product code.
 
 1. Construct the controller with fixed Gateway, gas service and a one-time setup authority. Bind the Sepolia vault and the dedicated receipt after both addresses exist. Derive the domain from the controller's canonical own address, exact Stellar route alias, source token and vault. Consume setup authority after binding and gate all message handling on complete configuration.
 2. On approved EXECUTE, parse the exact EVM peer bytes and verify chain/peer, decode the v1 payload, materialize the typed Soroban recipient and treat a persistent recorded nonce as used. Store the operation and issue the receipt atomically with controller-only authorization. Record the transport ID separately for reconciliation. Plan bounded TTL extension and test restoration of archived replay entries with a real ledger footprint before deployment; archived state must never be interpreted as unused.
 3. For holder-authorized explicit redemption, check gas and reject the source vault as recipient before burning. Emit the RELEASE for precisely the holder's burned units. Outbound gas payer must authorize their own test-XLM payment. Persist nonce, typed destination and quantity so recovery can identify the same message. A failed synchronous Gateway or gas call must roll back the receipt and state. An asynchronous delay must preserve the original claim.
-4. Build test doubles that require actual auth tree matching. Cover mint authority, holder-only burn, rejected new intents after duplicate business IDs, rollback, zero and maximum quantities, restored storage, and lifecycle balances. A temporary fixture may use the controller's explicit burn interface only. Final ordinary-burn behavior remains subject to D01.
+4. Build test doubles that require actual auth tree matching. Cover mint authority, holder-only burn, rejected new intents after duplicate business IDs, rollback, zero and maximum quantities, restored storage, and lifecycle balances. A temporary fixture may use the controller's explicit burn interface only. D01 now selects restricted ordinary burn with explicit redemption; RD11 compatibility remains open. No product implementation before design gate PASS and separate authorization.
 
 ### Read-only gateway presence
 

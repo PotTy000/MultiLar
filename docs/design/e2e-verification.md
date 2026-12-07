@@ -2,14 +2,17 @@
 
 2026-12-07 ICT. Checkpoint STATUS: NOT PASSED. This document supports the [canonical architecture](e2e-architecture.md). No product implementation or transactions were initiated in this design run.
 
-## Follow-up review (2026-12-07 ICT)
-Baseline task completion below is retained as historical evidence. A subsequent review found independent detailed design gaps; the [active G01–G13 worklist](../project/e2e-gap-worklist.md) supersedes the previous termination conclusion. Gate NOT PASSED; do not treat D01/B06 as the only remaining work. Reassess checklist after resolving these gaps.
+## Current review — 2026-12-07 ICT
+The sole live task status is [e2e-gap-worklist.md](../project/e2e-gap-worklist.md). D01 is a delegated restricted ordinary burn baseline; RD11 compatibility remains READY. RD12/B06 feasibility remains READY; actual execution resources are not established. D02 gates publication only. G01–G14 contain the detailed work; no owner answer is required for routine engineering. Gate NOT PASSED. The historical tables below retain original evidence/status, not executable instructions.
 
-## Research synthesis and task inventory
+## Follow-up review (historical, 2026-12-07 ICT)
+Baseline task completion below is retained as historical evidence. A subsequent review found independent detailed design gaps; the [canonical RD/G task registry](../project/e2e-gap-worklist.md) supersedes the previous termination conclusion. Gate NOT PASSED; do not treat D01/B06 as the only remaining work. Reassess checklist after resolving these gaps.
+
+## Historical baseline research and evidence (not live task status)
 
 Baseline main 602aa5654b757c0d795eb2932701f7768ce71316. Restored ADRs, historic comparison, product source/tests/CI, Phase 0 verification and published fixture evidence instead of rerunning completed probes. Stellar Raven confirmed official RPC event ordering/retention, Soroban authorization and restoration, and RPC auth modes on 2026-12-07 around 01:21–01:23 UTC. Scout literal event search had no rows. Organizer evidence verifies the event and published submission conditions; the empty index result does not invalidate it.
 
-| ID | Domain / dependencies | Evidence and resolved task | Status / remaining action |
+| ID | Domain / dependencies | Evidence and resolved task | Historical status / remaining action at baseline |
 |---|---|---|---|
 | RD01 | Product/scope, approved ADRs | [Full user, lender, maker and admin workflow](e2e-architecture.md), demo vs production and actual capital model. | DONE. |
 | RD02 | EVM, Axelar / ADR 005 | Reused [working Phase 0 messages](../validation/phase0-final.md), [fees](../validation/phase0-receipts.md) and [existing EVM/Rust wire tests](../project/progress.md). Assessed fixed-point, route, gas, receipt events and bootstrap constraints. | DONE at design evidence level. Product message run is future acceptance. |
@@ -50,7 +53,7 @@ Organizer primary source: [Build Your Bridge](https://www.risein.com/programs/bu
 | V6 | UX and demo → wallet, identities, user-visible states | Wrong chain/account and wallet rejection invalidate draft, native gas UX, RPC error/failure recoverable, deposited receipts disabled for redeem in UI, multiple tabs/reconnect/resume users reach past operations. Demonstrate actual receipt and borrowing paths rather than mock claims. |
 | V7 | Release and reproducibility → scoped public repo and bundle | D02 approval, organiser registration/passports status and eligibility, inventory/attribution and no secret history, canonical source and manifest versions, scripts and explorer evidence. |
 
-## Gate checklist and self-check
+## Historical gate checklist and self-check (superseded for live status)
 
 | Required criterion | Outcome and reason |
 |---|---|
@@ -63,7 +66,19 @@ Organizer primary source: [Build Your Bridge](https://www.risein.com/programs/bu
 | Existing code assessed against design | PASS for review, see [retain/change/retest](e2e-collateral-control.md). Existing code and CI untouched. |
 | Derived implementation plan and real E2E test matrix | PASS for plan/matrix only. No new deploy, signed operation or acceptance execution in this run. |
 
-Historical termination assessment (superseded by the follow-up worklist above): common baseline design/compatibility review and read-only checkout evidence were complete. RD11, RD12 and RD13 remain independently blocked. On D01 approval, edit the exact receipt interface/policy and benefits/risk acceptance, revisit affected checks and mark individually. On provision of legitimate B06 inventory, recompute exact preflight against chosen fixture; freeze scope on a failed readiness check. On D02 approval, record publication boundary and preserve private evidence. Restore latest main and re-run gate review before any separate product execution request. No unattended work is active.
+Historical termination assessment (non-executable; superseded by the canonical task registry): common baseline design/compatibility review and read-only checkout evidence were complete. RD11, RD12 and RD13 remain independently blocked. On D01 approval, edit the exact receipt interface/policy and benefits/risk acceptance, revisit affected checks and mark individually. On provision of legitimate B06 inventory, recompute exact preflight against chosen fixture; freeze scope on a failed readiness check. On D02 approval, record publication boundary and preserve private evidence. Restore latest main and re-run gate review before any separate product execution request. No unattended work is active.
+
+## Current gate assessment (governance consistency review, 2026-12-07 ICT)
+| Criterion | Current assessment |
+|---|---|
+| Research and lifecycle coverage | Baseline completed; detailed G tasks open |
+| Exact interface compatibility | OPEN: RD11/G03/G04/G06/G08/G09 and remaining interfaces |
+| Lending/oracle/liquidation feasibility | OPEN: RD12/G01/G02/G05, external feed mapping and real execution prerequisites |
+| Security and accounting | OPEN: READY/cancel, persistent terminal records, hybrid fee semantics and detailed reconciliation |
+| Necessary decisions and evidence | OPEN: technical evidence, not pending D01 owner approval; D02 release-only |
+| Existing code assessment | Baseline reviewed; extensions required; no product changes authorized |
+| Implementation/test plan | Baseline matrix retained, G12 detailed cases open |
+Final result NOT PASSED. No runtime checks rerun. Current task registry controls continuation.
 
 ## Current external oracle and bonus review
 ADR 011 supersedes synthetic-only MVP pricing. RD05 baseline source review remains historical; G05 must verify external feed mapping and actual protocol behavior. G14 evaluates ecosystem tool candidates and selection. V3/V4 require actual external-oracle consumption evidence for the claimed external pricing path; isolated synthetic liquidation tests are separately labeled. V7 records actual evidence per claimed listed tool; no bonus eligibility claim yet.

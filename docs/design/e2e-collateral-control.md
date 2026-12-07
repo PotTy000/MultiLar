@@ -1,6 +1,6 @@
 # Collateral and message contract
 
-2026-12-07 ICT. Design interfaces for the single testnet route. Ordinary receipt burn remains D01-dependent. Existing source ABI and [wire v1](phase1-wire-v1.md) are canonical for transport byte layout.
+2026-12-07 ICT. Design interfaces for the single testnet route. D01 is delegated: restricted ordinary burn with explicit redemption is the selected baseline, compatibility remains RD11 work. Existing source ABI and [wire v1](phase1-wire-v1.md) describe the implemented LOCK/RELEASE subset only; READY/CANCEL/CANCEL_ACK extensions are not yet specified or implemented.
 
 ## Interfaces and authorization
 
@@ -25,9 +25,9 @@ Monitor TTL of code, instance, nonzero balances, funded pending redemptions and 
 
 Any synchronous mint/burn/gas/transport/transfer failure rolls back the parent operation. An asynchronous delay leaves original intent pending during status/approval retrieval, gas top-up or manual execution. Never issue a replacement intent on an uncertain result; retrieve transaction by hash and validate exact command, payload and state before retry. Source remains locked if delivery is unavailable. No unilateral timeout refund, emergency withdrawal or upgrade authority. [ADR 009](../decisions/009-safe-lock-cancellation.md) supersedes the prior blanket no-refund policy: after the retry window only an authenticated terminal destination cancellation of a never-minted lock may authorize a refund to its original depositor. Exact wire, persistent tombstones, race handling and source records remain to design. Compromise requires suspending demo entry in app, preserving evidence and seeking owner authorization for any recovery that would alter rights.
 
-## D01 branch and existing code assessment
+## Delegated receipt interface and existing code assessment
 
-Both branches preserve claims and the mandatory Blend transfer surface. A rejects positive ordinary burn/burn_from, declares partial SEP-41 conformance and uses explicit redeem exclusively. B preserves full burn semantics and credits a separate persistent residual claim to the original holder, never to a spender; convert that claim to an outbound RELEASE under holder authorization and remove C only when the corresponding R is atomically created. B's exact claim, events and rights are deliberately conditional. No forfeiture or admin override. [SEP-41/Blend evidence](../research/receipt-lending-compatibility.md) · [D01](../project/decision-backlog.md#d01--ordinary-receipt-burn--phase-1--pending-2026-12-07-ict).
+Selected baseline (D01, DELEGATED_DECISION): reject positive ordinary burn/burn_from, disclose partial SEP-41 conformance, and use holder-authorized explicit redeem. Retain all backing claims. RD11 must verify exact pinned Blend transfer/settlement compatibility and negative burn behavior. The alternative residual-claim branch would credit the original holder even for delegated burn; it is not part of the selected baseline and must not be implemented or counted without a separately justified decision. C = 0 for the selected baseline. No forfeiture or admin override. See [SEP-41/Blend evidence](../research/receipt-lending-compatibility.md) and [D01 record](../project/decision-backlog.md).
 
 | Artifact | Retain/change/retest |
 |---|---|

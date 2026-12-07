@@ -1,6 +1,30 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — owner-approved Option A oracle access (2026-12-07 ICT)
+## Current checkpoint — Option A oracle execution (2026-12-07 ICT)
+
+Mode RESEARCH_AND_DESIGN_ONLY. Technical Design Gate **NOT PASSED**. Termination **BLOCKED_EXTERNAL**. Baseline 5475b72aeb923d25046140af4ad6bdba773bf733. Reference [Option A evidence and exact missing steps](../design/e2e-credit-fixture.md#option-a-execution-evidence) and [latest gate review](../design/e2e-verification.md#option-a-gate-follow-up).
+
+Executed G05.b and completed its independent one-time G05.c evidence package. Stellar Raven found Pyth, Chainlink and RedStone. Confirmed Pyth equity feed IDs, AAPL/USD spot 922 as provisional TEST-AAPL price candidate, documented self-service trial, and official Stellar Testnet verifier identity. Valid historical official signed bytes were accepted under unsigned RPC simulation at 6,125,732 (estimated verifier-only resource fee 8,763 stroops, zero auth entries); altered signature was rejected with contract error #6. A historical fixture is not evidence of live AAPL or trial authorization. Chainlink's documented self-service path is paid; no qualifying free RedStone equity delivery route was established. Existing collateral, Axelar, and Blend design remains independently recorded. No signed transaction, deployment, funding, account creation, terms acceptance, credential access, publication or product code change.
+
+### Termination ledger
+
+Verified all 28 parent and 30 stable-child registry entries, hard dependency IDs, acyclicity and DONE prerequisites, as well as material decisions, blockers and acceptance matrix. Parent statuses are rollups.
+
+| Status | Count | IDs |
+|---|---:|---|
+| DONE | 42 | RD01, RD02, RD03, RD04, RD05, RD06, RD07, RD08, RD09, RD10, RD11, RD13, G01, G03, G04, G06, G08, G09, G10, G11, G14, G01.a, G01.b, G02.a, G03.a, G04.a, G04.b, G05.a, G05.c, G06.a, G07.a, G08.a, G09.a, G10.a, G11.a, G12.a, G14.a, RD11.a, RD12.a, RD13.a, G13.a, RD14.a |
+| BLOCKED_EXTERNAL | 15 | RD12, RD14, G02, G05, G07, G12, G13, G02.b, G05.b, G07.b, G12.b, G14.b, RD12.b, G13.b, RD14.b |
+| BLOCKED_OWNER | 1 | RD13.b (RELEASE_ONLY D02) |
+| READY | 0 | — |
+| IN_PROGRESS | 0 | — |
+
+B08 requires confirmed free trial terms and secure owner provision of a credential entitled to signed AAPL/USD 922 on the allowable Stellar path, plus actual fresh verified reports. No permitted new account or credential was acquired by this run. No operational resource shortage is asserted. G02.b needs live oracle-qualified positions and auctions; RD12.b/G07.b need the exact selected fixture and setup parameters; G12.b acceptance and G13.b/RD14.b technical closure depend on those artifacts. G14.b is optional. D02 remains only publication authorization and no new product-scope approval is proposed. No READY independent technical work remains and no execution limit was invoked.
+
+Resume trigger: owner verifies no billing obligation, short trial and demo permitted-use terms, confirms the exact signed feed/channel entitlement, and securely injects PYTH_PRO_API_KEY into an approved isolated environment. Use official direct signed access for two fresh advancing regular-session AAPL 922 samples, test through the deployed verifier read-only and reconcile freshness/replay, exact Blend mapping and fees. Only on qualification dispatch G02.b/RD12.b/G07.b and later G12.b/G13.b/RD14.b. Reopen a fallback when materially new qualifying evidence exists; do not repeat identical provider or historical verifier checks.
+
+Evidence persisted to main and read back at immutable commits, including registry e9a7b17ad8e0cf6ab3eecdc7e54c4b8eda244bdf, refined fixture evidence dfa799455e5a486bbc193692cdf60ec4f47968c0, blockers 531f50bcc39bd6b2da85ecc6b94081b68d8554b3, review 5b7ec7bb81ac1f1fadd15ab25c03398334ac3004 and gate 499d3da1642084f420bca72782188801c6ef6209.
+
+## Historical checkpoint — owner-approved Option A oracle access (2026-12-07 ICT)
 
 Mode RESEARCH_AND_DESIGN_ONLY. Technical Design Gate NOT PASSED. Baseline 718594d519d7466fa7cdfa220e64ba86fd00db04. Owner approved free official self-service API credentials for signed oracle retrieval under ADR 003/011; no partnership, manual provider approval, real spending, secret exposure or new price-signing authority. This is a policy/design documentation update, not an executed research run or a new termination ledger. No actual provider entitlement, credential, asset, quote or integration verified. G05 and G05.b READY; 41 DONE, 13 BLOCKED_EXTERNAL, 1 BLOCKED_OWNER (RD13.b release only), 2 READY, 0 IN_PROGRESS across 57 parent/child entries. B08 OPEN_FEASIBILITY; B06 unchanged.
 

@@ -154,3 +154,7 @@ The [expanded G05.b execution](e2e-credit-fixture.md#asset-first-execution-evide
 
 ## Owner-approved Option A reopening (2026-12-07 ICT)
 G05.b is READY for the [credential-enabled signed oracle resolution](e2e-credit-fixture.md#credential-enabled-oracle-resolution) under ADR 003/011. Earlier keyless negative results remain valid within their tested scope. Technical gate NOT PASSED; no new verified access, price, provider, runtime or integration evidence. All mandatory acceptance conditions remain.
+
+## Option A gate follow-up
+
+[Credential-enabled evidence](e2e-credit-fixture.md#option-a-execution-evidence) advances the verified provider and verifier boundary: official symbol 922, observed Stellar Testnet Pyth deployment and signer list, positive historical proof and a one-byte changed signature rejection. A currently entitled trial and a fresh signed AAPL sample are absent. Thus live stock/ETF consumption in the final SEP-40/Blend fixture, economic liquidation and manifest checks remain open. Technical Design Gate **NOT PASSED**. Existing independent architecture and acceptance decisions retain their evidence. For the next oracle check, obtain authorized secure access, verify two advancing signed 922 samples, prove exact base/decimal mapping and simulate wrong feed, stale, equal timestamp, future, market session and lost credential handling before proceeding to final fixture design. No real provider spend, credentials or testnet transactions were made in this run. D02 publication authorization and optional G14.b are separate from these checks.

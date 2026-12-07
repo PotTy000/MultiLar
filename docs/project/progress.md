@@ -1,14 +1,46 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — Work controller normalization (2026-12-07 ICT)
+## Current checkpoint — dependency-driven design execution (2026-12-07 ICT)
+
+Mode RESEARCH_AND_DESIGN_ONLY. Technical Design Gate **NOT PASSED**. Termination **BLOCKED_EXTERNAL**. Baseline a2c76dc9ebc394ac023ec7dea6455bcd2c1d0ad7. Resume solely from the [canonical registry](e2e-gap-worklist.md) and [current gate review](../design/e2e-verification.md#dependency-driven-gate-review--2026-12-07-ict). Completed all independently feasible technical design children defined in the reconciled registry. D02 is the previously recorded release-only authorization and does not prevent technical completion.
+
+### Evidence and durable checkpoint
+
+- [Collateral control](../design/e2e-collateral-control.md): READY, CANCEL/ACK, persistent authorization, exact fees and state transitions. Independent codec vectors and read-only prior ID check. Source-level standard transfer/allowance compatibility, with positive ordinary burn restricted.
+- [Credit fixture](../design/e2e-credit-fixture.md): six release Wasms matched official hashes and ABIs against pinned bundled files, with source/licensing provenance. Local exact integer checks crossed the independent backstop activation threshold at 91.03 CPAL under specified synthetic balances; selected allocation 95 CPAL with separate lender and maker test liquidity. Conditional healthy/partial/full auction math, official atomic setup feasibility pattern and exact source interfaces. No funded/activated fixture or independent reproducible rebuild claimed.
+- [Application and operations](../design/e2e-operations.md), [validation](../design/e2e-verification.md) and [tool eligibility](hackathon-criteria.md): exact persistence/projection and read API, wallet/gas recovery behavior, deployment requirements and acceptance vectors. Optional smart wallet via direct RPC and qualified Reflector USDC reference, conditional on the complete oracle path. Existing Phase 0 product-independent evidence remains historical.
+- Stellar Raven executed targeted official-doc, Scout and Axelar skill discovery. Unsigned SDF RPC simulations at 6124922 returned public Reflector USDC/USD 100027266459596 at timestamp 1796648100 (14 decimals) and AAPL None. Provider config and actor roles are snapshotted separately; result is bounded to inspected contracts. Read-only checks, SHA/ABI verification and local design calculations ran; there were zero deployments, signatures, new transactions or product code changes in this execution.
+
+### Termination ledger
+
+Rescanned RD01–RD14, G01–G14 and all stable child IDs, blockers, risks and V0–V7 acceptance design. Checked hard dependency references, acyclicity and DONE prerequisites. Counts combine 28 parent and 29 child entries; parent rows are rollups.
+
+| State | Count | IDs |
+|---|---:|---|
+| DONE | 41 | RD01, RD02, RD03, RD04, RD05, RD06, RD07, RD08, RD09, RD10, RD11, RD13, G01, G03, G04, G06, G08, G09, G10, G11, G14, G01.a, G01.b, G02.a, G03.a, G04.a, G04.b, G05.a, G06.a, G07.a, G08.a, G09.a, G10.a, G11.a, G12.a, G14.a, RD11.a, RD12.a, RD13.a, G13.a, RD14.a |
+| BLOCKED_EXTERNAL | 15 | RD12, RD14, G02, G05, G07, G12, G13, G02.b, G05.b, G07.b, G12.b, G14.b, RD12.b, G13.b, RD14.b |
+| BLOCKED_OWNER | 1 | RD13.b (RELEASE_ONLY D02) |
+| READY | 0 | — |
+| IN_PROGRESS | 0 | — |
+
+B08 root: no qualifying externally authenticated public testnet AAPL/USD reference established under ADR 011 and Zero Partnership Dependency. Attempt 1: provider testnet configuration and independent unsigned Reflector contract calls confirm exact named stock absence in the examined scope. Attempt 2 (distinct sources): exact Chainlink Stellar Testnet and Sepolia catalogs have no AAPL, Pyth exposes a Stellar Testnet verifier and AAPL coverage but documented signed-update delivery requires private API authentication, and DIA's public AAPL HTTP response has no authenticated on-chain verification path in the examined provider docs. The official-source and read-only approaches are exhausted for the inspected candidates. Do not repeat identical queries without changed provider data or a distinct verified source. Keep the stock asset and production/financial authority unchanged. No viable concrete business-model change was selected or queued.
+
+Precondition-dependent work: G05.b is the root, G02.b is the external auction/loan feasibility lane, RD12.b/G07.b require the selected oracle and exact fixture prerequisites, G12.b is the final derived acceptance, G13.b/RD14.b are final gate closure. Optional G14.b needs actual qualifying oracle plus smart wallet evidence and is excluded from the gate. B06 includes exact native spend limits/role allocation and selected-manifest initializer proof; artifact provenance and conditional fixture setup are established. No resource shortage or actual environment limit asserted. D02 is publication only, no action performed.
+
+Next dispatch trigger: official provider or approved route change yields permissionless verifiable AAPL/USD inputs. Resume G05.b with unsigned address/asset/denomination/freshness and continuity checks, then propagate through G02.b/RD12.b/G07.b and run G12.b/G13.b/RD14.b review. Use only the original registry and checkpoint; runtime actions still require applicable authorization.
+
+Persisted to main and verified by immutable-commit content read-back, including collateral security design 04988ce86ac03c8ce4793909b10bdfac98a433e3, fixture/ABI evidence 4bf6251805fdd23cba30c1c9d68fb7d944df199c, operations f6cc289fe9d4b094de4e2e88cefa829df493016f, review b6c04afaac9fa8ccc30c5f2f8c8c19c778a3d61b, registry f8978aed74daabdf033cecb511cab9698c84cd26 and gate b74cf35befbfd151f20ceedad43806c250949c78. This record is itself read back at its resulting commit; the hash is reported with the run.
+
+## Historical checkpoints (non-executable)
+The following original records are preserved for provenance. Instructions, task statuses and next actions in this section were valid only at their original checkpoint and must never be treated as current execution instructions.
+
+### Historical Work controller normalization — Work controller normalization (2026-12-07 ICT)
 Mode: RESEARCH_AND_DESIGN_ONLY. Design gate: NOT PASSED. Reviewed baseline 7d171bb785507f82ea906ec2a5e050656b470f62. W01–W06 workflow consistency normalization only; see the [sole Work controller](autonomous-rd.md#chatgpt-work--dependency-driven-execution-controller-2026-12-07-ict). Owner-approved ADRs 001–014 remain binding. Autonomous technical decisions and retrospective review are nonblocking. D01 is now delegated rights-preserving interface design; RD11 compatibility still open. D02 is publication-only; B06 feasibility research remains READY, actual execution requires authorized test resources.
 
 Canonical task state: [RD01–RD14 and G01–G14 registry](e2e-gap-worklist.md). Resume the highest-priority feasible independent work (G01/G02/G03 and RD11/RD12), then all remaining independent subsets, including G14. Do not stop for routine decisions, a document/phase, or a pending publication question. Use the registry for exact statuses and closure evidence. Update this single checkpoint and termination ledger when a research run ends. No RD/G closure or technical evidence changed: 10 baseline parent tasks DONE, 18 parent tasks READY before child decomposition. This is a governance edit requested by the owner, not a started R&D execution or a termination ledger for one. No new product code, transaction, deployment, test or integration evidence. Next explicit execution request starts the sole controller, which splits partly blocked tasks before dispatch.
 
 Existing evidence: [Phase 0 final](../validation/phase0-final.md), [fees](../validation/phase0-receipts.md), [product wire/vault](../design/phase1-wire-v1.md), [conditional architecture](../design/e2e-architecture.md), [review and acceptance matrix](../design/e2e-verification.md). Existing EVM 13/13 and Rust 5/5 local/CI evidence is historical, not integrated product validation. No product deployment.
 
-## Historical checkpoints (non-executable)
-The following original records are preserved for provenance. Instructions, task statuses and next actions in this section were valid only at their original checkpoint and must never be treated as current execution instructions.
 ### Historical autonomy clarification checkpoint — 2026-12-07 ICT
 Owner explicitly requests autonomous technical decisions without repeated A/B approval questions. Updated classification and escalation filters in AGENTS.md, autonomous-rd.md, backlog, gate, worklist and decision index: choose and document in-scope technical decisions, REVIEW_ONLY is non-blocking, escalate only actual authority-boundary changes, isolate blocked actions. Reassess D01's rights-preserving interface on compatibility evidence; D02 publication remains pending and B06 feasibility open. Continue G01–G14 and RD inventory, including G09–G12/G14 without routine owner review. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED; no new technical feasibility or runtime evidence and no implementation authorized.
 

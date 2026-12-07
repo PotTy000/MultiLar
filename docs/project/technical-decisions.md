@@ -1,4 +1,6 @@
 # Technical decision index
+
+> **Current applicability:** TEST-USTRY/mlUSTRY selected; design closure is tracked only in the [registry](e2e-gap-worklist.md). Earlier status phrases are decision-time context. D06 defers all execution verification; B06 is not a design blocker.
 2026-12-07 ICT. Detailed rationale belongs in linked ADR/design/research; avoid duplication.
 
 | Decision | Status | Source |
@@ -27,7 +29,7 @@ For future delegated decisions record date, alternatives, choice, rationale, pin
 
 - [Phase 0 receipt evidence](../validation/phase0-receipts.md) closes ADR 005's original testnet evidence gate.
 - [Collateral wire v1](../design/phase1-wire-v1.md) and the Sepolia vault use a fixed demo cap, exact precision conversion and immutable deployment identity. Solidity and Rust matched the same wire vectors.
-- [Receipt/Blend compatibility](../research/receipt-lending-compatibility.md) is source-level evidence. D01 is delegated: reject positive ordinary burn/burn_from, preserve all claims through explicit holder-authorized redeem; disclose partial SEP-41 conformance. Exact compatibility remains RD11 work; no runtime claim.
+- [Receipt/Blend compatibility](../research/receipt-lending-compatibility.md) is source-level evidence. D01 is delegated: reject positive ordinary burn/burn_from, preserve all claims through explicit holder-authorized redeem; disclose partial SEP-41 conformance. RD11 pinned Blend source-level compatibility is DONE; no runtime claim.
 
 ## D01 delegated interface baseline (2026-12-07 ICT)
 Selected restricted ordinary burn rather than residual-claim complexity or forfeiture. The pinned SEP-41/Blend source review supports transfer-based integration; the restricted interface must still be verified against exact upstream paths. Existing redemption rights are preserved; no new privilege or economic rights change. REVIEW_ONLY; no owner approval gate. See RD11 in the canonical registry.

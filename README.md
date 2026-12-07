@@ -1,5 +1,7 @@
 # MultiLar
 
+> **Current stage — D06:** research and system design only. No new code, builds, simulation, deployment, wallet provisioning or measured runtime evidence. See [binding gate](docs/project/e2e-design-gate.md) and [current checkpoint](docs/project/progress.md). Historical tests and implementation runbooks are not current dispatch instructions.
+
 **Multi-chain Assets. Stellar Credit.**
 
 MultiLar is a proposed cross-chain RWA collateral infrastructure built on Stellar. It aims to let users borrow stablecoins on Stellar against tokenized stocks, ETFs and bonds locked on their original supported blockchains, without selling or bridging the underlying collateral to open a loan.
@@ -72,4 +74,4 @@ See the [canonical MVP architecture](docs/design/e2e-architecture.md) and [desig
 
 ## Current Oracle direction (D05)
 
-Owner approved Reflector Mainnet public Pulse with a trusted MultiLar-operated relayer for an isolated valueless Testnet demo. Reflector Mainnet observations qualified both CETES and USTRY. The design selects TEST-USTRY on Ethereum Sepolia and its mlUSTRY receipt on Stellar Testnet. The selected Blend fixture still requires exact initialization and role/fee feasibility (B06). [Selected design](docs/design/e2e-credit-fixture.md#d05-observed-prices-and-selected-fixture--2026-12-08-ict) · [Technical Design Gate](docs/project/e2e-design-gate.md).
+Owner approved Reflector Mainnet public Pulse with a trusted MultiLar-operated relayer for an isolated valueless Testnet demo. Reflector Mainnet observations qualified both CETES and USTRY. The design selects TEST-USTRY on Ethereum Sepolia and its mlUSTRY receipt on Stellar Testnet. The selected Blend fixture requires final symbolic initialization/role/fee design (RD12.b). B06 actual initialization, auth and fee verification is deferred to implementation under D06. [Selected design](docs/design/e2e-credit-fixture.md#d05-observed-prices-and-selected-fixture--2026-12-08-ict) · [Technical Design Gate](docs/project/e2e-design-gate.md).

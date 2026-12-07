@@ -44,3 +44,6 @@ Baseline 4697208316de98b497091a9460cd4517a6edc257. CF01–CF03 active policy/dis
 
 ## Strict design-only stage boundary (2026-12-08 ICT)
 Owner clarified that current work is architecture and design, not execution. Baseline e8f775d976ebbe4a2e39be0ef3696a385a15d3f0. D06 updates governance, gate, task registry, checkpoint and B06 classification. Remaining design specification is actionable; actual initializer/auth/fee/runtime checks deferred with explicit acceptance. No new runtime evidence or gate PASS. Preserve existing source and historical evidence.
+
+## D06 instruction and status normalization (2026-12-08 ICT)
+Baseline 08fb5d60ff5812a3d7ab4feb1163d0d23f4b537e. Reconciled controller, registry, checkpoint, gate, README, risk/decision and hackathon instructions. Added WAITING_DEPENDENCY for internal design edges and DEFERRED_VALIDATION for later-stage optional evidence. B06 execution is not a design blocker; 47 DONE, 2 READY, 8 WAITING_DEPENDENCY, 1 DEFERRED_VALIDATION, 1 release-only BLOCKED_OWNER, zero BLOCKED_EXTERNAL/IN_PROGRESS. No task completion, gate PASS, implementation or runtime evidence asserted.

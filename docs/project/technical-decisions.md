@@ -9,7 +9,8 @@
 | Sepolia/Stellar Axelar GMP | OWNER APPROVED for MVP validation; testnet delivery verified | [005](../decisions/005-source-chain-messaging.md), [evidence](../validation/phase0-final.md) |
 | Custom receipt, exact one-to-one 18-to-7 normalization | DELEGATED DESIGN; final burn semantics pending D01 | [Collateral contract](../design/e2e-collateral-control.md) |
 | Wire v1, bounded TTL and same-intent recovery | DELEGATED DESIGN; current wire tested, controller runtime unverified | [Wire v1](../design/phase1-wire-v1.md), [contract](../design/e2e-collateral-control.md) |
-| Isolated Blend v2, synthetic SEP-40 feed and funded direct maker | DELEGATED DESIGN; fixture funding/activation unverified | [Credit fixture](../design/e2e-credit-fixture.md) |
+| Independent unmodified Blend v2 fixture with team-issued mock assets (Option B) | OWNER APPROVED route; funding/activation unverified | [ADR 006](../decisions/006-isolated-blend-fixture.md), [credit fixture](../design/e2e-credit-fixture.md) |
+| Synthetic SEP-40 feed and funded direct maker | DELEGATED DESIGN; runtime unverified | [Credit fixture](../design/e2e-credit-fixture.md) |
 | EIP-1193/Varial wallets, read-only observer and PostgreSQL | DELEGATED DESIGN; no product implementation | [Operations](../design/e2e-operations.md) |
 
 For future delegated decisions record date, alternatives, choice, rationale, pinned sources, E2E compatibility, risks, acceptance tests and implementation/verification status. Material owner decisions go to backlog, not this table as accepted.

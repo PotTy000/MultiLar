@@ -18,6 +18,8 @@ This repository is the canonical source of truth for MultiLar. The human owner r
 
 ## Hackathon delivery rule — Zero Partnership Dependency (approved)
 
+- Owner-approved ADR 006 selects a self-contained unmodified Blend v2/Comet testnet fixture with team-issued valueless mock assets. Public Blend inventory is not the required route. Feasibility remains open; no deployment or implementation authorization.
+
 - Do not make the required MVP path depend on a partner response, listing approval from an external admin, private API key, real market maker or third-party capital.
 - Prefer public testnet contracts, open-source SDKs and permitted self-deployed integration fixtures. A team-configured testnet pool using an existing lending protocol and test funds is allowed only for the demo; never reinterpret this as approval to operate a production lending pool.
 - A team-controlled funded demo maker/liquidator may sign and execute genuine testnet liquidation. Octarine network/API and real makers are optional production candidates, not MVP blockers. Do not bypass access controls or use anyone else's capital.

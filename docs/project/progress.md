@@ -1,5 +1,8 @@
 # Progress and resume checkpoint
 
+## ACTIVE owner decision checkpoint — 2026-12-07 ICT
+Owner selected Option B, the self-contained unmodified Blend v2/Comet testnet fixture with team-issued mock assets ([ADR 006](../decisions/006-isolated-blend-fixture.md)). Route selection is resolved; B06 remains open for source/license, initializer, independent threshold and test resource feasibility. G01/G02 continue on the selected route; other independent gaps remain READY. D01/D02 unchanged. RESEARCH_AND_DESIGN_ONLY, gate NOT PASSED. No new runtime evidence or product deployment; prior checkpoints below retain historical context.
+
 ## ACTIVE continuation checkpoint — E2E gap resolution (2026-12-07 ICT)
 Supersedes previous active checkpoint. Baseline 5b7f740c40246ecd50e4ca981abf7650e8aea3b6. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. The first design run completed conditional blueprint coverage but did not exhaust independent detailed design work. [G01–G13 active worklist](e2e-gap-worklist.md) is now mandatory alongside RD01–RD14. Start P0 and independent P1/P2 subsets; do not wait for D01 or B06. D02 remains submission-only. Review exact source, resolve gaps in canonical design docs, update task evidence and termination ledger. This governance/static-review update does not close research tasks or authorize product implementation. Existing code, evidence and owner decisions unchanged.
 

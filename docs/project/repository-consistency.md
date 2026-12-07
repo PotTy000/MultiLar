@@ -14,7 +14,7 @@ Date: 2026-12-07 ICT. Reviewed baseline 4ca79c129a112ef4230ece9bcdda80eb3c50353f
 | CF-09 | phase0.yml watches all contracts/** | Product EVM and Stellar wire are outside the historical glob. |
 | CF-10 | phase0-deploy.yml testnet job lacks explicit main guard (depends on guarded checks job) | Explicit main guard added in this work package; the existing checks dependency continues to apply. |
 | CF-11 | .gitignore lacks node_modules and generated phase0 evidence JSON patterns | Resolved with narrow exclusions and product dependency checkout ignore. Canonical docs and lockfiles remain tracked. |
-| CF-12 | ping-pong script can return delivery_pending with successful workflow exit | OPEN reporting distinction; workflow success alone is not delivery proof; inspect evidence state. |
+| CF-12 | ping-pong script can return delivery_pending with successful workflow exit | Operational interpretation recorded; use receipt evidence and final state, never the successful workflow exit alone. The existing manual probe retains its polling behavior. |
 | CF-13 | security.mjs limitations describe only its own original suite and say mock-only | Historical suite limitation; later approved-message tests separate; do not infer full system security from either alone. |
 | CF-14 | PoC Stellar tests mock_all_auths; production TTL/restoration and auth not proved | OPEN product tests; enforced admin RPC simulation is separate evidence. No blind reuse of probe TTL policy. |
 
@@ -27,3 +27,7 @@ No contract code/workflow changes, deployments, transaction submissions, key acc
 
 ## Follow-up (2026-12-07 ICT)
 Read the current gate and historical PoC runbook and implementation evidence, reviewed workflow and product build separation, and cross-checked the original receipt logs against chain reads. The earlier static findings above record their original scope. The positive fixture destination receipt was recovered. Historical PoC-only tooling hygiene and product controller tests remain independent follow-up tasks. No original tests or deployments were repeated.
+ 
+## Historical documentation consistency pass (2026-12-07 ICT)
+
+Reviewed all ADR, research and validation documents in the GitHub comparison against the repository root. Scope reconciliation notes distinguish tokenless and RFQ alternatives, historical partner gates and the approved zero-partnership fixture. Dated validation notes retain their original observations; current summaries link to the final receipt evidence. Confirmed product EVM and Stellar wire workflows succeeded. PoC toolchain pinning, product-level controller auth/TTL verification, and full live product validation remain tracked separately.

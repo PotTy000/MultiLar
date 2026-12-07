@@ -31,3 +31,11 @@ TEST-AAPL is implemented as an isolated 18-decimal mock ERC-20. The clean Foundr
 - Added a read-only first-step Blend preflight. Current testnet fixture listing, activeness, liquidity and oracle remain to be verified. No Phase 1 contracts have been deployed.
 
 Next: read the product EVM, Stellar wire and Blend preflight workflow results on this commit. Verify Blend factory/backstop bytecode/interfaces and funding needs. Independently implement and test the Stellar controller's irreversible message receipt state and holder-authorized redemption interfaces. D01 blocks finalized receipt burn behavior and integrated collateral deployment; preserve receipt claims pending that decision. Any eventual live route must bind canonical Stellar and Sepolia peers, check actual asset/gateway/testnet instances, and demonstrate 10 → mint 10 → transfer/redeem 3 → release 3 → redeem/release 7 with transaction evidence.
+
+## Verification and resume checkpoint (2026-12-07 ICT)
+
+- Main implementation commit `98887397d273b5607cb10616ab9786326c863c7e`: [EVM CI](https://github.com/PotTy000/MultiLar/actions/runs/47724356321) passed 13/13; [Stellar wire CI](https://github.com/PotTy000/MultiLar/actions/runs/47724356300) passed 5/5 and the wasm32v1-none build. The original manual deployment workflow was not dispatched.
+- The first read-only Blend workflow failed during transport. The cURL-based check reached the official Soroban testnet and verified seven live published instances, matching five Wasm hashes. The sample pool was Admin Active at the checked ledger. See [Blend evidence and limitations](../research/receipt-lending-compatibility.md#live-read-results).
+- Repository historical ADR/research/validation consistency pass used the complete GitHub compare inventory against root `35509e6`. Phase 0 original and positive fixture receipts are verified; proposal-era instructions are labelled or linked to the current record.
+
+Resume on the latest main. [Wire v1 controller integration order](../design/phase1-wire-v1.md#stellar-implementation-checkpoint) gives the next concrete dependency-ready work. Continue isolated controller and receipt authorization tests and preflight test gas/capital requirements. D01 separately gates ordinary-burn policy and finalized receipt use. Do not send new Phase 0 probes or claim product deployment or E2E.

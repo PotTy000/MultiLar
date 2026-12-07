@@ -1,6 +1,6 @@
 # Phase 0 implementation
 Date: 2026-12-06
-Status: live round trip and planned security checks PASS; fee evidence review open. Historical entries below retain their original observations.
+Status: preserved implementation and historical run notes. For current Phase 0 results, use [final evidence](phase0-final.md) and [receipt reconciliation](phase0-receipts.md).
 
 Two testnet-only endpoints implement ADR 005 and the ping-pong runbook. EVM uses AxelarExecutable from pinned upstream source 30196ca7cb9479fd5f79f0668523bd2a488093ed (MIT). Stellar uses the Axelar SDK from 6bcf034cd2cacc1899d2231c9b9cd362f4c6e2eb (MIT OR Apache-2.0). No copied upstream example contract. Foundry, Rust 1.93 and SDK 25.3.1 are PoC tooling choices, not a full product stack decision. Transitive Cargo lockfile not yet generated. SDK versions and deployed interface compatibility still need build/runtime tests.
 
@@ -58,4 +58,4 @@ Run #8 https://github.com/PotTy000/MultiLar/actions/runs/47700554217: exact gate
 Run https://github.com/PotTy000/MultiLar/actions/runs/47701790026: 12/12 named checks PASS (13 conditions including unique PONG event), exact contract errors asserted; state remains 2/true/true. Ethereum PONG execution tx 0x89d33151f21881df87b839a6fba054cb34079028230e14a2a20181b988e8fd89, block 12284550, command 0xe53787c73bfcf610c9f296c3052d2fe766b4aa95638e4a067e5b1c9dc03c8fae, actual execution fee 63504190984 wei. This is live RPC simulation, not submitted negative transactions. No live proof yet of approved wrong-peer, approved malformed payload, distinct approved message with duplicate business ID, or enforced Stellar admin authorization. Original endpoints are immutable and cannot originate arbitrary malformed/duplicate messages; use isolated sender and receiver fixtures without changing the original deployments. Full Phase 0 gate remains open.
 
 ## Phase 0 final review (2026-12-07 ICT)
-The planned testnet messaging and security checks passed. See [final evidence](phase0-final.md) for run IDs, transaction identifiers and limitations. Fee reconciliation remains incomplete; Phase 1 design is proposed, implementation remains gated. No production approval.
+The planned testnet messaging and security checks passed. See [final evidence](phase0-final.md) for run IDs, transaction identifiers and limitations. Original and positive-fixture fee and timing evidence was subsequently reconciled in the [receipt report](phase0-receipts.md). See [current progress](../project/progress.md) for product work. No production approval.

@@ -21,4 +21,4 @@ Source-chain comparison completed; Ethereum Sepolia and Axelar GMP selected for 
 Related: [asset research](../research/collateral-asset-selection.md), [ADR 003](003-zero-partnership-dependency.md).
 
 ## Source precision decision (2026-12-07 ICT)
-Owner approved 18 decimals for the TEST-AAPL ERC-20 mock token. The prior 7-decimal source proposal is superseded. Receipt precision (7 candidate), exact normalization/rejection policy and backing ratio remain proposed; see [Phase 1 design](../design/phase1-collateral.md). No implementation or deployment yet.
+Owner approved 18 decimals for the TEST-AAPL ERC-20 mock token. The prior 7-decimal source proposal is superseded. The source token is implemented and locally tested. [Wire v1](../design/phase1-wire-v1.md) specifies the delegated 7-decimal integer conversion and quantity backing for the test asset. No product deployment is verified.

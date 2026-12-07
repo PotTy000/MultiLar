@@ -1,6 +1,30 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — asset-first oracle research reopened (2026-12-07 ICT)
+## Current checkpoint — asset-first oracle research execution (2026-12-07 ICT)
+
+Mode RESEARCH_AND_DESIGN_ONLY. Technical Design Gate **NOT PASSED**. Termination **BLOCKED_EXTERNAL**. Resume baseline 8912ebf1a31c9a796589f19c7a4db53aba3a07e4. The previously completed design work retains its evidence. The new run dispatched G05.b and exhausted identified feasible research within the approved scope. [Expanded oracle evidence](../design/e2e-credit-fixture.md#asset-first-execution-evidence-2026-12-07-ict) and [gate review](../design/e2e-verification.md#asset-first-follow-up-gate-review-2026-12-07-ict) are current.
+
+G05.b used Stellar Raven discovery, official configuration and issuer sources, read-only RPC and deployed Wasm interface checks. Eight listed Reflector Testnet and four Mainnet inventories read successfully. No qualifying stock/ETF intersection established; positive Testnet USDC price proves only the quote asset. xStocks verified six stock/ETF counterpart addresses on Ethereum Mainnet, which is issuer context for a valueless Sepolia mock. Checked direct native RedStone Testnet SEP-40, scoped fallback provider inventory and authentication (RedStone, Chainlink, Pyth, DIA), and authenticated price delivery through the already approved Sepolia/Axelar route. None met the complete condition. Private signed update access, unreliable/absent public packages, source-only Mainnet prices and unsigned HTTP are recorded separately. No ticker selection, business model change, release, deployment, signing, spending, execution of asset transactions or product implementation occurred.
+
+### Termination ledger
+
+Acyclicity, all hard child dependency IDs, DONE prerequisites, B06/B08, V0–V7 and remaining RD/G readiness were checked. Table combines 28 parent rollups and 29 stable children. Both reopened entries (G05 and G05.b) moved from READY to BLOCKED_EXTERNAL. No feasible independent work or declared runtime/access limit remains pending.
+
+| Status | Count | IDs |
+|---|---:|---|
+| DONE | 41 | RD01, RD02, RD03, RD04, RD05, RD06, RD07, RD08, RD09, RD10, RD11, RD13, G01, G03, G04, G06, G08, G09, G10, G11, G14, G01.a, G01.b, G02.a, G03.a, G04.a, G04.b, G05.a, G06.a, G07.a, G08.a, G09.a, G10.a, G11.a, G12.a, G14.a, RD11.a, RD12.a, RD13.a, G13.a, RD14.a |
+| BLOCKED_EXTERNAL | 15 | RD12, RD14, G02, G05, G07, G12, G13, G02.b, G05.b, G07.b, G12.b, G14.b, RD12.b, G13.b, RD14.b |
+| BLOCKED_OWNER | 1 | RD13.b (RELEASE_ONLY D02) |
+| READY | 0 | — |
+| IN_PROGRESS | 0 | — |
+
+B08 requires a verified, timely, USD-denominated stock/ETF quote in the approved Testnet route and no mandatory private credential, partner listing or real spend. G02.b depends on that exactly priced fixture for borrowing and auction design; RD12.b and G07.b need the agreed feed and selected manifest for initialization, role and fee feasibility; G12.b depends on those outputs; G13.b and RD14.b close only after those prerequisites. G14.b is optional and additionally needs meaningful wallet/tool evidence. RD13.b awaits previous D02 release authority; no new business decision is required to preserve the current design. B06 role/gas evidence remains conditional, and test inventory absence is not asserted.
+
+Reopen G05.b on a changed official inventory, a previously untested documented permissionless provider-signed route or separate approved scope change. Verify exact economic reference, signer/proxy, denomination, original timestamps, access and continuity first; dispatch G02.b/RD12.b then G07.b/G12.b/G13.b/RD14.b if successful. Avoid repeating identical negative probes under the same scope and versions.
+
+Repository work verified by immutable commit reads, including registry 936bf0fec0435e204263405425e5de48959155ce, fixture evidence 86b74f4bd95f1d36b978dd7affbd5116c2714004, blockers 39b1afd0a8ccd4182b1448d853854bca20958fbb, gate e047abdb62c50f89af018c81aa4466ac64a9306d and review 0135f064d28196b1366e46be982f71877794a184.
+
+## Historical checkpoint — asset-first oracle research reopened (2026-12-07 ICT)
 
 Mode RESEARCH_AND_DESIGN_ONLY; Technical Design Gate NOT PASSED. Owner requested the broader Reflector/Ethereum stock/ETF intersection flow. Baseline a958c118ed2303a0e7f0edfef6d8ca64ebde6921. This documentation update is not a research execution or a new termination ledger. G05 and G05.b are READY (parent rollup and dispatchable child); 41 DONE, 13 BLOCKED_EXTERNAL, 1 BLOCKED_OWNER (RD13.b release only), 2 READY, 0 IN_PROGRESS across 57 parent/child entries. B08 remains unresolved, but is OPEN_FEASIBILITY. No new oracle evidence, selected asset, product code, deployment, transaction or test. Prior AAPL evidence and all other completed work are retained.
 

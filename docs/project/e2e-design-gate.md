@@ -60,3 +60,6 @@ Evaluate G14 alongside G01–G13 and RD01–RD14. External oracle ADR 011 and th
 
 ## Autonomous decision enforcement (owner clarification)
 Apply the autonomous-by-default classification in autonomous-rd.md. Routine and significant in-scope technical decisions are chosen and recorded without approval gates; REVIEW_ONLY never blocks continuation. Escalate only actual authority-boundary changes with isolated dependencies. D01 is delegated. RD11 closes pinned Blend source-level compatibility only; product integration requires future runtime evidence, and rights changes still require owner approval. D02 still requires explicit publication authorization. Neither a review-only decision nor a completed phase is a valid termination condition. Preserve the design gate, execution mode and separate implementation authorization.
+
+## Securities scope reaffirmation (2026-12-07 ICT)
+G05.b reopened for [securities/bond research](../design/e2e-credit-fixture.md#securities-and-bond-continuation). Gold excluded; one qualifying stock/ETF/bond only. Existing Ethereum Sepolia route remains approved. Gate NOT PASSED; no verification requirement waived.

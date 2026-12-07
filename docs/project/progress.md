@@ -1,6 +1,12 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — Option A oracle execution (2026-12-07 ICT)
+## Current checkpoint — securities scope reaffirmed, bond research reopened (2026-12-07 ICT)
+
+Mode RESEARCH_AND_DESIGN_ONLY; Technical Design Gate NOT PASSED. Baseline ca4b8aed718051c326ce2f4d9ecfdab19249b4eb. Owner reaffirmed product scope as tokenized stocks, ETFs and bonds only (2026-12-07 ICT); gold, commodities and other RWA categories are excluded. Permit one eligible mock security/bond for MVP, with no production asset selection. Research Ethereum and Base issuer counterparts; Ethereum Sepolia/Stellar Testnet via Axelar remains the approved deployment route. Base is research-only unless separately approved under ADR 005. Mainnet read-only reference research is allowed; independent authenticated Testnet price consumption remains mandatory under ADR 011. No trusted team price publisher, real spending, mainnet writes or implementation authorized.
+
+Official Etherfuse Base/Stellar pages, Reflector Beam interface, RedStone SEP-40 announcement and AXIS Testnet documentation corroborate a distinct CETES native-Testnet feasibility lane. No new RPC price simulation, subscription, funding, deployed product or issuer asset access established. Prior Pyth G05.c proof retained within its original scope. Registry: 42 DONE, 13 BLOCKED_EXTERNAL, 1 BLOCKED_OWNER (RD13.b release only), 2 READY (G05/G05.b), 0 IN_PROGRESS, 58 entries including parents. B08 OPEN_FEASIBILITY. Next dispatch G05.b: [securities/bond research](../design/e2e-credit-fixture.md#securities-and-bond-continuation). No Work run launched. Reopen affected design tasks after actual qualifying asset selection. Earlier checkpoint below is historical.
+
+## Historical checkpoint — Option A oracle execution (2026-12-07 ICT)
 
 Mode RESEARCH_AND_DESIGN_ONLY. Technical Design Gate **NOT PASSED**. Termination **BLOCKED_EXTERNAL**. Baseline 5475b72aeb923d25046140af4ad6bdba773bf733. Reference [Option A evidence and exact missing steps](../design/e2e-credit-fixture.md#option-a-execution-evidence) and [latest gate review](../design/e2e-verification.md#option-a-gate-follow-up).
 

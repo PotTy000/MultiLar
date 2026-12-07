@@ -50,3 +50,7 @@ Baseline 08fb5d60ff5812a3d7ab4feb1163d0d23f4b537e. Reconciled controller, regist
 
 ### D06 specification and ADR sweep
 Follow-up to 4fada7e: reconciled current fixture/verification references, selected USTRY asset, architecture, ADRs and operations. Existing historical Phase 0, prior provider evidence and future runtime test plans preserved. B06 remains IMPLEMENTATION_VALIDATION_REQUIRED, no external design blocker recorded. This is a documentation consistency pass, not execution of RD12.b or final technical review.
+
+## D06 final design closure (2026-12-08 ICT)
+
+Reconciled active AAPL-vs-USTRY wording and native Testnet-oracle fallback with the selected D05 route; clarified B06 runtime obligations, reserve queue/apply authority, backstop constructor order, and exact role/manifest boundaries. Final [gate assessment](../design/e2e-verification.md#d06-final-design-gate-review) passes at design evidence level. Prior checkpoints and prototype artifacts retain their timestamps and evidence labels.

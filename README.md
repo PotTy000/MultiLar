@@ -1,6 +1,6 @@
 # MultiLar
 
-> **Current stage — D06:** research and system design only. No new code, builds, simulation, deployment, wallet provisioning or measured runtime evidence. See [binding gate](docs/project/e2e-design-gate.md) and [current checkpoint](docs/project/progress.md). Historical tests and implementation runbooks are not current dispatch instructions.
+> **D06 status:** Technical Design Gate PASS. The research and system design workflow is complete. No new code, builds, simulation, deployment, wallet provisioning or measured runtime evidence. See [binding gate](docs/project/e2e-design-gate.md) and [current checkpoint](docs/project/progress.md). Historical tests and implementation runbooks are not current dispatch instructions.
 
 **Multi-chain Assets. Stellar Credit.**
 
@@ -16,7 +16,7 @@ MultiLar is a proposed cross-chain RWA collateral infrastructure built on Stella
 - Receipt granularity (approved): asset-specific receipt tokens, not a pooled multi-asset basket. Exact source-chain and issuer identity mapping remains to be specified.
 - Hackathon delivery principle (approved): Zero Partnership Dependency. The MVP must be demonstrable without third-party partnership approval, restricted API access, or real third-party capital; the narrow free self-service signed-oracle credential exception in ADR 003 applies. See [ADR 003](docs/decisions/003-zero-partnership-dependency.md).
 - MVP collateral category (approved): one qualifying mock stock, ETF or bond; existing TEST-AAPL/mlAAPL is retained as a conditional prototype. Gold and other commodity collateral are excluded. No real issuer backing or integration is claimed. See [ADR 004](docs/decisions/004-mvp-collateral-category.md).
-- MVP source token precision (approved): TEST-AAPL ERC-20 uses 18 decimals. The current delegated design uses 7-decimal receipts, exact normalized 1:1 backing and restricted ordinary burn with explicit redemption; compatibility and runtime remain unverified. See [canonical architecture](docs/design/e2e-architecture.md).
+- MVP precision: the selected TEST-USTRY mock uses 18 decimals. The 7-decimal receipt uses exact normalized 1:1 backing, restricted ordinary burn and explicit redemption. TEST-AAPL is the historical prototype. Compatibility has source-level evidence; runtime is future validation. See [canonical architecture](docs/design/e2e-architecture.md).
 - MVP messaging route (approved for validation): Ethereum Sepolia to Stellar Testnet and back via Axelar GMP, with Solidity and Soroban Rust endpoints. Live bidirectional messaging passed on testnet; planned security checks passed; original round-trip fees and timing are reconciled. See [ADR 005](docs/decisions/005-source-chain-messaging.md).
 - Vision: make Stellar a credit hub for cross-chain tokenized assets.
 
@@ -74,4 +74,4 @@ See the [canonical MVP architecture](docs/design/e2e-architecture.md) and [desig
 
 ## Current Oracle direction (D05)
 
-Owner approved Reflector Mainnet public Pulse with a trusted MultiLar-operated relayer for an isolated valueless Testnet demo. Reflector Mainnet observations qualified both CETES and USTRY. The design selects TEST-USTRY on Ethereum Sepolia and its mlUSTRY receipt on Stellar Testnet. The selected Blend fixture requires final symbolic initialization/role/fee design (RD12.b). B06 actual initialization, auth and fee verification is deferred to implementation under D06. [Selected design](docs/design/e2e-credit-fixture.md#d05-observed-prices-and-selected-fixture--2026-12-08-ict) · [Technical Design Gate](docs/project/e2e-design-gate.md).
+Owner approved Reflector Mainnet public Pulse with a trusted MultiLar-operated relayer for an isolated valueless Testnet demo. Reflector Mainnet observations qualified both CETES and USTRY. The design selects TEST-USTRY on Ethereum Sepolia and its mlUSTRY receipt on Stellar Testnet. The selected Blend fixture has a complete symbolic initialization, role and fee design. B06 actual initialization, auth and fee verification is deferred to implementation under D06. [Selected design](docs/design/e2e-credit-fixture.md#d05-observed-prices-and-selected-fixture--2026-12-08-ict) · [Technical Design Gate](docs/project/e2e-design-gate.md).

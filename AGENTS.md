@@ -28,7 +28,7 @@ This repository is the canonical source of truth for MultiLar. The human owner r
 
 - Read [hackathon criteria](docs/project/hackathon-criteria.md) before selecting integrations. Aim for two meaningful listed ecosystem tool categories where feasible; bonus is not a mandatory provider requirement. ADR 011 selects external oracle pricing, prioritizing Reflector subject to verified coverage. Autonomous tool selection must preserve approved scope and security.
 
-- Owner-approved ADR 006 selects a self-contained unmodified Blend v2/Comet testnet fixture with team-issued valueless mock assets. Public Blend inventory is not the required route. Remaining fixture design is actionable; B06 execution verification is deferred under D06. No deployment or implementation authorization.
+- Owner-approved ADR 006 selects a self-contained unmodified Blend v2/Comet testnet fixture with team-issued valueless mock assets. Public Blend inventory is not the required route. Selected fixture design and manifest are approved at the design gate; B06 execution verification is deferred under D06. No deployment or implementation authorization.
 
 - Do not make the required MVP path depend on a partner response, listing approval from an external admin, restricted/manual-approval API credentials, real market maker or third-party capital. The narrow self-service oracle credential exception in ADR 003/011 applies; no other credential dependency is approved.
 - Prefer public testnet contracts, open-source SDKs and permitted self-deployed integration fixtures. A team-configured testnet pool using an existing lending protocol and test funds is allowed only for the demo; never reinterpret this as approval to operate a production lending pool.
@@ -37,7 +37,7 @@ This repository is the canonical source of truth for MultiLar. The human owner r
 - Keep production launch gates separate: existing external capital, asset listing and pricing approval, executable funded liquidation, issuer restrictions, security and restricted service permissions remain required where applicable.
 - If a required public dependency is unavailable, document the blocker and an explicitly labelled fallback; do not silently downgrade an end-to-end integration to a simulation or assert success.
 
-## Initial design status
+## Historical initial design status
 
 - ADR 014 selects a read-only backend cross-chain indexer backed by PostgreSQL. Chain evidence is authoritative; database projections never authorize asset movement. Exact reconciliation and recovery remain delegated design work.
 
@@ -47,9 +47,9 @@ This repository is the canonical source of truth for MultiLar. The human owner r
 
 - ADR 010 selects hybrid gas payment: user-funded ordinary operations and user-attributable gas shortfalls, bounded team sponsorship for MultiLar-attributable recovery and team-funded infrastructure setup. Detailed fee attribution, cancellation coverage and budgets remain open; no custody override or real spend authorization.
 
-- ADR 009 permits bounded retry followed by authenticated destination cancellation and refund of never-minted locks to the original depositor. Timeout alone never authorizes release; detailed design pending.
+- ADR 009 permits bounded retry followed by authenticated destination cancellation and refund of never-minted locks to the original depositor. Timeout alone never authorizes release. See the cancellation wire and recovery design.
 
-- ADR 008 requires authenticated one-way vault activation via READY from the bound Stellar controller before any lock. No admin bypass or new custody powers; detailed design and verification pending.
+- ADR 008 requires authenticated one-way vault activation via READY from the bound Stellar controller before any lock. The wire design is complete and runtime verification is deferred. No admin bypass or new custody powers.
 
 The agreed product direction is cross-chain RWA collateral infrastructure on Stellar, with collateral remaining on its source chain and a lending demo. The owner has approved using existing Stellar lending pools rather than operating a MultiLar lending pool. The owner has approved issuing collateral receipt tokens on Stellar as the collateral representation approach. Asset-specific receipt tokens have also been approved instead of a unified basket token. Token standard, mint/burn/redeem semantics, exact source-chain and issuer mapping, partner listing, risk parameters and technical integration remain open; no collateral or lending integration is verified. Tokenless research remains historical alternative analysis. Zero Partnership Dependency and the test-only fixture exception are approved in ADR 003; the owner has reaffirmed stocks, ETFs and bonds as the eligible MVP categories in ADR 004, with one qualifying mock asset and TEST-AAPL/mlAAPL as the existing conditional prototype; gold/commodities are excluded. The owner selected Ethereum Sepolia + Stellar Testnet and Axelar GMP as the first MVP route to validate (ADR 005); bidirectional runtime delivery and planned security checks passed; original transaction fees and timing are verified; Phase 1 technical review applies. Production asset, token standard, backing ratio, lending protocol, liquidation path, remaining stack and detailed scope are open. Proposed integrations must be validated before adoption.
 
@@ -84,8 +84,8 @@ The owner explicitly delegates routine technical design, research, implementatio
 - Discussion is not execution. Preserve prior code and evidence; research and design only. Do not build or execute new feasibility experiments in this stage.
 
 ## Canonical document precedence
-The sole live RD/G task registry is docs/project/e2e-gap-worklist.md; progress.md has one current resume checkpoint and historical records. The design gate defines completion criteria, not another status registry. D01 is delegated restricted ordinary burn design; RD11 closes pinned source compatibility and runtime validation is separate. The registry governs remaining design tasks; B08 and G05 are closed at design level, B06 is implementation validation only. No routine review pauses.
+The sole live RD/G task registry is docs/project/e2e-gap-worklist.md; progress.md has one current resume checkpoint and historical records. The design gate defines completion criteria, not another status registry. D01 is delegated restricted ordinary burn design; RD11 closes pinned source compatibility and runtime validation is separate. The registry records completed design scope. B08 and G05 are closed at design level, B06 is implementation validation only. No routine review pauses.
 Owner-approved ADRs govern product constraints; AGENTS.md and docs/project/autonomous-rd.md govern delegation; docs/project/progress.md is the resume pointer, not a task-status register; validation documents govern test evidence. Historical observations do not override later verified evidence. Research proposals do not override ADRs. Routine evidence review is delegated; actual evidence gates must still pass. Preserve Phase 0 as test-only; no automatic probe redeployment or resend.
 
 ## Asset-first oracle continuation
-G05.b and G11.a are DONE at design level. TEST-USTRY/mlUSTRY is selected; do not repeat feed qualification without a new material design contradiction. Resume RD12.b under D06, then dependency-ready design tasks.
+The [D06 final design review](docs/design/e2e-verification.md#d06-final-design-gate-review) records Technical Design Gate PASS and closes this run. TEST-USTRY/mlUSTRY is selected. Reopen design only on changed scope or material contradictory evidence; separate authorization governs future implementation.

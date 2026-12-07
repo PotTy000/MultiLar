@@ -54,3 +54,8 @@ OWNER APPROVED: Mainnet Reflector Pulse to isolated Testnet trusted price relaye
 
 - **DELEGATED DECISION (G05.b/G11.a):** select TEST-USTRY/mlUSTRY, an isolated same-frame USD price pair and 600-second freshness, with separate epoch-scoped publisher and guardian. [Fixture and adapter evidence](../design/e2e-credit-fixture.md#d05-observed-prices-and-selected-fixture--2026-12-08-ict) · [Operations](../design/e2e-operations.md#d05-isolated-oracle-relayer-operations).
 - **DELEGATED DECISION (G02.b):** use a time-locked collateral-factor change in an isolated, valueless reserve to demonstrate a partial liquidation, using fresh external price observations and upstream auction logic. [Pinned integer parameters](../design/e2e-credit-fixture.md#d05-auction-and-reserve-feasibility).
+
+## Final D06 fixture and manifest decisions
+
+- **DELEGATED DECISION (RD12.b/G07.b):** precompute Stellar child addresses to close upstream initialization references, use one-shot atomic setup for unguarded first initializers, and bind the bridge and credit branches through the resolved mint/receipt configuration. Keep configuration-plan digest, wire fingerprint and runtime journal distinct. [Fixture](../design/e2e-credit-fixture.md#selected-fixture-specification-rd12b) · [Manifest](../design/e2e-collateral-control.md#selected-deployment-manifest-g07b).
+- **DELEGATED DECISION (G12.b/G13.b):** use receipt-borrow and permissionless queued-apply criteria at the direct protocol boundary, and bind independent bridge, auction and oracle recovery to exact epoch and authorization. [Acceptance](../design/e2e-verification.md#manifest-bound-acceptance-g12b).

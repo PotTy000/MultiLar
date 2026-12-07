@@ -2,7 +2,7 @@
 
 > **D06 applicability:** Active stage is research and system design only. Actual execution, signing, simulation, measured fees and deployment evidence described here are future implementation/validation requirements, not current design prerequisites. See [canonical design gate](../project/e2e-design-gate.md) and [live task registry](../project/e2e-gap-worklist.md).
 Date: 2026-12-07 ICT
-Status: OWNER APPROVED — design direction; detailed wire and runtime verification pending.
+Status: OWNER APPROVED — detailed wire specified; runtime verification deferred.
 
 ## Decision
 The owner selected Option B: the Sepolia collateral vault must reject locks on chain until it receives an authenticated READY message through Axelar GMP from its exact configured Stellar controller. The controller may announce readiness only after its immutable route and dedicated receipt binding are complete and validated. Activation is one-way, per deployment domain. UI restrictions and withholding test token distribution are supplementary safeguards, not the authorization boundary.

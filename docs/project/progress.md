@@ -1,6 +1,28 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — selected fixture and manifest specified (2026-12-08 ICT)
+## Current checkpoint — Technical Design Gate PASS (2026-12-08 ICT)
+
+Mode RESEARCH_AND_DESIGN_ONLY. This run loaded latest main `2bd7303a7118c931f363519f286dc10c4a7968ce` and verified the design package at `0a0806c986182f04d8e497fd324e30cfab4b7458`. **Technical Design Gate PASS** under D06. Completed RD12.b → G07.b → G12.b → G13.b → RD14.b and parent rollups. Existing D05 source evidence was reused. Stellar Raven surfaced official deployer, asset token and resource/authorization documentation; pinned Blend, Comet and emitter sources establish exact constructor order, nested initialization and role boundaries. Historical test artifacts remain scoped to their prior runs.
+
+[Canonical design](../design/e2e-architecture.md) · [Fixture and role specification](../design/e2e-credit-fixture.md#selected-fixture-specification-rd12b) · [Manifest](../design/e2e-collateral-control.md#selected-deployment-manifest-g07b) · [Final review and acceptance](../design/e2e-verification.md#d06-final-design-gate-review).
+
+### Termination ledger
+
+| State | Count | Task IDs |
+|---|---:|---|
+| DONE | 57 | RD01, RD02, RD03, RD04, RD05, RD06, RD07, RD08, RD09, RD10, RD11, RD12, RD13, RD14, G01, G02, G03, G04, G05, G06, G07, G08, G09, G10, G11, G12, G14, G13, G01.a, G01.b, G02.a, G02.b, G03.a, G04.a, G04.b, G05.a, G05.b, G05.c, G06.a, G07.a, G07.b, G08.a, G09.a, G10.a, G11.a, G12.a, G12.b, G12.c, G14.a, RD11.a, RD12.a, RD12.b, RD13.a, G13.a, G13.b, RD14.a, RD14.b |
+| DEFERRED_VALIDATION | 1 | G14.b |
+| BLOCKED_OWNER | 1 | RD13.b |
+| BLOCKED_EXTERNAL | 0 | — |
+| WAITING_DEPENDENCY | 0 | — |
+| READY | 0 | — |
+| IN_PROGRESS | 0 | — |
+
+Counts include 28 parent rollups and 31 stable children. Hard child references, acyclicity and prerequisites checked. No required design task remains. Stop condition: design gate PASS. B06 implementation/validation covers deployer auth, actual fees and funding, status, price, custody and E2E evidence. RD13.b remains publication-only under D02; G14.b is optional bonus validation. No new material business decision raised.
+
+The final package changes documentation only. No implementation, build, contract execution/simulation, wallet provisioning, funding, deployment or runtime testing took place. A separate explicit implementation request is the next authority boundary; no transition was initiated. The final GitHub commit and read-back are reported with the run.
+
+## Historical checkpoint — selected fixture and manifest specified (2026-12-08 ICT)
 
 Mode RESEARCH_AND_DESIGN_ONLY. Baseline `2bd7303a7118c931f363519f286dc10c4a7968ce`. RD12.b and G07.b design complete. Pinned-source ABI and Stellar Raven official references establish exact setup, privileges, fee treatment and binding design; B06 runtime verification stays deferred. [Fixture](../design/e2e-credit-fixture.md#selected-fixture-specification-rd12b) · [Manifest](../design/e2e-collateral-control.md#selected-deployment-manifest-g07b). G12.b READY, followed by G13.b/RD14.b. Gate review pending.
 

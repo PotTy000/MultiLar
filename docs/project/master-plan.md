@@ -6,7 +6,7 @@
 2026-12-07 ICT. Execution policy: [autonomous R&D](autonomous-rd.md). Current checkpoint: [progress](progress.md).
 
 ## Active stage: continuous full-system research and design
-[Mandatory E2E design protocol](e2e-design-gate.md) is NOT PASSED. The phase table below describes future implementation milestones, not the current execution sequence. Research all domains now, synthesize, design and validate the entire MVP in one continuous run; refine with supplemental research. Skip owner-blocked tasks and continue independent work. Stop only on complete design, all remaining tasks blocked, or actual limits. Product implementation requires gate PASS and a separate explicit owner execution request.
+[Mandatory E2E design protocol](e2e-design-gate.md) passed under D06. The [final design review](../design/e2e-verification.md#d06-final-design-gate-review) closes stage 1. The phase table below describes future implementation milestones, not the current execution sequence. Research all domains now, synthesize, design and validate the entire MVP in one continuous run; refine with supplemental research. Skip owner-blocked tasks and continue independent work. Stop only on complete design, all remaining tasks blocked, or actual limits. Product implementation requires gate PASS and a separate explicit owner execution request.
 
 ## Future implementation milestones
 

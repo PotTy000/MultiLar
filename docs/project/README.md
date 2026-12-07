@@ -14,3 +14,5 @@ Active mode: RESEARCH_AND_DESIGN_ONLY. Read the active checkpoint before histori
 All substantive research, design, questions, decisions, implementation, tests and handoff notes must be persisted in this repository; chat is a reporting channel, not the sole record. Use existing docs/decisions, docs/research, docs/design and docs/validation for detailed artifacts. Keep status current and historical evidence identifiable.
 
 - [Repository consistency and readiness review](repository-consistency.md)
+
+- [Active E2E gap worklist and termination ledger rules](e2e-gap-worklist.md)

@@ -4,7 +4,7 @@ This is a completion criterion, not an intermediate owner approval meeting. The 
 
 ## Latest design review
 
-The [canonical E2E architecture](../design/e2e-architecture.md) links the completed conditional design, retained evidence and precise interfaces. The [review and task inventory](../design/e2e-verification.md) record the per-criterion result. Gate remains NOT PASSED pending D01 and B06; D02 applies to public submission. No further product implementation is authorized.
+The [canonical E2E architecture](../design/e2e-architecture.md) links the completed conditional design, retained evidence and precise interfaces. The [review and task inventory](../design/e2e-verification.md) record the per-criterion result. Gate remains NOT PASSED pending D01, B06 and independent detailed design gaps listed in [active gap worklist](e2e-gap-worklist.md); D02 applies to public submission. No further product implementation is authorized.
 
 ## Continuous execution
 1. Discover latest repository, approved ADRs, evidence, existing implementation, pending decisions and scope.
@@ -17,6 +17,9 @@ The [canonical E2E architecture](../design/e2e-architecture.md) links the comple
 ## Dependency-driven continuation
 Maintain a task inventory with stable IDs, domain, dependencies, evidence links, status (READY, IN_PROGRESS, DONE, BLOCKED_OWNER, BLOCKED_EXTERNAL), blocker ID and next action in progress.md or a linked design worklist. At each checkpoint inspect the full inventory, select the next feasible task and continue in the same run. A phase boundary, completed document, report, or isolated pending decision is not a stop condition. When a material owner decision arises, record options, recommendation, evidence, affected dependencies and unblocked work in decision-backlog.md. Leave the dependent choice unresolved; conditional alternatives may be analyzed without selecting or implementing them. Continue independent research and design across all domains, including later stages. Do not invent an approval or use an unresolved assumption as a finalized interface.
 Only stop when (a) full design gate passes, (b) no feasible remaining task exists because all remaining work is blocked, or (c) actual tool/access/runtime limit prevents further progress. For (b)/(c), save a verified checkpoint with blocked task IDs, cause, remaining work, exact resume action and any owner question. A checkpoint does not pass the gate. Do not claim background activity or schedule work unless explicitly requested.
+
+## Mandatory gap closure and termination evidence
+The active [gap worklist](e2e-gap-worklist.md) supplements RD01–RD14. Baseline coverage is not final specification. Require concrete design artifacts, evidence and per-task closure, not just an acceptance test deferred to implementation. Split partially blocked tasks and continue independent subsets. Before stopping, record the termination ledger defined in the worklist. Any READY or feasible IN_PROGRESS task requires continuation unless an actual documented execution limit prevents it. Re-open previously completed criteria when review finds unresolved design issues.
 
 ## Required blueprint coverage
 Use existing detailed documents where appropriate; create a canonical docs/design/e2e-architecture.md entrypoint linking actual specifications. Organize business flows, integration contracts, stack, security and recovery as sections or separate linked documents; avoid duplicate truth. Each domain must have researched alternatives, evidence, decisions, precise interfaces, dependencies, failure states and acceptance criteria, or a justified exclusion consistent with MVP.

@@ -30,6 +30,7 @@ Phase 0: consolidate existing evidence and reconcile actual fees; no redundant p
 No mock lender or simulated delivery presented as a real integration.
 
 ## Execution and handoff
+The [active gap inventory](e2e-gap-worklist.md) must be exhausted with concrete closure evidence; split blocked tasks, revisit earlier design coverage and record the termination ledger before ending a run. Do not stop merely because the first conditional blueprint is written.
 Continue dependency-ready research/design tasks across the entire system within available permissions/runtime; use task inventory and stop conditions in e2e-design-gate.md. If manual workflow dispatch/signing is needed, record exact workflow, inputs, reason, expected outcome and safety constraints; batch only independent safe actions. Never blindly resend. Persist a checkpoint before context/runtime limits; never claim unattended execution without a supported active mechanism. Status vocabulary: PROPOSED, OWNER APPROVED, DELEGATED DECISION, IMPLEMENTED, MOCK TESTED, DEPLOYED, RPC SIMULATION VERIFIED, TESTNET TRANSACTION VERIFIED, E2E VERIFIED, BLOCKED.
 End each work package with concise Vietnamese summary, decisions, evidence/tests, commit/files, residual risks, blockers, owner decisions and next executable tasks. Actual deliverables over planning.
 

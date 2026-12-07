@@ -2,6 +2,9 @@
 
 2026-12-07 ICT. Checkpoint STATUS: NOT PASSED. This document supports the [canonical architecture](e2e-architecture.md). No product implementation or transactions were initiated in this design run.
 
+## Follow-up review (2026-12-07 ICT)
+Baseline task completion below is retained as historical evidence. A subsequent review found independent detailed design gaps; the [active G01–G13 worklist](../project/e2e-gap-worklist.md) supersedes the previous termination conclusion. Gate NOT PASSED; do not treat D01/B06 as the only remaining work. Reassess checklist after resolving these gaps.
+
 ## Research synthesis and task inventory
 
 Baseline main 602aa5654b757c0d795eb2932701f7768ce71316. Restored ADRs, historic comparison, product source/tests/CI, Phase 0 verification and published fixture evidence instead of rerunning completed probes. Stellar Raven confirmed official RPC event ordering/retention, Soroban authorization and restoration, and RPC auth modes on 2026-12-07 around 01:21–01:23 UTC. Scout literal event search had no rows. Organizer evidence verifies the event and published submission conditions; the empty index result does not invalidate it.
@@ -60,4 +63,4 @@ Organizer primary source: [Build Your Bridge](https://www.risein.com/programs/bu
 | Existing code assessed against design | PASS for review, see [retain/change/retest](e2e-collateral-control.md). Existing code and CI untouched. |
 | Derived implementation plan and real E2E test matrix | PASS for plan/matrix only. No new deploy, signed operation or acceptance execution in this run. |
 
-Termination is dependency-based: common design/compatibility review and read-only checkout evidence are complete. RD11, RD12 and RD13 remain independently blocked. On D01 approval, edit the exact receipt interface/policy and benefits/risk acceptance, revisit affected checks and mark individually. On provision of legitimate B06 inventory, recompute exact preflight against chosen fixture; freeze scope on a failed readiness check. On D02 approval, record publication boundary and preserve private evidence. Restore latest main and re-run gate review before any separate product execution request. No unattended work is active.
+Historical termination assessment (superseded by the follow-up worklist above): common baseline design/compatibility review and read-only checkout evidence were complete. RD11, RD12 and RD13 remain independently blocked. On D01 approval, edit the exact receipt interface/policy and benefits/risk acceptance, revisit affected checks and mark individually. On provision of legitimate B06 inventory, recompute exact preflight against chosen fixture; freeze scope on a failed readiness check. On D02 approval, record publication boundary and preserve private evidence. Restore latest main and re-run gate review before any separate product execution request. No unattended work is active.

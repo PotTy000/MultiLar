@@ -1,5 +1,10 @@
 # Progress and resume checkpoint
 
+## ACTIVE continuation checkpoint — E2E gap resolution (2026-12-07 ICT)
+Supersedes previous active checkpoint. Baseline 5b7f740c40246ecd50e4ca981abf7650e8aea3b6. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. The first design run completed conditional blueprint coverage but did not exhaust independent detailed design work. [G01–G13 active worklist](e2e-gap-worklist.md) is now mandatory alongside RD01–RD14. Start P0 and independent P1/P2 subsets; do not wait for D01 or B06. D02 remains submission-only. Review exact source, resolve gaps in canonical design docs, update task evidence and termination ledger. This governance/static-review update does not close research tasks or authorize product implementation. Existing code, evidence and owner decisions unchanged.
+
+## Prior checkpoint (historical)
+
 ## ACTIVE checkpoint — 2026-12-07 ICT
 
 Mode: RESEARCH_AND_DESIGN_ONLY. E2E design gate NOT PASSED. This run resumed main 602aa5654b757c0d795eb2932701f7768ce71316. [Complete conditional blueprint](../design/e2e-architecture.md) and [task inventory/review](../design/e2e-verification.md) cover product, Ethereum, Axelar, Stellar, lending, oracle/liquidation, indexer, app, infrastructure and future validation. Previous code, CI and Phase 0 evidence preserved.

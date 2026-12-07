@@ -49,6 +49,8 @@ The owner explicitly delegates routine technical design, research, implementatio
 
 ## Continuous research and design
 
+- Active continuation inventory: [E2E design gap worklist](docs/project/e2e-gap-worklist.md). Baseline RD completion does not close detailed gaps. Before stopping, reconcile both inventories, newly discovered gaps and the termination ledger; continue any feasible independent subset.
+
 - Queue material owner decisions, skip only dependent tasks, and continue every feasible independent research/design task. Stop only at complete design, no feasible remaining work, or actual execution limit; persist verified checkpoint. Do not stop at a phase/document boundary or routine review.
 - Discussion is not execution. Preserve prior code and evidence; only isolated necessary feasibility checks within the design protocol are allowed.
 

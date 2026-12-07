@@ -45,3 +45,5 @@ New approved testnet-only operational dependency, not an established provider: f
 | R27 | Active-pool one-week reserve delay or a Testnet reset displaces separate liquidation validation | High | Queue after activation only for separate technical validation, establish position before public apply becomes available, retain timestamp and deployment; halt the lane on state drift or reset. Not a healthy-demo schedule dependency | Open |
 
 | R28 | Public calls to unmodified pool can change configuration application timing, cash or maker assumptions | High | Permissionless set_reserve applies only the queued configuration after unlock. Verify state before opening any lane, refuse execution on cash/CPAL/rate/auction drift; validate absence of unintended residual receipt debt directly against the pool | Design reviewed; runtime acceptance pending |
+
+D09: valid market movements are not publication faults. R21–R23 remain open for publisher integrity, source freshness and conversion correctness; lending market-risk controls belong to the lending protocol. Removing arbitrary bands does not establish trustless source verification.

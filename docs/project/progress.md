@@ -2,9 +2,22 @@
 
 > Owner-directed pre-implementation sequence (2026-12-08 ICT): retain the completed architecture-level Technical Design Gate; next complete detailed System Design in order Database → Backend → Frontend, with explicit smart-contract, messaging and external protocol interface dependencies reconciled at every step. Then produce and review the indexed Technical Decision Document (TDD) package as the implementation baseline, following the supplied TOSBI TDD repository's documentation style, not its product-specific rules. No GitHub issues or issue-based task board. Use repository Markdown and existing checkpoint/decision records. Implementation requires completed TDD acceptance and a separate explicit execution request; no code, migration execution, build, simulation, deployment or transaction in these preparatory stages. See [handoff workflow](pre-implementation-workflow.md).
 
-## Current checkpoint — SD1–SD3 complete; TDD consolidation in progress
+## Current checkpoint — TDD Acceptance Gate PASS (2026-12-08 ICT)
 
-Resumed `95124f788532f28efc2807e2f9c51b2d26f139bd`; Architecture Design Gate remains PASS and the 59-task architecture registry is preserved. Read-back verified the [database](../tdd/database.md), [backend](../tdd/backend.md), [read API](../tdd/api.md) and [frontend](../tdd/frontend.md) at `553444fd10b75794ff6bfe1e5070d704e6d5cb6a`. Next: complete the TDD index, architecture/contract/oracle/deployment/testing/decisions/implementation handoff, reconcile authority and interface contradictions, then perform the TDD acceptance and record the reviewed commit. This in-progress checkpoint does not authorize implementation or runtime execution.
+Mode: RESEARCH_AND_DESIGN_ONLY. Started at main `95124f788532f28efc2807e2f9c51b2d26f139bd`. Architecture Design Gate remains PASS. Reviewed the [complete v1.0 TDD package](../tdd/README.md#static-cross-component-acceptance), workflow and technical-decision records at `59d8236d74b67ae737e89cb99a595f829ef6b71c` on main. All 12 TDD files and the changed control documents were read back byte-for-byte. Static review checked 51 package-relative links and anchors; the compare contains only documentation paths. Binding decisions/backlog, the architecture registry and custody/fixture/acceptance references were reread unchanged. No unresolved critical design contradiction or new owner question.
+
+| Detailed workflow task | State | Closure evidence |
+|---|---|---|
+| SD1 Database | DONE | [Exact schema and replay contract](../tdd/database.md) |
+| SD2 Backend | DONE | [Authority and ingestion](../tdd/backend.md), [read API](../tdd/api.md) |
+| SD3 Frontend | DONE | [Routes and signing](../tdd/frontend.md) |
+| TDD package | DONE | [12-document index](../tdd/README.md) |
+| Compatibility review | DONE | [ABI and data trace](../tdd/README.md#static-cross-component-acceptance) |
+| TDD Acceptance Gate | DONE / PASS | Reviewed immutable commit above; static design evidence only |
+
+Detailed workflow count: 6 DONE, 0 READY/IN_PROGRESS/WAITING_DEPENDENCY/BLOCKED_EXTERNAL/BLOCKED_OWNER. Existing architecture registry remains 57 DONE, 1 DEFERRED_VALIDATION (G14.b) and 1 BLOCKED_OWNER (RD13.b / D02 release-only). Stellar Raven executed official RPC documentation lookup; Context7 resolved PostgreSQL, NestJS and Next.js and returned docs, with Nest current-doc fallback and versions reconciled against official docs and pinned manifests. [Deployment evidence and limitations](../tdd/deployment.md).
+
+Remaining obligations: B06 / IV-B06-1–5 validation of exact artifacts, role IDs, auth trees, actual fees/caps, fixture status and transaction evidence; V3.c required healthy demo; V4.c/AUD03 and recovery cases for full E2E; release-only D02 and optional G14.b. Preserve D05 trust, Stellar RPC/history coverage and reset fences. No migrations, product code, builds, simulations, wallets, signing, funding, deployment or runtime tests were performed. **Next checkpoint:** await separate explicit owner implementation request. If authorized, reload latest main and resume [I0](../tdd/implementation-plan.md) from the reviewed baseline. No implementation transition initiated.
 
 ## Historical architecture checkpoint — post-audit Technical Design Gate PASS (2026-12-08 ICT)
 

@@ -1,9 +1,12 @@
 # Progress and resume checkpoint
 
 ## ACTIVE checkpoint — 2026-12-07 ICT
-Mode: RESEARCH_AND_DESIGN_ONLY. E2E design gate NOT PASSED. Baseline: 329d098ccced65975f9c45026a8d512b778cf29c. Earlier checkpoints below are historical, not active execution instructions. Phase 0 evidence gate passed. Existing EVM token/vault and cross-language wire have local/CI tests; no product deployment. D01 remains pending. Preserve all artifacts and re-evaluate against the eventual blueprint.
 
-Next run: restore existing research; inventory full-system coverage and dependencies using [E2E design protocol](e2e-design-gate.md); research all missing domains (receipt/lending/oracle/liquidation/backend/frontend/infrastructure/security), synthesize and complete design, validate cross-component compatibility and refine. Continue independent tasks despite D01; no finalized burn policy. No product implementation. Record task inventory, evidence and gate checklist as work progresses. Stop only under protocol conditions; implementation requires separate owner request.
+Mode: RESEARCH_AND_DESIGN_ONLY. E2E design gate NOT PASSED. This run resumed main 602aa5654b757c0d795eb2932701f7768ce71316. [Complete conditional blueprint](../design/e2e-architecture.md) and [task inventory/review](../design/e2e-verification.md) cover product, Ethereum, Axelar, Stellar, lending, oracle/liquidation, indexer, app, infrastructure and future validation. Previous code, CI and Phase 0 evidence preserved.
+
+- Stellar Raven confirmed official event cursor/retention, authorization and archival semantics. Pinned Blend source established exact interface, positions and threshold; corrected its license attribution. Unsigned read-only simulations verified public testnet getters over ledgers 6116602–6116605. No contract writes, signing, funding or product implementation.
+- RD11/D01 blocks finalized receipt semantics, RD12/B06 blocks funded fixture readiness, RD13/D02 blocks public submission. Remaining technical assessment depends on these inputs; the design itself has a common path plus conditional branches.
+- Resume from latest main and the stable worklist. On D01, finalize the affected receipt interface; on B06, validate manifest allocations and live threshold via read-only checks; on D02, record publication boundary without publishing unless independently authorized. Reassess gate, preserve evidence and await separate explicit implementation request.
 
 ## Historical checkpoints
 2026-12-07 ICT. Baseline commit ddfa6bc11de66f7590e318108748e1ede073d124.

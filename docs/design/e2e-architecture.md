@@ -1,0 +1,42 @@
+# MultiLar end-to-end MVP architecture
+
+2026-12-07 ICT. RESEARCH_AND_DESIGN_ONLY. Conditional design. See [validation and gate](e2e-verification.md) for evidence and unresolved exit criteria. This entry point supersedes proposal-era design choices where explicitly identified, subject to ADRs 001–005.
+
+## Scope and actor model
+
+Demonstrate testnet credit against TEST-AAPL, a valueless 18-decimal ERC-20 on Sepolia, represented by a transferable 7-decimal asset-specific receipt (mlAAPL) on Stellar Testnet. The vault keeps backing on Sepolia. Select an isolated testnet fixture using actual Blend v2 pool logic, conditional on proven team-controlled test liquidity and backstop. A team lender seeds test stablecoin, a borrower supplies mlAAPL and borrows, and a separate funded demo maker performs genuine testnet liquidation. The pool owns deposited tokens and Blend records position entitlements. The oracle publishes explicitly synthetic prices. The app and observer have no authority over either network's assets. Mainnet, real securities, real partner capital, third-party maker integration, speculative rewards, refunds and production administration are out of scope.
+
+## Boundaries and flows
+
+| Step | Authority and effect | Observable completion |
+|---|---|---|
+| Fund and connect | Team allocates test asset; user connects Sepolia and Stellar wallets independently and confirms destination. | Chain IDs, wallet addresses, balances and receipt/vault identity match test manifest. No identity equivalence is inferred. |
+| Lock | EVM holder approves exact TEST-AAPL allowance to vault then calls lock(amount, recipientKind, recipient) with quoted test gas funding. | Finalized vault Locked event identifies domain, lock nonce, amount and recipient. Approval alone is not a lock. |
+| Mint | Axelar approved exact route and payload, then Stellar controller consumes persistent business nonce and atomically mints to recipient. Relayer may submit approved delivery. | Stellar MintCommitted event, consumed lock, positive token delta and matching source evidence. |
+| Transfer or borrow | Holder may transfer receipt or use Blend submit to supply as collateral and borrow fixture stablecoin. | Token balances, underlying reserve and position state; receipt held in pool cannot be redeemed by former wallet holder. |
+| Healthy exit | Borrower repays current debt and obtains underlying mlAAPL via Blend withdrawal; holder may redeem whole or partial amount. | Actual position and withdrawal receipt settle. Repay alone is not withdrawal. |
+| Liquidation exit | Demo operator changes test oracle; funded maker fills qualifying Blend auction, assumes debt, repays and withdraws actual tokens. Maker redeems as holder. | Auction/positions, explicit repayment and underlying token delta. Auction fill alone does not deliver redeemable tokens. |
+| Redeem | Stellar holder signs redeem(holder, units, evmRecipient, gasMax); controller atomically burns under holder authorization and submits RELEASE with funded gas. | Recorded redemption, burn event and outbound message. Pending release can survive a browser or indexer restart. |
+| Release | Axelar approves exact controller; EVM vault accepts authenticated release once, decrements backing and transfers exact source raw units. | Finalized Released event and matching recipient/balance; operation reaches complete only after both chains reconcile. |
+
+## Component decisions and alternatives
+
+| Domain | Delegated design selection and evidence |
+|---|---|
+| Collateral | Retain the single capped exact-quantity asset and [wire v1](phase1-wire-v1.md). A registry/tokenless representation breaks current lender token flows. A shared receipt basket loses collateral identity. No rebasing, transfer-fee or issuer integration. |
+| Messaging | Retain approved Axelar GMP route and Phase 0 evidence. The application consumes both gateway approval and its own business nonce. No separate validator, custom optimistic bridge or team-trusted proof. Use relayer first, same-intent authorized manual execution as recovery. |
+| Stellar receipt and controller | Custom SEP-41 transfer/authorization surface plus controller-bound mint and explicit cross-chain redemption. SAC issuer behavior doesn't solve burn rights. D01 leaves ordinary burn conformance/rights open. Details in [collateral and message contract](e2e-collateral-control.md). |
+| Lender | Blend v2 is the delegated fixture choice at the source/design level. XOXNO is a production discovery candidate whose reviewed listing path assumes existing governance; Peridot lacks equivalent verified fixture evidence. An app-owned lending protocol and shared-pool listing dependency violate approved constraints. See [comparison](../research/lending-pool-integration.md) and [credit fixture](e2e-credit-fixture.md). |
+| Oracle and liquidation | Labelled fixture SEP-40 oracle keyed by exact contracts. A direct funded maker action is feasible at source level and avoids RFQ/flash liquidity dependency. Reflector is production discovery only for exact supported underlying and denomination. No live issuer feed dependency for test token. |
+| App and ops | Web app plus one read-only observer backed by PostgreSQL. Static-only polling cannot guarantee two-chain catch-up after browser closure. Managed webhooks or a custody backend would add credentials/trust to the required path. See [application and operations](e2e-operations.md). |
+| Infrastructure and validation | Reuse existing pinned product toolchain, add no runtime dependencies to Phase 0. Verify manifests and source, then run separate product acceptance phases if authorized. See [validation](e2e-verification.md). |
+
+## Trust and cross-boundary invariants
+
+Axelar is a verified-message trust and liveness dependency, with allowed exact peers and bounded exposure on one test route. Sepolia/Stellar consensus determine transaction inclusion; the observer is eventual and untrusted for authorization. A valid on-chain release requires an authorized burn-derived intent, never an API claim. Blend owns debt, collateral factors, position accrual and liquidation rules. The fixture price operator is trusted for scenario inputs only; forbid giving that role receipt mint, release or app custody rights. Reserve and pool admin keys are separate test roles with no vault power. Production legal, market/liquidity, issuer corporate actions and ownership restrictions need separate evidence and approval.
+
+Reconcile finalized, causally aligned chain snapshots. Let L be accounted backing in normalized units, S transferable receipt supply, M locked but unminted, R authorized burned units awaiting source release, and C any residual redemption claims only if D01 adopts that policy. Then L = S + M + R + C, excluding direct unaccounted donations from L. A new lock increases L/M, mint moves M to S, redeem moves S to R, release reduces R/L. Other receipt transfers, Blend positions and auctions never change S. If a cross-chain snapshot is skewed, report pending evidence or a discrepancy; never compensate by minting or refunding. A same-intent retry never creates a new business nonce.
+
+## Evidence and access limits
+
+[Research synthesis and worklist](e2e-verification.md) link Stellar Raven observations, pinned source, eligibility and current gaps. Historical deployed PING/PONG and prior CI are preserved as feasibility evidence. Source review, read-only live checks and unsigned simulation are separately labelled. No new execution, deploy, funding or asset movement is part of this design.

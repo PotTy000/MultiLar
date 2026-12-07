@@ -2,6 +2,10 @@
 Effective 2026-12-07 ICT. Status: NOT PASSED. Execution mode: RESEARCH_AND_DESIGN_ONLY.
 This is a completion criterion, not an intermediate owner approval meeting. The owner has authorized continuous research-to-design, not further product implementation. Existing code is feasibility evidence, not an approved architecture.
 
+## Latest design review
+
+The [canonical E2E architecture](../design/e2e-architecture.md) links the completed conditional design, retained evidence and precise interfaces. The [review and task inventory](../design/e2e-verification.md) record the per-criterion result. Gate remains NOT PASSED pending D01 and B06; D02 applies to public submission. No further product implementation is authorized.
+
 ## Continuous execution
 1. Discover latest repository, approved ADRs, evidence, existing implementation, pending decisions and scope.
 2. Research ALL MVP domains before synthesizing and selecting the architecture. Use Stellar Raven plus official specs, pinned original source, deployed interfaces and reproducible evidence. Reuse verified findings; do not restart or duplicate completed research. Record coverage and missing evidence. Research across domains, not build one component before researching its downstream dependencies.

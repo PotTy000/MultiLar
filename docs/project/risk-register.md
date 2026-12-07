@@ -15,3 +15,7 @@
 | R10 | Admin key compromise/upgrades | High | Minimal privileges, no arbitrary custody, review material changes | Open |
 | R11 | Dependency/license/hackathon eligibility | Medium | Pin sources, verify license and current rules | Open |
 | R12 | Misleading mock/E2E claims | High | Evidence labels and actual end-to-end receipts | Open |
+| R13 | Published contracts but no disposable test inventory or activated new pool | High | B06, fund backstop and test lender/maker budgets separately, verify live quote/state | Open |
+| R14 | Data gaps from Stellar RPC retention or testnet resets | High | Persist checkpoints, archive/backfill, isolate deployments by epoch, halt false completion | Open |
+| R15 | Early lock before controller binding | High | Withhold demo asset distribution until peer verification, assess formal immutable readiness gate | Open |
+| R16 | Public submission exposes private history or mismatches license | High | D02 sanitized release decision, source and notices, eligibility and history review | Open |

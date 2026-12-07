@@ -62,3 +62,7 @@ The planned testnet messaging and security checks passed. See [final evidence](d
 
 ## Active development mode (2026-12-07 ICT)
 Continuous autonomous full-system research and E2E design before implementation. See [design gate](docs/project/e2e-design-gate.md) and [active progress](docs/project/progress.md). Historical phase implementation instructions do not authorize new product code. Existing code/tests remain feasibility evidence; no product deployment is claimed. Implementation is a separate execution request after design gate PASS.
+
+## End-to-end design
+
+See the [canonical MVP architecture](docs/design/e2e-architecture.md) and [design review](docs/design/e2e-verification.md). The current stage remains research and design only. Existing implementation and test evidence cover feasibility components, and the full integration remains subject to the design gate.

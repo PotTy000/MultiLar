@@ -4,7 +4,7 @@ This is a completion criterion, not an intermediate owner approval meeting. The 
 
 ## Latest design review
 
-The [canonical E2E architecture](../design/e2e-architecture.md) links the completed conditional design, retained evidence and precise interfaces. The [review and task inventory](../design/e2e-verification.md) record the per-criterion result. Gate remains NOT PASSED pending RD11 compatibility, B06 feasibility and independent detailed design gaps listed in [active gap worklist](e2e-gap-worklist.md); D02 applies to public submission. No further product implementation is authorized.
+The [canonical E2E architecture](../design/e2e-architecture.md) links the completed conditional design, retained evidence and precise interfaces. The [review and task inventory](../design/e2e-verification.md) record the per-criterion result. Gate remains NOT PASSED. The latest [criterion-by-criterion review](../design/e2e-verification.md#dependency-driven-gate-review--2026-12-07-ict) records the external AAPL pricing gap (B08), the affected final Blend/auction design, and fixture prerequisites (B06). The [active worklist](e2e-gap-worklist.md) records completed independent work and exact dependency blocking. D02 applies to public submission. No further product implementation is authorized.
 
 ## Continuous execution
 The sole execution/dispatch/termination authority is the [Work controller](autonomous-rd.md#chatgpt-work--dependency-driven-execution-controller-2026-12-07-ict). The following describes required deliverables, not a second scheduler.

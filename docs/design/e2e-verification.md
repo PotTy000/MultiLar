@@ -82,3 +82,65 @@ Final result NOT PASSED. No runtime checks rerun. Current task registry controls
 
 ## Current external oracle and bonus review
 ADR 011 supersedes synthetic-only MVP pricing. RD05 baseline source review remains historical; G05 must verify external feed mapping and actual protocol behavior. G14 evaluates ecosystem tool candidates and selection. V3/V4 require actual external-oracle consumption evidence for the claimed external pricing path; isolated synthetic liquidation tests are separately labeled. V7 records actual evidence per claimed listed tool; no bonus eligibility claim yet.
+
+
+## Dependency-driven gate review — 2026-12-07 ICT
+
+Reviewed baseline main a2c76dc9ebc394ac023ec7dea6455bcd2c1d0ad7 and compared the current design with approved ADRs, source-level lending/receipt path, prior validation and upstream releases. The [registry](../project/e2e-gap-worklist.md) is authoritative for status. Evidence this run is primarily static design, official release byte comparison, local reference calculations and unsigned public oracle reads. No product contracts, deploys, asset transactions or product test suite execution.
+
+| Gate criterion | Result | Evidence and self-check |
+|---|---|---|
+| Full system research and synthesis | OPEN | All required system domains have baseline plus follow-up work. Stock price coverage lacked a qualifying permissionless Testnet source after official inventory/direct RPC and distinct provider checks. Authenticated signed-update Pyth option cannot satisfy the current access rule. See credit G05.b. |
+| Complete business, component and failure blueprint | OPEN | Core flows, two recovery directions, app, indexer and financing cases specified. Exact live external pricing/position and settlement fixture remain conditional. The synthetic test does not close this criterion. |
+| Exact cross-boundary data contracts and dependencies | OPEN | Pinned codec, READY/CANCEL/ACK, custody, auth, DB and API can be reviewed independently. Route-specific Stellar top-up and native spending/restore preconditions plus final oracle identity/adapter are not finalized. |
+| Lending/oracle/receipt/liquidation compatibility | BLOCKED_EXTERNAL | Pinned Blend ordinary submit uses receipt transfer and allowance variant uses transfer_from/transfer; source proof preserves restricted burn. Source/artifact lineage established. AAPL feed and executable two-reserve risk/auction scenario missing. Test lending runtime is a distinct later gate. |
+| Security, trust, accounting and operations | OPEN | Cross-boundary analysis covers TTL, terminal exclusivity, gas limits, reserves and atomic initialization design. Fixture-specific source/simulation evidence remains needed for exact native budget and selected environment. R02/R04/R07/R09 remain open runtime risks. No rights or custody expansion. |
+| No unresolved critical requirements | BLOCKED_EXTERNAL | Exact missing input is a reliable publicly usable, authenticated on-chain AAPL/USD feed for the selected Testnet constraints, including compatible denomination, freshness and source identity, plus a credible external-feed liquidation recipe. G05.b propagates into credit manifest and final review; D02 is release-only. |
+| Existing code assessed | PASS at design-review level | Retain fixed isolated TEST-AAPL and original LOCK/RELEASE fixture codec/tests. Update product vault readiness, gas caps and locked intent state and append wire cases on both sides under separate authority. Rust wire is not a controller. Re-test original coverage and downstream integration before use. Preserve existing Phase 0 endpoints and evidence. |
+| Implementation/test plan derived | OPEN | Test acceptance below is complete at independent and conditional-design levels; final selected full-flow test parameters require oracle and fixture closure. Future implementation begins only after gate PASS and separate authorization. |
+
+### Cross-boundary and evidence review
+
+- An authenticated CANCEL does not indicate original Gateway delivery failure, only that its original nonce has not minted and has been made unmintable. Terminal record always wins over arrival order; only verified ACK can pay the depositor. RELEASE uses fungible supply and exact signed destination, no original-lock registry lookup. Nonce and external ID must never substitute for each other.
+- A proved READY enables only new locks. Collateral route readiness is independent from Blend funding, oracle and test actor readiness; frontend booleans must preserve those independent states. Testnet epoch reset requires a new manifest and explicit incomplete terminal state for old operations.
+- Borrow debt and receipt balance use independent reserve share and wallet semantics. Maker receives position shares, and only an actual wallet receipt after fill/repay/withdraw can redeem. No database effect creates custody or backing.
+- Position view and recovery require exact epoch, domain, actor, amount and evidence; fee sponsor can fund delivery but cannot alter user action. Track gas-service payer/refund separately from outer transaction fee and collateral beneficiary.
+- Conditional external price design must not expose a default synthetic adapter or treat a timely HTTP UI price as an on-chain source. Public source coverage and registry distinguish source-level evidence, unsigned read-only simulation, independent calculations, future signed test transactions and actual E2E.
+- Source-to-release artifact checks preserve reproducibility of artifacts; source-built hash equality was not independently demonstrated. Test-only zero-partnership route has isolated roles and official upstream prototypes, and no real expenses or partner dependencies.
+
+### Wire reference vectors
+
+All use the original v1 test domain from [LOCK/RELEASE vectors](phase1-wire-v1.md#golden-vectors), nonce 1 and, where relevant, 30,000,000 normalized units. READY uses fixture config digest consisting of 32 bytes of 0x55, not a product manifest. Independently generated in a local Python SHA-256/packing calculation:
+
+```text
+READY 78  4d4c41520103913608ca2079c5478ea7d44e92cbcbd0ef6145fe3f1dd88376496169f9addd2500000000000000015555555555555555555555555555555555555555555555555555555555555555
+CANCEL 86 4d4c41520104913608ca2079c5478ea7d44e92cbcbd0ef6145fe3f1dd88376496169f9addd2500000000000000010000000001c9c380709ace4e4085df7e7f5bb393f51b0bc411db06c54f98cf4895ce949a6bf70b7e
+ACK 86    4d4c41520105913608ca2079c5478ea7d44e92cbcbd0ef6145fe3f1dd88376496169f9addd2500000000000000010000000001c9c380709ace4e4085df7e7f5bb393f51b0bc411db06c54f98cf4895ce949a6bf70b7e
+```
+
+### Expanded acceptance design
+
+The following is a plan for future authorized implementation validation. Test behavior must be evidenced at the indicated level rather than inferred from this table. “Runtime” is actual testnet and “source” is current static evidence. Exact old tests are evidence, not execution instructions.
+
+| ID | Required pre-state / input | Expected post-state and evidence |
+|---|---|---|
+| V0.a | Original baseline Solc and Rust codecs; test domain and vectors | Compile/regression on pinned environment; all 5 message layouts, recipient arms and round-trip byte equality; invalid header, extra one byte, zero nonce/cap and wrong kind rejected; keep Phase 0 history |
+| V0.b | Both blind initializer outcomes (valid and deliberate wrong hash) using official release bytes | Isolated feasibility auth/atomic rollback, holds unmodified code, checks exact Wasm/canonical roles and failure commits no child instance |
+| V1.a | New vault with ready=false; try exact 3 token lock, wrong READY fingerprint/peer then valid READY | Reject all pre-ready and wrong peer calls without token/gas transfer; one usable bound READY, second fails; read messages and funded fees independently |
+| V1.b | Exact ERC-20 raw 3e18 and nonrepresentable 3e18+1; separate G/C recipients; delayed and repeated payload | One lock and mint for 30,000,000 units, rejects nonrepresentable amount, no duplicate across command IDs, enforce auth and measured supply/backing |
+| V1.c | Expired code/critical key plus consumed nonce and existing nonzero balance | Restore-aware simulation and authorized runtime restores original data; no initialization over archived rights; duplicate remains rejected and authoritative balances unchanged |
+| V2.a | Holder mobility, approval/expiry/revoke and positive ordinary burn/burn_from | Transfer and transfer_from use pinned SEP-41 surface; full expiry boundary and malformed auth checks; positive burn leaves balance/supply/backing unchanged; explicit partial redeem remains available. Source RD11 compatibility plus runtime token/Blend auth test |
+| V2.b | Newly initialized mock Blend reserves, independent LP, lender/maker/borrower roles | Verify q=910299999 below threshold and configured 950000000 plus Q4W zero passes; thresholds are model vectors, prove actual active config and role balances in runtime; B06-related native funding and fixture source |
+| V3.a | Authorized externally priced fixture, 10 receipts and funded loan; no debt then partial/full repay | Verify actual reserve balances, integer debt accrual and wallet claims, protocol status, repay and withdrawal receipt. Source requires actual unsigned/reserve validation first; B06 and G05.b |
+| V3.b | Stale/missing/future/incorrect-feed scenarios with or without liabilities; active user auction | Borrow and debt-bearing withdrawal fail, no-debt exit and repay tested separately, active auction prevents promised unconditional exit; no synthetic fallback; record action-specific protocol error/events |
+| V4.a | Synthetic isolated prices $100→$74, 24% creation, 50% then 100% remaining fill plus maker repay/withdraw | At age 200 reference first fill is 480,000,000 d and 7,978,380 b. Verify actual reserve rates, protocol events, gross stablecoin funding and final wallet token. Mark controlled synthetic evidence explicitly |
+| V4.b | Genuine external stock oracle path and actual health crossing, funded distinct maker | Actual auction created and proceeds validated, at least one approved fill fully repaid, exact wallet claim redeemed and reconciled; funded fixture B06 and public stock evidence G05.b |
+| V5.a | Holder's wallet has 30,000,000 receipt and transfer 10,000,000 to independent holder; pre-restore balance/state | Each entitled holder may redeem own partial unit amount, no one may redeem from Blend custody. Tie to exact matched EVM release, compare fees vs signed max and reconcile aggregate backing |
+| V5.b | Same finalized LOCK after 3599/3600 secs, two destination orderings, duplicate/delayed LOCK/CANCEL, unapproved/wrong ACK, archived tombstone | Before boundary no request; after boundary original depositor only; mint-first yields no cancellation refund; cancel-first never mints; one correct ACK refund original depositor; no payout on source request or wrong/different ack; failed transfer rolls back all source effects |
+| V5.c | Underfunded LOCK/REDEEM/ACK, unknown transaction outcome and depleted sponsor | Same original message/payer role/nonce only; planned approve/manual route checks exact data, capped sponsor; keep unspent collateral pending; test Stellar/EVM add-gas and operator refund evidence separately; no fabricated refunds |
+| V6.a | Reordered events, restart, two workers, stale/final provider conflict, Stellar cursor retention loss and testnet reset | Replay converges under locks/dedupe, incompatible finalized snapshots halt affected authoritative state; fresh epoch never matches old nonces; backup restore and archived-node backfill exercise |
+| V6.b | Wallet switch, rejected signature, expired XDR, wrong destination or edited fee, optional C-account flow | UI doesn't create new operation until exact chain evidence, decodes signer/target/parameters, passkey lane proves real controlled holding/transfer/redeem and user sign/fee-payer separation |
+| V7.a | Exact manifests and eligible defaults, operator and test permissions | Artifacts hashes and source attribution, review demo text and deterministic scripts, enumerate distinction between read-only and actual outcomes; gated publication execution V7.b |
+| V7.b | Owner-authorized sanitized repository, teammate Stellar Passport accounts and confirmed organizer rules | RELEASE_ONLY D02; public artifact/link and evidence reproducibility; excluded from technical gate |
+
+Implementation dependency order on authorized future run: validate toolchain and baseline wire/ABI → finalize and test exact control/receipt and initializer proof → controlled collateral route acceptance → externally priced Blend fixture and maker acceptance → observer/UI/recovery under live testnet → separate release decision. Design cannot advance to implementation while the gate is open.

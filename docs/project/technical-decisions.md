@@ -11,6 +11,7 @@
 | Wire v1, bounded TTL and same-intent recovery | DELEGATED DESIGN; current wire tested, controller runtime unverified | [Wire v1](../design/phase1-wire-v1.md), [contract](../design/e2e-collateral-control.md) |
 | Independent unmodified Blend v2 fixture with team-issued mock assets (Option B) | OWNER APPROVED route; funding/activation unverified | [ADR 006](../decisions/006-isolated-blend-fixture.md), [credit fixture](../design/e2e-credit-fixture.md) |
 | Team-operated funded test liquidator (Option B) | OWNER APPROVED actor model; execution unverified | [ADR 007](../decisions/007-team-test-liquidator.md) |
+| Authenticated one-way vault readiness (Option B) | OWNER APPROVED direction; wire/runtime unverified | [ADR 008](../decisions/008-authenticated-vault-readiness.md) |
 | Synthetic SEP-40 feed | DELEGATED DESIGN; runtime unverified | [Credit fixture](../design/e2e-credit-fixture.md) |
 | EIP-1193/Varial wallets, read-only observer and PostgreSQL | DELEGATED DESIGN; no product implementation | [Operations](../design/e2e-operations.md) |
 

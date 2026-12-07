@@ -17,6 +17,9 @@ The 32-byte domain is SHA-256 over the following concatenation, with exact byte 
 
 Verify the live current Stellar Testnet Axelar alias and the controller StrKey against the deployed account before configuration. Stellar must also validate the exact authorized Sepolia chain alias and vault address from the gateway, comparing normalized 20-byte EVM addresses. Bind all configuration before accepting any mint. A Stellar testnet reset requires a new test deployment and domain. Do not reuse endpoints across epochs.
 
+## Approved readiness extension (not implemented)
+[ADR 008](../decisions/008-authenticated-vault-readiness.md) requires an authenticated READY control message from the fully bound Stellar controller before the vault accepts LOCK. G03 must finalize its exact encoding and compatibility with existing v1 messages. The following LOCK/RELEASE layout and test vectors remain unchanged historical feasibility evidence; they do not yet specify READY.
+
 ## Binary messages
 
 All offsets are zero-based. Integers are unsigned big-endian. Reject incorrect length, header, version, kind, domain, zero nonce, zero/out-of-cap quantity, and invalid recipient. Do not pad or accept trailing bytes.

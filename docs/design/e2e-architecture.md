@@ -1,6 +1,6 @@
 # MultiLar end-to-end MVP architecture
 
-2026-12-07 ICT. RESEARCH_AND_DESIGN_ONLY. Conditional design. See [validation and gate](e2e-verification.md) for evidence and unresolved exit criteria. This entry point supersedes proposal-era design choices where explicitly identified, subject to ADRs 001–007.
+2026-12-07 ICT. RESEARCH_AND_DESIGN_ONLY. Conditional design. See [validation and gate](e2e-verification.md) for evidence and unresolved exit criteria. This entry point supersedes proposal-era design choices where explicitly identified, subject to ADRs 001–008.
 
 ## Scope and actor model
 
@@ -40,3 +40,6 @@ Reconcile finalized, causally aligned chain snapshots. Let L be accounted backin
 ## Evidence and access limits
 
 [Research synthesis and worklist](e2e-verification.md) link Stellar Raven observations, pinned source, eligibility and current gaps. Historical deployed PING/PONG and prior CI are preserved as feasibility evidence. Source review, read-only live checks and unsigned simulation are separately labelled. No new execution, deploy, funding or asset movement is part of this design.
+
+## Approved bootstrap readiness
+The vault accepts locks only after authenticated one-way READY activation from the bound Stellar controller ([ADR 008](../decisions/008-authenticated-vault-readiness.md)). This is a design requirement, not implemented behavior. Initial readiness does not guarantee ongoing message delivery or Blend pool activeness.

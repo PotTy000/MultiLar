@@ -1,5 +1,8 @@
 # Progress and resume checkpoint
 
+## ACTIVE readiness decision checkpoint — 2026-12-07 ICT
+Owner selected Option B authenticated one-way vault readiness ([ADR 008](../decisions/008-authenticated-vault-readiness.md)). G03 remains READY for exact wire, authorization/state and compatibility design; R15 remains open pending verification. ADR 006/007 unchanged; D01/D02/B06 unresolved. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No code or runtime changes. Prior checkpoints are historical.
+
 ## ACTIVE liquidation decision checkpoint — 2026-12-07 ICT
 Owner selected liquidation Option B: separate team-controlled mock-funded liquidator ([ADR 007](../decisions/007-team-test-liquidator.md)). ADR 006 remains selected. G02 remains READY for exact auction/settlement math, separate budgets and feasibility; B06 remains open. D01/D02 unchanged. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No runtime actions or product implementation. Earlier checkpoints below are historical.
 

@@ -1,6 +1,6 @@
 # MultiLar
 
-> **Current status:** post-AUD01–AUD06 final design reassessment underway. Prior D06 design PASS is historical. No new code, builds, simulation, deployment, wallet provisioning or measured runtime evidence. See [binding gate](docs/project/e2e-design-gate.md) and [current checkpoint](docs/project/progress.md). Historical tests and implementation runbooks are not current dispatch instructions.
+> **Current status:** Technical Design Gate PASS after AUD01–AUD06 final reassessment. Implementation not authorized. No new code, builds, simulation, deployment, wallet provisioning or measured runtime evidence. See [binding gate](docs/project/e2e-design-gate.md) and [current checkpoint](docs/project/progress.md). Historical tests and implementation runbooks are not current dispatch instructions.
 
 **Multi-chain Assets. Stellar Credit.**
 

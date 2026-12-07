@@ -1,6 +1,6 @@
 # E2E design gap resolution — active continuation inventory
 
-> Post-audit checkpoint: AUD01–AUD06 addressed in documentation: D07 removes standalone epoch; AUD02 canonical multi-overlay projection; AUD03 residual borrower exit; D08 healthy demo separate from full technical E2E; D09 oracle data validity only; AUD06 ADR and reference consistency. No code or runtime execution. Prior D06 PASS is retained as historical evidence; independent post-audit gate reassessment is pending. Do not transition to implementation without explicit owner authorization. Reassessment of G13.b/RD14.b and parent rollups remains pending; prior DONE/PASS rows below record D06 closure, not a newly verified gate.
+> Technical Design Gate PASS at design level after AUD01–AUD06 and final consistency review (2026-12-08 ICT). Reviewed main 732b1597772f8a4a457a6b180ff185bff21e7173. No runtime evidence added; full implementation and technical E2E validation require separate authorization. D02 final product publication remains release-only; G14.b optional; B06 deferred. No unresolved design contradiction identified in the reviewed scope. G13.b/RD14.b and parent rollups reassessed; task counts unchanged.
 
 ## Current stage boundary
 
@@ -26,7 +26,7 @@ This file is the sole authoritative task-status register for both RD and G IDs. 
 | RD11 | Receipt interface selection and compatibility | DONE | [Pinned receipt call-path proof](../research/receipt-lending-compatibility.md#rd11-source-closure); V2/V3 product runtime acceptance remains future. |
 | RD12 | Independent fixture feasibility | DONE | [Selected fixture specification](../design/e2e-credit-fixture.md#selected-fixture-specification-rd12b) closes source/ABI, atomic setup, fees and role design. B06 runtime awaits separate authorization. |
 | RD13 | Submission research and publication boundary | DONE | [Technical eligibility/provenance review](hackathon-criteria.md#technical-eligibility-and-ecosystem-selection--2026-12-07-ict); RD13.b is RELEASE_ONLY. |
-| RD14 | Final design review | DONE | [Final criterion review](../design/e2e-verification.md#final-per-criterion-disposition-rd14b); Technical Design Gate PASS under D06. |
+| RD14 | Final design review | DONE | [Final criterion review](../design/e2e-verification.md#post-audit-final-design-gate-review--2026-12-08-ict); Technical Design Gate PASS under D06. |
 
 ## Active tasks
 | ID | Priority | Dependency | Status | Concrete completion evidence / next action |
@@ -44,7 +44,7 @@ This file is the sole authoritative task-status register for both RD and G IDs. 
 | G11 | P2 | RD08 | DONE | [Isolated writer operations](../design/e2e-operations.md#d05-isolated-oracle-relayer-operations); runtime fee and identity preflight are tracked separately under B06. |
 | G12 | P2 | G02–G11 | DONE | [Manifest-bound acceptance](../design/e2e-verification.md#manifest-bound-acceptance-g12b); execution deferred. |
 | G14 | P1 | G05,RD07,RD08 | DONE | [All four categories compared and scoped](hackathon-criteria.md#technical-eligibility-and-ecosystem-selection--2026-12-07-ict); optional bonus claim depends on G14.b and integration. |
-| G13 | P0 | G01–G12,G14,RD11,RD12 | DONE | [Final compatibility and security review](../design/e2e-verification.md#cross-component-review-g13b); no design contradictions open. |
+| G13 | P0 | G01–G12,G14,RD11,RD12 | DONE | [Final compatibility and security review](../design/e2e-verification.md#post-audit-final-design-gate-review--2026-12-08-ict); no design contradictions open. |
 
 READY on a parent with prerequisites is an aggregate hint only. Before dispatch, create stable child IDs (e.g. G02.a) in this same registry with scope, hard dependencies, acceptance evidence, status and next action; dispatch only READY children whose hard dependencies are satisfied. Soft dependencies permit explicitly conditional analysis but not final closure. Parent DONE requires all required children and closure evidence; release-only children are tagged RELEASE_ONLY and excluded from technical gate closure. Record subtask IDs when only part is blocked. Do not mark an entire task blocked if its source review, conditional analysis, test design or fallback comparison can still proceed.
 
@@ -82,9 +82,9 @@ Dependency IDs in this table are hard for closure. Conditional design uses expli
 | RD13.a | RD08 | DONE | [Organizer requirements and attribution design](hackathon-criteria.md#technical-eligibility-and-ecosystem-selection--2026-12-07-ict); exact deadline time and treatment of pre-kickoff work remain release qualifications. |
 | RD13.b | D02 | BLOCKED_OWNER | RELEASE_ONLY: D02 approval for public artifact and Passport submission. |
 | G13.a | RD09 | DONE | [Cross-boundary review](../design/e2e-verification.md#cross-boundary-and-evidence-review). |
-| G13.b | G01.b, G02.b, G03.a, G04.b, G05.b, G06.a, G07.b, G08.a, G09.a, G10.a, G11.a, G12.b, G14.a, RD11.a, RD12.b, RD13.a, G13.a | DONE | [Final compatibility and security review](../design/e2e-verification.md#cross-component-review-g13b); no design contradictions open. |
+| G13.b | G01.b, G02.b, G03.a, G04.b, G05.b, G06.a, G07.b, G08.a, G09.a, G10.a, G11.a, G12.b, G14.a, RD11.a, RD12.b, RD13.a, G13.a | DONE | [Final compatibility and security review](../design/e2e-verification.md#post-audit-final-design-gate-review--2026-12-08-ict); no design contradictions open. |
 | RD14.a | G13.a | DONE | [Gate criterion review and prototype assessment](../design/e2e-verification.md#dependency-driven-gate-review--2026-12-07-ict). |
-| RD14.b | G13.b, RD14.a | DONE | [Final criterion review](../design/e2e-verification.md#final-per-criterion-disposition-rd14b); Technical Design Gate PASS under D06. |
+| RD14.b | G13.b, RD14.a | DONE | [Final criterion review](../design/e2e-verification.md#post-audit-final-design-gate-review--2026-12-08-ict); Technical Design Gate PASS under D06. |
 
 ## Historical static review findings and initial design constraints (not live dispatch)
 These findings explain the baseline prototype gaps. Current design closure is recorded above; runtime checks are future acceptance.

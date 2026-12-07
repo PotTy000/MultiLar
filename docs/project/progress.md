@@ -1,6 +1,12 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — audit amendments recorded, final reassessment pending (2026-12-08 ICT)
+## Current checkpoint — post-audit Technical Design Gate PASS (2026-12-08 ICT)
+
+Technical Design Gate PASS at design level after AUD01–AUD06 and final consistency review (2026-12-08 ICT). Reviewed main 732b1597772f8a4a457a6b180ff185bff21e7173. No runtime evidence added; full implementation and technical E2E validation require separate authorization. D02 final product publication remains release-only; G14.b optional; B06 deferred. No unresolved design contradiction identified in the reviewed scope.
+
+[Final criterion assessment](../design/e2e-verification.md#post-audit-final-design-gate-review--2026-12-08-ict). Reassessed G13.b/RD14.b and parent rollups. Registry termination: 57 DONE, 1 DEFERRED_VALIDATION G14.b, 1 BLOCKED_OWNER RD13.b, zero READY/IN_PROGRESS/WAITING_DEPENDENCY/BLOCKED_EXTERNAL; exact IDs unchanged from historical termination ledger below. No implementation or publication authorized. Stop design workflow.
+
+## Historical checkpoint — audit amendments recorded, final reassessment pending (2026-12-08 ICT)
 
 Reviewed baseline `17d41ea71123c3cb354f3beda7d1d895cfb33764`. AUD01–AUD06 addressed in documentation: D07 removes standalone epoch; AUD02 canonical multi-overlay projection; AUD03 residual borrower exit; D08 healthy demo separate from full technical E2E; D09 oracle data validity only; AUD06 ADR and reference consistency. No code or runtime execution. Prior D06 PASS is retained as historical evidence; independent post-audit gate reassessment is pending. Do not transition to implementation without explicit owner authorization.
 

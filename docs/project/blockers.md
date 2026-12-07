@@ -1,6 +1,6 @@
 # Blockers and external actions
 
-> Post-audit: B05 still prohibits execution without explicit owner authorization; prior design PASS awaits independent reassessment after AUD01–AUD06. B06 is unchanged.
+> Technical Design Gate PASS at design level after AUD01–AUD06 and final consistency review (2026-12-08 ICT). Reviewed main 732b1597772f8a4a457a6b180ff185bff21e7173. No runtime evidence added; full implementation and technical E2E validation require separate authorization. D02 final product publication remains release-only; G14.b optional; B06 deferred. No unresolved design contradiction identified in the reviewed scope.
 2026-12-07 ICT.
 
 | ID | Condition | Affected work | Independent work | Status |

@@ -1,6 +1,6 @@
 # E2E design review, evidence and continuation
 
-> Post-audit disposition: AUD01–AUD06 addressed in documentation: D07 removes standalone epoch; AUD02 canonical multi-overlay projection; AUD03 residual borrower exit; D08 healthy demo separate from full technical E2E; D09 oracle data validity only; AUD06 ADR and reference consistency. No code or runtime execution. Prior D06 PASS is retained as historical evidence; independent post-audit gate reassessment is pending. Do not transition to implementation without explicit owner authorization.
+> Technical Design Gate PASS at design level after AUD01–AUD06 and final consistency review (2026-12-08 ICT). Reviewed main 732b1597772f8a4a457a6b180ff185bff21e7173. No runtime evidence added; full implementation and technical E2E validation require separate authorization. D02 final product publication remains release-only; G14.b optional; B06 deferred. No unresolved design contradiction identified in the reviewed scope.
 
 > Owner clarification D09 / AUD05 (2026-12-08 ICT): MultiLar is collateral infrastructure, not a lending risk manager. Validate exact configured oracle source, asset, denomination, precision, original timestamps, coherent frames, freshness, monotonicity, publisher authorization and checked representable positive normalized values. Relay valid observations without economic filtering, clamping, smoothing or arbitrary inter-frame deviation thresholds. Remove the unsupported 5% rejection rule and fixture-specific economic price band; checked arithmetic and representability remain mandatory. Lending protocols own LTV, collateral/liability factors, market-volatility policies, borrowing restrictions and liquidation decisions. MultiLar may withhold invalid/unavailable price data and pause its oracle publication on source integrity or signer incidents, not because valid market prices move. Frontend may withhold an unsafe or unverifiable transaction preparation, not independently impose lending policy. D05 Testnet publisher remains trusted, not an independently verified Mainnet proof. No production authorization or runtime execution.
 
@@ -266,3 +266,20 @@ Future V6.c: publish coherent valid fresh frames with changes above 5% in either
 
 ### Final review — event and readiness acceptance
 Future V6.a: ingest a valid destination-first cancellation with no depositor; retain verified units/digest and null unknown actor/beneficiary, later merge matching LOCK; reject conflicting immutable facts, keep HISTORY_GAP if source payload unavailable. Test EVM domain derived from emitting vault, Stellar exact event ordinal/metadata, payload SHA-256, and no duplicate correlation across domains. V3.c must remain eligible when maker is unfunded and no liquidation factor update is queued; use current pool and oracle preflight only. V4.c remains separate full validation. No test executed.
+
+## Post-audit final design gate review — 2026-12-08 ICT
+
+Technical Design Gate PASS at design level after AUD01–AUD06 and final consistency review (2026-12-08 ICT). Reviewed main 732b1597772f8a4a457a6b180ff185bff21e7173. No runtime evidence added; full implementation and technical E2E validation require separate authorization. D02 final product publication remains release-only; G14.b optional; B06 deferred. No unresolved design contradiction identified in the reviewed scope.
+
+| Criterion | Disposition | Review evidence |
+|---|---|---|
+| Research coverage | PASS | Retained D06 source and provider research, pinned upstream evidence, selected single mock USTRY and explicit production exclusions. |
+| Complete blueprint | PASS | Architecture, D08 healthy demo and independent V4.c/AUD03 and recovery lanes; no duplicate lending risk engine. |
+| Interface and data consistency | PASS | D07 actual domain and manifest, detailed control-plane ABI, canonical event correlation, partial-observation schema and multi-overlay projection. |
+| Lending/oracle/receipt compatibility | PASS | Pinned source-level Blend compatibility, exact D09 adapter, native auction and separate residual exit; no live integration claim. |
+| Security, accounting and operations | PASS | Exact authorization, terminal cancellation race, holder redemption, causal backing invariant, TTL, fee attribution, isolated writer and read-only projection. Trusted publisher and runtime risks retained. |
+| Material decisions | PASS | D07–D09 and AUD01–06 reconcile with owner scope; D02 release only, no new custody or capital rights. |
+| Prototype assessment | PASS | Historical LOCK/RELEASE evidence retained; current READY/CANCEL/ACK and redeem ABI are explicit future changes; no implementation claim. |
+| Implementation and acceptance plan | PASS | C0–C3, F0–F6, D1 dependency graph, IV-B06 and V0–V7 including new partial-event and healthy readiness tests; actual execution deferred. |
+
+Reviewed amendments and targeted cross-boundary specifications, reusing D06 research evidence rather than rerunning probes. Event names/types and nullable unknown correlation fields are delegated routine design refinements; no new service or owner policy. Registry remains 57 DONE, 1 DEFERRED_VALIDATION (G14.b), 1 BLOCKED_OWNER (RD13.b), zero READY, IN_PROGRESS, WAITING_DEPENDENCY or BLOCKED_EXTERNAL. Stop design execution; separate implementation request required. This is not a formal security audit or proof of product operation.

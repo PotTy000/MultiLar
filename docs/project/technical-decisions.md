@@ -1,5 +1,7 @@
 # Technical decision index
 
+> Owner-directed pre-implementation sequence (2026-12-08 ICT): retain the completed architecture-level Technical Design Gate; next complete detailed System Design in order Database → Backend → Frontend, with explicit smart-contract, messaging and external protocol interface dependencies reconciled at every step. Then produce and review the indexed Technical Decision Document (TDD) package as the implementation baseline, following the supplied TOSBI TDD repository's documentation style, not its product-specific rules. No GitHub issues or issue-based task board. Use repository Markdown and existing checkpoint/decision records. Implementation requires completed TDD acceptance and a separate explicit execution request; no code, migration execution, build, simulation, deployment or transaction in these preparatory stages. See [handoff workflow](pre-implementation-workflow.md).
+
 > **Current applicability:** TEST-USTRY/mlUSTRY selected; design closure is tracked only in the [registry](e2e-gap-worklist.md). Earlier status phrases are decision-time context. D06 defers all execution verification; B06 is not a design blocker.
 2026-12-07 ICT. Detailed rationale belongs in linked ADR/design/research; avoid duplication.
 

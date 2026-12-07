@@ -1,6 +1,13 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — post-audit Technical Design Gate PASS (2026-12-08 ICT)
+> Owner-directed pre-implementation sequence (2026-12-08 ICT): retain the completed architecture-level Technical Design Gate; next complete detailed System Design in order Database → Backend → Frontend, with explicit smart-contract, messaging and external protocol interface dependencies reconciled at every step. Then produce and review the indexed Technical Decision Document (TDD) package as the implementation baseline, following the supplied TOSBI TDD repository's documentation style, not its product-specific rules. No GitHub issues or issue-based task board. Use repository Markdown and existing checkpoint/decision records. Implementation requires completed TDD acceptance and a separate explicit execution request; no code, migration execution, build, simulation, deployment or transaction in these preparatory stages. See [handoff workflow](pre-implementation-workflow.md).
+
+## Current checkpoint — detailed system design pending
+
+Architecture gate remains PASS. Next: Database design, then Backend design, then Frontend design, then TDD consolidation/review. No implementation authority. No GitHub issues. Existing 59-task architecture registry retained, not reset. 
+
+
+## Historical architecture checkpoint — post-audit Technical Design Gate PASS (2026-12-08 ICT)
 
 Technical Design Gate PASS at design level after AUD01–AUD06 and final consistency review (2026-12-08 ICT). Reviewed main 732b1597772f8a4a457a6b180ff185bff21e7173. No runtime evidence added; full implementation and technical E2E validation require separate authorization. D02 final product publication remains release-only; G14.b optional; B06 deferred. No unresolved design contradiction identified in the reviewed scope.
 

@@ -1,4 +1,6 @@
 # Octarine liquidation feasibility
+
+> **Current applicability (2026-12-07 ICT):** RFQ-specific MVP gates below are historical candidate gates, not MultiLar requirements. ADR 007 selects the direct team-funded test liquidator. No Octarine API, RFQ or partner approval required for the demo. See [active project control](../project/README.md).
 Date: 2026-12-06. Status: research / candidate, not approved integration.
 
 > **Scope reconciliation (2026-12-06):** RFQ route is an optional experiment or production candidate, not a required hackathon integration under ADR 003. A funded team-controlled demo maker can directly liquidate on a test pool without Octarine API or signed RFQ; do not claim Octarine network access. The RFQ-specific gate below applies only if that route is demonstrated. See [ADR 003](../decisions/003-zero-partnership-dependency.md).

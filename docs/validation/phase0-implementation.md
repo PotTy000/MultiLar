@@ -1,4 +1,6 @@
 # Phase 0 implementation
+
+> **Current applicability (2026-12-07 ICT):** Historical build/deployment/recovery instructions are not current execution instructions. Original endpoints and fixture are preserved. Do not rerun deployment, recovery, top-up or messages; use final evidence and receipt reconciliation. See [active project control](../project/README.md).
 Date: 2026-12-06
 Status: preserved implementation and historical run notes. For current Phase 0 results, use [final evidence](phase0-final.md) and [receipt reconciliation](phase0-receipts.md).
 

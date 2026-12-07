@@ -1,4 +1,6 @@
 # Blend + Octarine atomic liquidation feasibility
+
+> **Current applicability (2026-12-07 ICT):** Historical alternatives only. ADRs 006/007 select independent unmodified Blend/Comet and a team-funded direct maker; atomic RFQ/Octarine are not required. ADR 011 selects external oracle pricing for the MVP. Continue G01/G02/G05; no autonomous deployment or RFQ transaction. See [active project control](../project/README.md).
 Date: 2026-12-06. Status: research; conditional candidate, not an accepted architecture.
 
 > **Scope reconciliation (2026-12-06):** Routes A/C and atomic RFQ wrapper are optional research, not required MVP gates. Route B with a team-controlled funded demo maker and testnet pool is an eligible candidate under ADR 003; actual execution and exact debt token still require verification. The two-party RFQ test below applies only to route A/C, not direct maker liquidation. See [ADR 003](../decisions/003-zero-partnership-dependency.md).

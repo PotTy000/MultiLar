@@ -1,4 +1,6 @@
 # Receipt token technical design proposal
+
+> **Current applicability (2026-12-07 ICT):** Historical design proposal. Current delegated baseline is exact normalized 1:1 18-to-7 backing, restricted ordinary burn and explicit redemption, with RD11 compatibility open. ADR 009 allows only authenticated cancellation/refund of never-minted locks; ADR 011 selects external oracle. Use the canonical collateral-control and architecture documents. See [active project control](../project/README.md).
 Date: 2026-12-06 | Status: historical research proposal; routine choices delegated, not yet selected
 
 > **Scope reconciliation (2026-12-06):** Proposal remains unapproved. ADR 003 permits the test deployment to be team-configured using an existing lending protocol, rather than requiring external partner authorization. Production listing and risk gates remain. Custom SEP-41, 1:1 quantity backing and exact asset identity remain open decisions. See [ADR 003](../decisions/003-zero-partnership-dependency.md).

@@ -1,4 +1,6 @@
 # Phase 0 final validation — 2026-12-07 ICT
+
+> **Current applicability (2026-12-07 ICT):** Canonical historical Phase 0 evidence only; PASS does not establish product collateral/lending readiness or authorize new transactions. Current E2E gate remains NOT PASSED. See [active project control](../project/README.md).
 Status: PASS for testnet connectivity and planned PoC security checks; original round-trip fees and timings reconciled; no production approval.
 
 ## Evidence

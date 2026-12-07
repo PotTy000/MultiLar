@@ -1,4 +1,6 @@
 # Source chain and cross-chain messaging feasibility
+
+> **Current applicability (2026-12-07 ICT):** Historical route discovery. ADR 005 original bidirectional testnet evidence and receipt reconciliation passed; no redundant Phase 0 deployment/message. ADRs 008–010 add READY, safe cancellation and hybrid gas design. Product integration remains unverified. See [active project control](../project/README.md).
 Date: 2026-12-06. Status: recommendation accepted for validation in ADR 005; runtime verification pending.
 ## Requirements
 ADR 001-004: one mock stock-like asset, source-chain custody, asset-specific Stellar receipt, existing lending protocol, zero partnership dependency. Need authenticated arbitrary messages in both directions, not underlying-token bridging. No private partner credential or listing approval on required demo path.

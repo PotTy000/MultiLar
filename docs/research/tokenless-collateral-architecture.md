@@ -1,4 +1,6 @@
 # Tokenless cross-chain collateral architecture
+
+> **Current applicability (2026-12-07 ICT):** Rejected historical alternative; no current owner decision, partner outreach, adapter implementation or test is required for this route. See [active project control](../project/README.md).
 Date: 2026-12-06. Research recommendation only; not an approved implementation.
 
 > **Scope reconciliation (2026-12-06):** Historical rejected alternative under ADR 001; not the current MVP path. Partner agreement gates below apply only if this alternative is revisited. ADR 003 governs hackathon delivery. See [ADR 003](../decisions/003-zero-partnership-dependency.md).

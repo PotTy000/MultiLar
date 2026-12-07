@@ -1,4 +1,6 @@
 # Axelar bidirectional ping-pong validation runbook
+
+> **Current applicability (2026-12-07 ICT):** Historical completed Phase 0 runbook. Final validation and receipt reconciliation supersede original pending steps. Do not redeploy, resend, top up or manually execute historical messages. Read-only evidence review only under current design mode. See [active project control](../project/README.md).
 Date: 2026-12-06 | Status: BIDIRECTIONAL DELIVERY AND PLANNED SECURITY CHECKS PASS / FEE REVIEW OPEN
 
 ## Scope

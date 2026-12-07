@@ -1,4 +1,6 @@
 # Collateral asset selection
+
+> **Current applicability (2026-12-07 ICT):** ADR 004/005 select TEST-AAPL, Sepolia/Stellar via Axelar. The original Phase 0 prerequisite passed; do not repeat probes. Current research resumes from the canonical task registry, not the original next gate. See [active project control](../project/README.md).
 Date: 2026-12-06. Status: historical comparison; Option B selected by owner in ADR 004. Exact production asset and source chain remain open.
 
 ## Constraints

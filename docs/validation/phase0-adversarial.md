@@ -1,4 +1,6 @@
 # Phase 0 — approved-message adversarial validation
+
+> **Current applicability (2026-12-07 ICT):** Historical completed fixture validation; final evidence supersedes early NOT RUN statements. Warning: verify_positive can submit a signed Stellar transaction if delivery is incomplete. No dispatch or re-execution authorized by this document. See [active project control](../project/README.md).
 Date: 2026-12-07 ICT
 Status: planned approved-message and authorization checks PASS; see final review.
 

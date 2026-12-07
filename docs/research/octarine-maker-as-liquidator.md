@@ -1,4 +1,6 @@
 # Octarine market maker as Blend liquidator
+
+> **Current applicability (2026-12-07 ICT):** ADR 007 selects the direct team-funded test maker; Octarine network access and external makers remain optional production candidates. Preserve historical source observations and use G02 for exact auction and repayment design. See [active project control](../project/README.md).
 Date: 2026-12-06. Status: research only; no partner approval or implementation.
 
 > **Scope reconciliation (2026-12-06):** Under ADR 003 the test maker may be team-controlled; external Octarine participation/API is not required for the direct-maker demo. Production maker consent and capital commitments remain mandatory for that candidate. No liquidation implementation or partner selected by this clarification. See [ADR 003](../decisions/003-zero-partnership-dependency.md).

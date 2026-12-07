@@ -1,4 +1,6 @@
 # XOXNO remote collateral feasibility
+
+> **Current applicability (2026-12-07 ICT):** Historical rejected tokenless alternative; XOXNO partner questions and MVP recommendation below are not current work. ADR 006 selects the independent Blend fixture. See [active project control](../project/README.md).
 Date: 2026-12-06 | Research only; not an approved architecture or integration.
 
 > **Scope reconciliation (2026-12-06):** Historical tokenless alternative, not current approved direction (ADR 001). Partner questions are not MVP blockers under ADR 003; XOXNO remains an unconfirmed production candidate. See [ADR 003](../decisions/003-zero-partnership-dependency.md).

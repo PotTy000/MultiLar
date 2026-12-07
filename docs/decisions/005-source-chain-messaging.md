@@ -1,6 +1,6 @@
 # ADR 005 — Ethereum Sepolia and Axelar GMP
 Date: 2026-12-06
-Status: Accepted for MVP validation; live bidirectional delivery PASS; planned security checks PASS; fee evidence and implementation review open.
+Status: Accepted for MVP validation; live bidirectional delivery PASS; planned security checks PASS; original transaction fees and timing verified; Phase 1 technical review applies.
 
 ## Decision
 Select Ethereum Sepolia as first source testnet and Stellar Testnet as destination, using Axelar GMP for authenticated arbitrary messages in both directions. Solidity and Soroban Rust are the endpoint languages. The underlying mock asset stays in the Ethereum vault; no ITS/OFT/token bridge is required. Solana is deferred. This decision does not select a production chain, actual issuer asset, receipt standard, backing ratio, lending protocol or full stack.
@@ -22,4 +22,4 @@ Run #8 https://github.com/PotTy000/MultiLar/actions/runs/47700554217: exact gate
 Run https://github.com/PotTy000/MultiLar/actions/runs/47701790026: 12/12 named checks PASS (13 conditions including unique PONG event), exact contract errors asserted; state remains 2/true/true. Ethereum PONG execution tx 0x89d33151f21881df87b839a6fba054cb34079028230e14a2a20181b988e8fd89, block 12284550, command 0xe53787c73bfcf610c9f296c3052d2fe766b4aa95638e4a067e5b1c9dc03c8fae, actual execution fee 63504190984 wei. This is live RPC simulation, not submitted negative transactions. No live proof yet of approved wrong-peer, approved malformed payload, distinct approved message with duplicate business ID, or enforced Stellar admin authorization. Original endpoints are immutable and cannot originate arbitrary malformed/duplicate messages; use isolated sender and receiver fixtures without changing the original deployments. Full Phase 0 gate remains open.
 
 ## Phase 0 final review (2026-12-07 ICT)
-The planned testnet messaging and security checks passed. See [final evidence](../validation/phase0-final.md) for run IDs, transaction identifiers and limitations. Fee reconciliation remains incomplete; Phase 1 design is proposed, implementation remains gated. No production approval.
+The planned testnet messaging and security checks passed. See [final evidence](../validation/phase0-final.md) for run IDs, transaction identifiers and limitations. The original fee/latency evidence is now [reconciled](../validation/phase0-receipts.md); the Phase 0 prerequisite is satisfied. Phase 1 implementation still follows its own technical review and material decision boundaries. No production approval.

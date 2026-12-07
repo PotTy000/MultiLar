@@ -15,7 +15,7 @@ MultiLar is a proposed cross-chain RWA collateral infrastructure built on Stella
 - Hackathon delivery principle (approved): Zero Partnership Dependency. The MVP must be demonstrable without third-party partnership approval, private API access, or real third-party capital. See [ADR 003](docs/decisions/003-zero-partnership-dependency.md).
 - MVP collateral category (approved): tokenized stocks / ETFs (Option B). Initial demo uses a clearly labelled team-issued mock Apple-stock-like asset (TEST-AAPL) and its asset-specific receipt (mlAAPL); no real equity backing or issuer integration is claimed. See [ADR 004](docs/decisions/004-mvp-collateral-category.md).
 - MVP source token precision (approved): TEST-AAPL ERC-20 uses 18 decimals. Stellar receipt precision and exact normalization policy remain proposed in the [Phase 1 design](docs/design/phase1-collateral.md).
-- MVP messaging route (approved for validation): Ethereum Sepolia to Stellar Testnet and back via Axelar GMP, with Solidity and Soroban Rust endpoints. Live bidirectional messaging passed on testnet; planned security checks passed; fee reconciliation remains open. See [ADR 005](docs/decisions/005-source-chain-messaging.md).
+- MVP messaging route (approved for validation): Ethereum Sepolia to Stellar Testnet and back via Axelar GMP, with Solidity and Soroban Rust endpoints. Live bidirectional messaging passed on testnet; planned security checks passed; original round-trip fees and timing are reconciled. See [ADR 005](docs/decisions/005-source-chain-messaging.md).
 - Vision: make Stellar a credit hub for cross-chain tokenized assets.
 
 ## Hackathon vs production
@@ -44,7 +44,7 @@ Product discovery and Phase 0 connectivity prototype. Endpoint source and mock t
 See [AGENTS.md](AGENTS.md) for collaboration rules and [Project Control Center](docs/project/README.md) for autonomous R&D, roadmap, progress, design decisions, owner questions, risks and blockers.
 
 ## Phase 0 connectivity prototype
-See [implementation and test instructions](docs/validation/phase0-implementation.md). The planned connectivity/security checks passed; cost evidence and implementation review remain open. See [Phase 1 design proposal](docs/design/phase1-collateral.md).
+See [implementation and test instructions](docs/validation/phase0-implementation.md). The planned connectivity/security checks passed; original round-trip fees and timing are [reconciled](docs/validation/phase0-receipts.md); Phase 1 technical review continues. See [Phase 1 design proposal](docs/design/phase1-collateral.md).
 
 ## Historical deployment evidence (2026-12-07 ICT)
 
@@ -58,4 +58,4 @@ Run #8 https://github.com/PotTy000/MultiLar/actions/runs/47700554217: exact gate
 Run https://github.com/PotTy000/MultiLar/actions/runs/47701790026: 12/12 named checks PASS (13 conditions including unique PONG event), exact contract errors asserted; state remains 2/true/true. Ethereum PONG execution tx 0x89d33151f21881df87b839a6fba054cb34079028230e14a2a20181b988e8fd89, block 12284550, command 0xe53787c73bfcf610c9f296c3052d2fe766b4aa95638e4a067e5b1c9dc03c8fae, actual execution fee 63504190984 wei. This is live RPC simulation, not submitted negative transactions. No live proof yet of approved wrong-peer, approved malformed payload, distinct approved message with duplicate business ID, or enforced Stellar admin authorization. Original endpoints are immutable and cannot originate arbitrary malformed/duplicate messages; use isolated sender and receiver fixtures without changing the original deployments. Full Phase 0 gate remains open.
 
 ## Phase 0 final review (2026-12-07 ICT)
-The planned testnet messaging and security checks passed. See [final evidence](docs/validation/phase0-final.md) for run IDs, transaction identifiers and limitations. Fee reconciliation remains incomplete; Phase 1 design is proposed, implementation remains gated. No production approval.
+The planned testnet messaging and security checks passed. See [final evidence](docs/validation/phase0-final.md) for run IDs, transaction identifiers and limitations. The [original receipt reconciliation](docs/validation/phase0-receipts.md) closes the Phase 0 prerequisite; Phase 1 technical review continues. No production approval.

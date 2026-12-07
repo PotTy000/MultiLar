@@ -3,7 +3,7 @@
 
 | ID | Condition | Affected work | Independent work | Status |
 |---|---|---|---|---|
-| B01 | Actual Phase 0 fees/latency evidence incomplete | ADR 005 collateral implementation gate | Receipt/lender research, technical spec, read-only evidence retrieval | OPEN |
+| B01 | Original Phase 0 transaction fees and timings reconciled | ADR 005 collateral implementation gate | See [receipt evidence](../validation/phase0-receipts.md) | CLOSED |
 | B02 | Exact receipt standard/library and wire specification not yet verified | Final asset contract integration | Official-source research, design/test vectors | OPEN — engineering task, not owner approval |
 | B03 | Current connector can read/write repo but workflow dispatch has not been available in prior sessions | Runtime verification if dispatch required | Prepare safe CI/workflows and review logs; recheck capabilities | CONDITIONAL |
 | B04 | Production issuer/listing/capital/liquidation/legal gates | Production only | Testnet MVP | OUT OF SCOPE |

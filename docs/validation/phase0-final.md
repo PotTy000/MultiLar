@@ -1,5 +1,5 @@
 # Phase 0 final validation — 2026-12-07 ICT
-Status: PASS for testnet connectivity and planned PoC security checks; fee reconciliation incomplete; no production approval.
+Status: PASS for testnet connectivity and planned PoC security checks; original round-trip fees and timings reconciled; no production approval.
 
 ## Evidence
 | Check | Result | Run |
@@ -32,8 +32,8 @@ Status: PASS for testnet connectivity and planned PoC security checks; fee recon
 - Replay source: 0x3d048413482a37e9f4cd2d25855331d53e1c60f7d96258f2b9a29ef178fd11c0
 - Positive and replay message IDs differ (each source tx + "-3"), identical payload hash 0xd007e22b137d13ace36ae634ff7496534f8954c555a2415c02878a5a73abf9c0.
 
-## Costs and limitations
+## Costs and limitations (original review)
 Original PING payment 3920209225068 wei; additional payment 50000000000000 wei. Stellar execution assembled bid 1663196 stroops, not actual fee. PONG payment 536807 stroops; observed arrival about 77 seconds after submission. Ethereum destination actual fee 63504190984 wei. Remaining actual source transaction fees, Stellar fee charged/refunds and positive fixture destination hash not independently retrieved in this review. Do not infer actual net cost from bids or payments. Original PING required manual execution; automatic recovery not demonstrated, although positive fixture verification observed already-executed state. Negative cases are read-only simulations against deployed contracts with genuine approval, not mined failed transactions. Approved malformed/replay tested against isolated receiver with same WASM, not original immutable peer. Live approved malformed/wrong-peer/replay on Ethereum receiving side not separately exercised; existing mock tests cover them. No custody/asset/liquidation audit. No new transaction in this review.
 
-## Gate decision
-Connectivity and planned security experiment gate PASS for proceeding to Phase 1 DESIGN only. Keep fee reconciliation as outstanding evidence task; do not claim full cost validation or silently waive ADR 005 implementation gate. Under the owner delegation dated 2026-12-07, evidence reconciliation and routine technical review are autonomous. Owner approval is required only for material changes under the autonomous R&D policy. The actual fee/latency evidence gate remains binding; do not implement collateral until it passes. No waiver is implied. Production remains blocked. Preserve original endpoints and fixtures; no more routine probe sends.
+## Gate decision (receipt review)
+ADR 005 Phase 0 testnet connectivity, planned security checks, and observed transaction fee/latency evidence gates PASS. [Receipt reconciliation](phase0-receipts.md) records the original bidirectional round trip. Phase 1 may proceed subject to its delegated technical review and applicable material decisions. The original probe was manually recovered; no automatic recovery or production readiness was verified. Preserve original endpoints and fixtures.

@@ -3,7 +3,7 @@
 
 | Phase | Dependency | Acceptance evidence |
 |---|---|---|
-| 0 Connectivity | existing endpoints | Both live directions, planned security checks, actual fees/latency evidence; outstanding fee reconciliation retained |
+| 0 Connectivity | existing endpoints | Both live directions, planned security checks, [actual fees/latency evidence](../validation/phase0-receipts.md) — verified for original round trip |
 | 1 Collateral | ADR 005 implementation gate; delegated technical review; applicable owner decisions | Exact spec, tested ERC-20/vault/receipt/controller, invariant/security tests, actual lock/mint/transfer/partial burn/release, reconciliation and recovery |
 | 2 Lending | Phase 1 receipt compatibility; verified oracle interface and test price setup before reserve listing/borrow; research can start now | Existing protocol chosen via documented comparison; genuine testnet supply/borrow/repay/withdraw, recorded balances/transactions |
 | 3 Oracle/liquidation | Phase 2 protocol semantics; oracle interface/setup is a prerequisite of Phase 2, not deferred | Explicit pricing/freshness, actual protocol liquidation with test maker, receipt redemption and debt/collateral reconciliation |

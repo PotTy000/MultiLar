@@ -5,7 +5,7 @@ Date: 2026-12-07 ICT. Reviewed baseline 4ca79c129a112ef4230ece9bcdda80eb3c50353f
 |---|---|---|
 | CF-01 | Historical owner review conflicts with autonomous delegation | RESOLVED in current gate and receipt research; material approval boundaries preserved |
 | CF-02 | Earlier GMP security observations stale | Historical status labelled in AGENTS, README, ADR 005; final validation canonical. Other dated validation records remain historical. |
-| CF-03 | Actual fee/latency evidence incomplete | OPEN; ADR 005 implementation gate remains binding. Retrieve existing receipts, no new sends. |
+| CF-03 | Actual fee/latency evidence incomplete at baseline | RESOLVED for the original two directions. See [receipt reconciliation](../validation/phase0-receipts.md). |
 | CF-04 | Ordinary burn may forfeit backing claim | OPEN research; owner decision only if material user-rights change required; no policy selected |
 | CF-05 | Oracle prerequisite for lending | RESOLVED roadmap dependency; actual oracle selection/configuration unverified |
 | CF-06 | PoC/product separation | OPEN implementation task; preserve existing paths and deployment artifacts. Create independent product build roots/workflows before adding asset contracts. |

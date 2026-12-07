@@ -1,6 +1,10 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — strict design-only stage boundary (2026-12-08 ICT)
+## Current checkpoint — selected fixture and manifest specified (2026-12-08 ICT)
+
+Mode RESEARCH_AND_DESIGN_ONLY. Baseline `2bd7303a7118c931f363519f286dc10c4a7968ce`. RD12.b and G07.b design complete. Pinned-source ABI and Stellar Raven official references establish exact setup, privileges, fee treatment and binding design; B06 runtime verification stays deferred. [Fixture](../design/e2e-credit-fixture.md#selected-fixture-specification-rd12b) · [Manifest](../design/e2e-collateral-control.md#selected-deployment-manifest-g07b). G12.b READY, followed by G13.b/RD14.b. Gate review pending.
+
+## Historical checkpoint — strict design-only stage boundary (2026-12-08 ICT)
 
 Mode RESEARCH_AND_DESIGN_ONLY. Baseline 08fb5d60ff5812a3d7ab4feb1163d0d23f4b537e. D06 consistency reconciliation; no new design task closure. Technical Design Gate NOT PASSED. Owner clarified no new code, compile, simulation, deployment, actual IDs/fees or runtime testing at design stage. B06 actual runtime validation deferred, not closed as verified. RD12 and RD12.b READY for remaining design-level fixture specification; then G07.b, G12.b, G13.b, RD14.b. Registry counts: 47 DONE, 8 WAITING_DEPENDENCY (G07/G07.b, G12/G12.b, G13/G13.b, RD14/RD14.b), 1 DEFERRED_VALIDATION (optional G14.b), 1 BLOCKED_OWNER (RD13.b release only), 2 READY (RD12/RD12.b), 0 BLOCKED_EXTERNAL, 0 IN_PROGRESS, 59 total. Promote internal waiting children automatically on dependency closure. No external design blocker identified. No new simulation/code or gate assessment executed in this policy update. Previous checkpoint and termination ledger below are historical. See [design handoff](../design/e2e-credit-fixture.md#design-only-fixture-handoff) and D06.
 

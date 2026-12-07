@@ -2,15 +2,11 @@
 
 ## Current gate disposition — D05
 
-G05.b READY; B08 remains OPEN_FEASIBILITY pending actual Mainnet Pulse price evidence, exact asset mapping and Testnet adapter/Blend design. D05 waives independent provider-proof requirement only for the isolated trusted test relayer; no other gate criteria waived. See [Mainnet Reflector relayer qualification](../design/e2e-credit-fixture.md#mainnet-reflector-relayer-qualification). Gate NOT PASSED. Earlier AAPL-specific missing prerequisites are historical alternatives, not mandatory for D05.
-Effective 2026-12-07 ICT. Status: NOT PASSED. Execution mode: RESEARCH_AND_DESIGN_ONLY.
-This is a completion criterion, not an intermediate owner approval meeting. The owner has authorized continuous research-to-design, not further product implementation. Existing code is feasibility evidence, not an approved architecture.
+Effective 2026-12-08 ICT. Technical Design Gate **NOT PASSED**. Mode RESEARCH_AND_DESIGN_ONLY. [D05 qualification](../design/e2e-credit-fixture.md#d05-observed-prices-and-selected-fixture--2026-12-08-ict) closes B08 at the design level. Both approved reference candidates have fresh observed Mainnet frames. TEST-USTRY/mlUSTRY is selected for the isolated mock fixture. The selected adapter and role-separated writer designs are reviewed, and pinned auction math supports a timelocked fixture scenario.
 
 ## Latest design review
 
-See the [D05 gate follow-up](../design/e2e-verification.md#d05-gate-follow-up-2026-12-07-ict) and [D05 qualification](../design/e2e-credit-fixture.md#mainnet-reflector-relayer-qualification). D03 historical-proof evidence remains valid only for its own scope; trial entitlement is not required for D05.
-
-The [canonical E2E architecture](../design/e2e-architecture.md) links the completed conditional design, retained evidence and precise interfaces. The [review and task inventory](../design/e2e-verification.md) record the per-criterion result. Gate remains NOT PASSED. The latest [follow-up gate review](../design/e2e-verification.md#asset-first-follow-up-gate-review-2026-12-07-ict) records the prior qualifying stock/ETF oracle gap (B08); G05.b is READY under owner-approved D05 for [D05 qualification](../design/e2e-credit-fixture.md#mainnet-reflector-relayer-qualification), without waiving the gap, the affected final Blend/auction design, and fixture prerequisites (B06). The [active worklist](e2e-gap-worklist.md) records completed independent work and exact dependency blocking. D02 applies to public submission. No further product implementation is authorized.
+The [criterion review](../design/e2e-verification.md#d05-selected-route-review--2026-12-08-ict) identifies B06 as the remaining required root: exact combined initializer, role identifiers and fee/authorization feasibility for the selected manifest. [Manifest preflight](../design/e2e-credit-fixture.md#selected-manifest-inputs-and-remaining-feasibility) defines the exact evidence. The [canonical architecture](../design/e2e-architecture.md), [active registry](e2e-gap-worklist.md), and [progress checkpoint](progress.md) link interfaces, observed evidence and still-blocked tasks. Publication status D02 and bonus G14.b are independent of technical PASS. Separate implementation authorization still applies.
 
 ## Continuous execution
 The sole execution/dispatch/termination authority is the [Work controller](autonomous-rd.md#chatgpt-work--dependency-driven-execution-controller-2026-12-07-ict). The following describes required deliverables, not a second scheduler.

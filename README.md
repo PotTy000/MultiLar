@@ -72,4 +72,4 @@ See the [canonical MVP architecture](docs/design/e2e-architecture.md) and [desig
 
 ## Current Oracle direction (D05)
 
-Owner approved Reflector Mainnet public Pulse pricing with a trusted MultiLar-operated relayer exclusively for the isolated valueless Testnet demo. CETES and USTRY are research candidates; no final collateral or source-route change, actual integration or production trust approval. See [ADR 011](docs/decisions/011-external-oracle.md).
+Owner approved Reflector Mainnet public Pulse with a trusted MultiLar-operated relayer for an isolated valueless Testnet demo. Reflector Mainnet observations qualified both CETES and USTRY. The design selects TEST-USTRY on Ethereum Sepolia and its mlUSTRY receipt on Stellar Testnet. The selected Blend fixture still requires exact initialization and role/fee feasibility (B06). [Selected design](docs/design/e2e-credit-fixture.md#d05-observed-prices-and-selected-fixture--2026-12-08-ict) · [Technical Design Gate](docs/project/e2e-design-gate.md).

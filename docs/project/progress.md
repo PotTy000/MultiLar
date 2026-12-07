@@ -1,6 +1,24 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — D05 consistency reconciliation (2026-12-08 ICT)
+## Current checkpoint — D05 source, writer and selected fixture design (2026-12-08 ICT)
+
+Mode RESEARCH_AND_DESIGN_ONLY. Baseline `5da82015129c4db5ab6ce93538cf21b700f077d2`. Technical Design Gate **NOT PASSED**. [Registry](e2e-gap-worklist.md) is authoritative. Stellar Raven resolved Reflector and Etherfuse; public unsigned Mainnet RPC verified two advancing matched CETES, USTRY and USDC/USD frames. Chose TEST-USTRY/mlUSTRY and documented exact SEP-40 price path, isolated publisher and guardian, trust limits and auction/bridge accounting. G05/G05.b, G11/G11.a, G02/G02.b and independent G12.c are complete at the stated evidence level. B08 closed at design level. [Price and ABI](../design/e2e-credit-fixture.md#d05-observed-prices-and-selected-fixture--2026-12-08-ict) · [Operations](../design/e2e-operations.md#d05-isolated-oracle-relayer-operations) · [Gate review](../design/e2e-verification.md#d05-selected-route-review--2026-12-08-ict).
+
+### Termination ledger
+
+| Status | Count | Task IDs |
+|---|---:|---|
+| DONE | 47 | RD01, RD02, RD03, RD04, RD05, RD06, RD07, RD08, RD09, RD10, RD11, RD13, G01, G02, G03, G04, G05, G06, G08, G09, G10, G11, G14, G01.a, G01.b, G02.a, G02.b, G03.a, G04.a, G04.b, G05.a, G05.b, G05.c, G06.a, G07.a, G08.a, G09.a, G10.a, G11.a, G12.a, G12.c, G14.a, RD11.a, RD12.a, RD13.a, G13.a, RD14.a |
+| BLOCKED_EXTERNAL | 11 | RD12, RD14, G07, G12, G13, G07.b, G12.b, G14.b, RD12.b, G13.b, RD14.b |
+| BLOCKED_OWNER | 1 | RD13.b |
+| READY | 0 | — |
+| IN_PROGRESS | 0 | — |
+
+Counts include 28 parent rollups and 31 stable children. Hard-child references and acyclicity checked; completed children have completed prerequisites. No READY or feasible IN_PROGRESS task remains. Required-design stop is BLOCKED_EXTERNAL on B06 via RD12.b → G07.b → G12.b → G13.b → RD14.b. Unmodified upstream release/source, fee method, generic atomic host pattern and public sample getters are available; they do not cover the fresh selected fixture's combined initialization, exact test-role identities, estimated fee resources and verified authority. The public sample cannot re-exercise already-consumed initializers and stateless unsigned RPC cannot commit intermediate new-instance state across calls. Use an authorized isolated snapshot or staged unsigned feasibility bundle with the exact selected roles, contract IDs and pinned Wasms, simulate the combined setup and post-state verification, then bind gas/role evidence and re-run acceptance and final gate review. [Precise missing evidence](../design/e2e-credit-fixture.md#selected-manifest-inputs-and-remaining-feasibility). This does not establish a test-fund shortage.
+
+RD13.b / D02 is release-only. Optional G14.b requires demonstrated Reflector/Blend consumption plus organizer interpretation and does not block the technical gate. There is no material business-model change or pending technical owner choice. Risk register retains trusted publisher and stale/reset/future execution constraints. No product changes, signature, broadcast, new contract, or funding action. The evidence and termination ledger are in the same documentation-only GitHub commit; immutable commit SHA and content read-back are reported with the run.
+
+## Historical checkpoint — D05 consistency reconciliation (2026-12-08 ICT)
 
 Mode RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. Baseline 4697208316de98b497091a9460cd4517a6edc257. Owner requested conflict resolution; D05 Mainnet Reflector first, CETES/USTRY candidates, one required mock market, Ethereum Sepolia unchanged. Updated active instructions, historical labels, risk and relayer design, acceptance, task status. Registry: 40 DONE, 13 BLOCKED_EXTERNAL, 1 BLOCKED_OWNER, 4 READY (G05/G05.b/G11/G11.a), 0 IN_PROGRESS, 58 total. B08 open: actual Mainnet quote, exact identity and downstream fixture not verified. Dispatch G05.b first and independent G11.a; no Pyth trial/native Testnet prerequisite. No code, CI, RPC, deployment, runtime tests or Work launch. Prior checkpoints are historical.
 

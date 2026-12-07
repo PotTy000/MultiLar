@@ -28,7 +28,7 @@ ADR 009 adds a critical mint/cancel race and late-message risk; persistent mutua
 
 ADR 010 introduces sponsorship abuse, fault misclassification and budget exhaustion risk. Verify evidence-based eligibility, per-intent and aggregate caps, isolated fee payer, duplicate prevention and manual recovery without custody escalation. Risk OPEN.
 
-## Oracle retrieval credential dependency — Option A (2026-12-07 ICT)
+## Historical fallback Oracle retrieval credential dependency — Option A (2026-12-07 ICT)
 New approved testnet-only operational dependency, not an established provider: free self-service access may expire, be rate-limited, change entitlement or become unavailable; secret compromise may exhaust quotas but must never grant price-signing authority. G05.b must verify access and provider-authenticated on-chain proof; G11/G12 must be revisited if selected route changes operations/acceptance. Mitigate with least privilege, secure owner-controlled injection/rotation, no secret logging, original timestamp/expiry checks and fail-closed risk-increasing actions. No paid/partner dependency or production approval. Status OPEN pending selected provider and evidence.
 
 ## D05 additional risks (2026-12-08 ICT)
@@ -37,7 +37,9 @@ New approved testnet-only operational dependency, not an established provider: f
 |---|---|---|---|---|
 | R21 | Trusted publisher can falsify valid-looking prices or be compromised | Critical (demo integrity) | Isolated valueless Testnet only, scoped update auth, separate role, revocation/rotation, independent readback and audit, disclose residual trust; never use in production | Open |
 | R22 | Mainnet RPC outage, stale NAV or timestamp/retry replay | High | Preserve source time, monotonic per-feed checks, bounded backoff and freshness, no synthetic fallback, fail closed | Open |
-| R23 | Wrong issuer, USD/MXN conversion, accrued NAV vs spot mismatch | High | Exact asset/denomination provenance, contemporaneous FX if needed, checked integers, no double conversion, reject unsupported mapping | Open |
+| R23 | Wrong issuer, USD/MXN conversion, accrued NAV vs spot mismatch | High | Exact SAC/asset/base verified; atomic same-frame USTRY/USDC × USDC/USD, checked arithmetic, verify acceptance and disclose spot/NAV distinction | Design mitigated; runtime open |
 | R24 | Testnet reset, signer sequence race, unknown transaction result | High | Manifest epoch fencing, one writer, durable intent and hash/readback reconciliation, isolate key and test gas, pause on ambiguous result | Open |
-| R25 | Bond prices do not cross liquidation threshold during demonstration | High | Derive genuine reproducible protocol scenario, separate synthetic acceptance, no misrepresented live price | Open |
+| R25 | Bond prices do not cross liquidation threshold during demonstration | High | Pinned Blend one-week collateral factor change with fresh live marks; integer path passes, tip and auction guards require preflight | Design mitigated; runtime open |
 | R26 | Relayed Reflector data may not qualify for bonus | Medium | Demonstrate actual Blend consumption and transparent provenance; no organizer eligibility claim without confirmation | Open |
+
+| R27 | Active-pool one-week reserve delay or a Testnet reset displaces liquidation demo | High | Queue after activation, retain timestamp and epoch, keep borrowing disabled outside intended rehearsal; declare pending or restart an isolated epoch under separate authorization | Open |

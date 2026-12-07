@@ -5,7 +5,7 @@
 |---|---|---|
 | Asset-specific Stellar collateral receipts; external capital | OWNER APPROVED | [001](../decisions/001-collateral-representation.md), [002](../decisions/002-receipt-token-granularity.md) |
 | Zero Partnership Dependency and isolated fixture | OWNER APPROVED | [003](../decisions/003-zero-partnership-dependency.md) |
-| Stocks/ETFs/bonds only; 18-decimal mock source, 7-decimal receipt | OWNER APPROVED category/precision; AAPL illustrative baseline, alternative security/bond selection delegated subject to evidence; gold excluded | [004](../decisions/004-mvp-collateral-category.md), [G05.b selection protocol](../design/e2e-credit-fixture.md#asset-first-oracle-resolution) |
+| Stocks/ETFs/bonds only; 18-decimal mock source, 7-decimal receipt | OWNER APPROVED category/precision; USTRY selected under D04/D05, AAPL illustrative historical baseline; gold excluded | [004](../decisions/004-mvp-collateral-category.md), [G05.b selection protocol](../design/e2e-credit-fixture.md#asset-first-oracle-resolution) |
 | Sepolia/Stellar Axelar GMP | OWNER APPROVED for MVP validation; testnet delivery verified | [005](../decisions/005-source-chain-messaging.md), [evidence](../validation/phase0-final.md) |
 | Custom receipt, exact one-to-one 18-to-7 normalization | DELEGATED DESIGN; restricted ordinary burn baseline selected, RD11 closed for pinned Blend source call sites; runtime unverified | [Collateral contract](../design/e2e-collateral-control.md) |
 | Wire v1 and same-intent recovery | DELEGATED DESIGN; current wire tested, controller runtime unverified | [Wire v1](../design/phase1-wire-v1.md), [contract](../design/e2e-collateral-control.md) |
@@ -47,4 +47,8 @@ Option A accepted: narrow free official self-service API credentials for provide
 
 ## D05 — Oracle trust exception
 
-OWNER APPROVED: Mainnet Reflector Pulse to isolated Testnet trusted price relayer; CETES/USTRY candidates, live feed and adapter feasibility unverified. [ADR 011](../decisions/011-external-oracle.md), [Mainnet Reflector relayer qualification](../design/e2e-credit-fixture.md#mainnet-reflector-relayer-qualification)
+OWNER APPROVED: Mainnet Reflector Pulse to isolated Testnet trusted price relayer; CETES/USTRY observed in advancing Mainnet frames; runtime Testnet relaying remains unverified. [ADR 011](../decisions/011-external-oracle.md), [Mainnet Reflector relayer qualification](../design/e2e-credit-fixture.md#mainnet-reflector-relayer-qualification)
+
+
+- **DELEGATED DECISION (G05.b/G11.a):** select TEST-USTRY/mlUSTRY, an isolated same-frame USD price pair and 600-second freshness, with separate epoch-scoped publisher and guardian. [Fixture and adapter evidence](../design/e2e-credit-fixture.md#d05-observed-prices-and-selected-fixture--2026-12-08-ict) · [Operations](../design/e2e-operations.md#d05-isolated-oracle-relayer-operations).
+- **DELEGATED DECISION (G02.b):** use a time-locked collateral-factor change in an isolated, valueless reserve to demonstrate a partial liquidation, using fresh external price observations and upstream auction logic. [Pinned integer parameters](../design/e2e-credit-fixture.md#d05-auction-and-reserve-feasibility).

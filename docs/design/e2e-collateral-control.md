@@ -8,9 +8,9 @@
 
 See the [detailed control-plane specification](#detailed-v1-control-plane-specification--2026-12-07-ict) for the current design. The original baseline below is retained as prior evidence.
 
-2026-12-07 ICT. Design interfaces for the single testnet route. D01 is delegated: restricted ordinary burn with explicit redemption is the selected baseline, compatibility remains RD11 work. Existing source ABI and [wire v1](phase1-wire-v1.md) describe the implemented LOCK/RELEASE subset only; READY/CANCEL/CANCEL_ACK extensions are not yet specified or implemented.
+2026-12-07 ICT. Design interfaces for the single testnet route. D01 is delegated: restricted ordinary burn with explicit redemption is the selected baseline, pinned Blend compatibility is closed at source-design level under RD11. Existing source ABI and [wire v1](phase1-wire-v1.md) describe the implemented LOCK/RELEASE subset only; READY/CANCEL/CANCEL_ACK are specified below but not implemented.
 
-## Interfaces and authorization
+## Historical baseline interfaces and authorization (superseded ABI where different)
 
 | Surface | Design interface and rules |
 |---|---|
@@ -146,3 +146,7 @@ Encode the plan in RFC 8785 canonical JSON, raw monetary quantities as decimal s
 | D1: integrated demo | C3 and F6 | Bridge and credit both ready, fresh quote plus current state. Run healthy lane for the required demo; schedule the one-week change only for separate liquidation validation, keep custody/recovery available under existing rules. |
 
 Client/observer publish independent readiness facts. `bridgeReady` requires C3. `creditReady` requires C3, F6, correct reserve/pool state, fresh paired price and operation-specific liquidity. Missing evidence disables affected actions and produces structured stale/unavailable/pending explanations without a signing or reconciliation bypass. A reset invalidates the deployment, fees, oracle outbox and current action building. Preserve old snapshots and pending facts, do not assign them to new addresses or nonces. If readiness reverses in live conditions, pause risk-increasing UI, reconcile from authoritative events and state, and permit an exit path only when its exact independent acceptance guard is satisfied. Partial deployment never triggers a compensating cross-chain transaction.
+
+## Final review — canonical event correlation contract
+
+Retain the existing EVM Locked(nonce:uint64,depositor:address,units:uint64,recipientKind:uint8,recipient:bytes32) and Released(nonce:uint64,recipient:address,units:uint64,commandId:bytes32) event layouts; derive domain from the exact emitting vault in the manifest, not an invented log field. Preserve Ready(domain:bytes32,digest:bytes32,commandId:bytes32), CancelRequested(nonce:uint64,digest:bytes32,units:uint64), CancelRefunded(nonce:uint64,depositor:address,units:uint64,commandId:bytes32). For Stellar controller use symbol topic and domain BytesN<32>, nonce u64 (READY nonce=1); data tuples: `mint_v1` (holder:Address,units:u64), `redeem_v1` (holder:Address,evm_recipient:BytesN<20>,units:u64), `cancel_v1` (digest:BytesN<32>,units:u64), `ack_v1` (digest:BytesN<32>,units:u64,payer:Address), `ready_v1` (config_digest:BytesN<32>,payer:Address). Emit only on successful atomic effect; ACK/READY events attest outbound submission, not destination success. Correlate exact original Gateway payload bytes and SHA-256 business digest, using successful transaction metadata and configured peers; never assume an event alone proves cross-chain authorization. For missing payload/holder/depositor metadata retain partial evidence and backfill, no fabricated fields. SEP-41 token events remain independent corroboration. No added custody powers or new identifier.

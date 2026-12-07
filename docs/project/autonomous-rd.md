@@ -80,3 +80,6 @@ GitHub remains the single source of truth: approved ADRs for scope; technical-de
 
 ### Work launch instruction
 Execute the ChatGPT Work dependency-driven execution controller in this document. Resume latest main and the canonical task registry; autonomously research, decide and design the full system. Queue only material authority-boundary decisions, block only their hard dependents, and continue every feasible independent task. Apply the E2E gate and termination algorithm. Persist and verify each work package. Stay in RESEARCH_AND_DESIGN_ONLY and report in Vietnamese.
+
+## Oracle access boundary clarification — owner-approved Option A
+Apply the narrow [ADR 003 oracle credential exception](../decisions/003-zero-partnership-dependency.md#owner-approved-oracle-access-exception--option-a-2026-12-07-ict) and ADR 011. Credential-enabled signed oracle feasibility is delegated; any required account/secret provisioning is a manual dependency, not approval to expose secrets or accept paid/legal commitments. Preserve the canonical controller, all other constraints and RESEARCH_AND_DESIGN_ONLY mode.

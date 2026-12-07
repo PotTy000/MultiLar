@@ -22,7 +22,7 @@ This repository is the canonical source of truth for MultiLar. The human owner r
 
 - Owner-approved ADR 006 selects a self-contained unmodified Blend v2/Comet testnet fixture with team-issued valueless mock assets. Public Blend inventory is not the required route. Feasibility remains open; no deployment or implementation authorization.
 
-- Do not make the required MVP path depend on a partner response, listing approval from an external admin, private API key, real market maker or third-party capital.
+- Do not make the required MVP path depend on a partner response, listing approval from an external admin, restricted/manual-approval API credentials, real market maker or third-party capital. The narrow self-service oracle credential exception in ADR 003/011 applies; no other credential dependency is approved.
 - Prefer public testnet contracts, open-source SDKs and permitted self-deployed integration fixtures. A team-configured testnet pool using an existing lending protocol and test funds is allowed only for the demo; never reinterpret this as approval to operate a production lending pool.
 - ADR 007 selects a separate team-controlled funded demo maker/liquidator for genuine testnet liquidation when execution is separately authorized. Octarine network/API and real makers are optional production candidates, not MVP blockers. Do not bypass access controls or use anyone else's capital.
 - Distinguish actual testnet transactions, team-operated demo actors, mock dependencies and planned integrations. Do not claim partnership, production liquidity, supported assets or trustless messaging based on a fixture. Verify license, attribution and hackathon eligibility before submission.

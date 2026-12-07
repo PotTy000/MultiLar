@@ -1,6 +1,12 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — asset-first oracle research execution (2026-12-07 ICT)
+## Current checkpoint — owner-approved Option A oracle access (2026-12-07 ICT)
+
+Mode RESEARCH_AND_DESIGN_ONLY. Technical Design Gate NOT PASSED. Baseline 718594d519d7466fa7cdfa220e64ba86fd00db04. Owner approved free official self-service API credentials for signed oracle retrieval under ADR 003/011; no partnership, manual provider approval, real spending, secret exposure or new price-signing authority. This is a policy/design documentation update, not an executed research run or a new termination ledger. No actual provider entitlement, credential, asset, quote or integration verified. G05 and G05.b READY; 41 DONE, 13 BLOCKED_EXTERNAL, 1 BLOCKED_OWNER (RD13.b release only), 2 READY, 0 IN_PROGRESS across 57 parent/child entries. B08 OPEN_FEASIBILITY; B06 unchanged.
+
+Next dispatch: G05.b [credential-enabled oracle resolution](../design/e2e-credit-fixture.md#credential-enabled-oracle-resolution). Compare documented self-service Pyth/Chainlink signed feeds and eligible alternatives; verify exact asset, on-chain proof and actual access. If secure owner provisioning is needed, record precise manual action and continue any independent work. Upon qualifying closure, dispatch dependent tasks under the canonical controller; reopen affected completed design evidence if selection invalidates it. Preserve historical keyless research. No product implementation, deployment, signing, funding, account creation or publication authorized. The following prior checkpoint and ledger are historical.
+
+## Historical checkpoint — asset-first oracle research execution (2026-12-07 ICT)
 
 Mode RESEARCH_AND_DESIGN_ONLY. Technical Design Gate **NOT PASSED**. Termination **BLOCKED_EXTERNAL**. Resume baseline 8912ebf1a31c9a796589f19c7a4db53aba3a07e4. The previously completed design work retains its evidence. The new run dispatched G05.b and exhausted identified feasible research within the approved scope. [Expanded oracle evidence](../design/e2e-credit-fixture.md#asset-first-execution-evidence-2026-12-07-ict) and [gate review](../design/e2e-verification.md#asset-first-follow-up-gate-review-2026-12-07-ict) are current.
 

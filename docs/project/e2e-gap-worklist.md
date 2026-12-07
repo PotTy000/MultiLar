@@ -1,6 +1,6 @@
 # E2E design gap resolution — active continuation inventory
 2026-12-07 ICT. Resumed from a2c76dc9ebc394ac023ec7dea6455bcd2c1d0ad7. Mode RESEARCH_AND_DESIGN_ONLY. Gate NOT PASSED.
-Previously completed independent work retains its evidence. The asset-first discovery run exhausted the observed provider inventory and viable in-scope fallback routes. G05.b and its hard dependents remain blocked pending qualifying authenticated pricing evidence. Source/runtime evidence levels are recorded below. The technical gate does not depend on release-only D02 or optional bonus substantiation.
+Previously completed independent work retains its evidence. The asset-first discovery run exhausted the inspected keyless routes. Owner-approved Option A reopens G05.b for distinct credential-enabled signed oracle research; hard dependents remain blocked pending qualifying authenticated pricing evidence. Source/runtime evidence levels are recorded below. The technical gate does not depend on release-only D02 or optional bonus substantiation.
 
 ## Canonical task status registry
 This file is the sole authoritative task-status register for both RD and G IDs. The verification document retains historical evidence and acceptance criteria, not competing live statuses. Progress is a resume pointer; blockers describe constraints, not task completion. READY means at least one feasible independent subset; DONE means only the stated scope is complete. Update this registry first, then linked evidence and the single progress checkpoint.
@@ -29,7 +29,7 @@ This file is the sole authoritative task-status register for both RD and G IDs. 
 | G02 | P0 | G01, RD05 | BLOCKED_EXTERNAL | Reference integer scenario and budget complete (G02.a); live external-credit design closure blocked via G05.b. |
 | G03 | P0 | RD02,RD03 | DONE | [Exact READY/CANCEL/ACK](../design/e2e-collateral-control.md#route-bootstrap-and-wire); message/dedup/auth vectors V1/V5. |
 | G04 | P1 | RD02,RD03 | DONE | [Gas identities and bounded recovery](../design/e2e-collateral-control.md#gas-identities-and-bounded-recovery); pinned interfaces/route confirmed; live product fee checks in V5.c. |
-| G05 | P1 | RD03,RD05 | BLOCKED_EXTERNAL | [Expanded intersection and fallback execution](../design/e2e-credit-fixture.md#asset-first-execution-evidence-2026-12-07-ict) found no qualifying asset in the checked routes. B08 remains open. |
+| G05 | P1 | RD03,RD05 | READY | G05.b reopened under owner-approved Option A; [credential-enabled oracle resolution](../design/e2e-credit-fixture.md#credential-enabled-oracle-resolution). B08 remains unresolved. |
 | G06 | P1 | RD03 | DONE | [Persistent schema/restoration](../design/e2e-collateral-control.md#receipt-and-persistent-state); runtime V1.c. |
 | G07 | P1 | G03,G04,G06 | BLOCKED_EXTERNAL | [Exact independent stage and recovery design](../design/e2e-collateral-control.md#deployment-stage-checks); final selected integration manifest depends on G05.b/RD12.b. |
 | G08 | P1 | RD06 | DONE | [Observer projections and recovery](../design/e2e-operations.md#detailed-projection-and-api-contract--2026-12-07-ict); V6.a. |
@@ -56,7 +56,7 @@ Dependency IDs in this table are hard for closure. Conditional design uses expli
 | G04.a | G03.a | DONE | [Fee and payer contract](../design/e2e-collateral-control.md#gas-identities-and-bounded-recovery). |
 | G04.b | G04.a | DONE | [Pinned calls and observed transport identity](../design/e2e-collateral-control.md#route-source-cross-check); ACK settlement remains future V5.c. |
 | G05.a | RD03, RD05 | DONE | [Public unsigned feed observations and guarded paths](../design/e2e-credit-fixture.md#external-price-evidence-and-integration-rules). |
-| G05.b | G05.a | BLOCKED_EXTERNAL | B08: eight Reflector Testnet and four Mainnet contract inventories, issuer-side stock/ETF matches and distinct alternatives checked. No qualifying on-chain equity feed or keyless externally authenticated update path for the approved demo. [Evidence and reopen conditions](../design/e2e-credit-fixture.md#asset-first-execution-evidence-2026-12-07-ict). |
+| G05.b | G05.a | READY | B08: verify official free self-service signed-update access, Pyth/Chainlink and other qualifying routes, exact stock/ETF feed and on-chain verifier under ADR 003/011; follow [credential-enabled resolution](../design/e2e-credit-fixture.md#credential-enabled-oracle-resolution). Do not require repeated keyless probes. |
 | G06.a | G03.a | DONE | [Persistent keys, expiry and authorization](../design/e2e-collateral-control.md#receipt-and-persistent-state). |
 | G07.a | G03.a, G04.a, G06.a | DONE | [Deployment checks and recovery](../design/e2e-collateral-control.md#deployment-stage-checks). |
 | G07.b | G07.a, G01.b, G04.b, G05.b, RD12.b | BLOCKED_EXTERNAL | G05.b and RD12.b: final manifest cannot name exact oracle route/code and fixture-specific signed fee/role presets. |

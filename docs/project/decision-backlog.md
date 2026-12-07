@@ -28,3 +28,6 @@ ID / title / date / affected phase / status (PENDING, APPROVED, REJECTED, SUPERS
 - Safe provisional assumption, if any
 - Blocking actions only; independent work to continue
 - Owner response and date; resulting ADR/commit
+
+### D03 — Self-service signed oracle API access / APPROVED (2026-12-07 ICT)
+Owner explicitly selected Option A: allow free, official, self-service API credentials solely for retrieving externally signed oracle prices, no partner onboarding or manual provider approval. Independent on-chain verification mandatory. ADR 003/011 record the binding exception; no other authority expanded. G05.b reopened for research, no provider or actual credential approved/verified by this entry. Paid access, new legal commitments, new trust powers and publication remain outside this approval. This decision is closed, not a pending owner blocker.

@@ -25,3 +25,6 @@
 ADR 009 adds a critical mint/cancel race and late-message risk; persistent mutually exclusive terminal states, authenticated ACK and one-time depositor refund must be verified. Risk remains OPEN.
 
 ADR 010 introduces sponsorship abuse, fault misclassification and budget exhaustion risk. Verify evidence-based eligibility, per-intent and aggregate caps, isolated fee payer, duplicate prevention and manual recovery without custody escalation. Risk OPEN.
+
+## Oracle retrieval credential dependency — Option A (2026-12-07 ICT)
+New approved testnet-only operational dependency, not an established provider: free self-service access may expire, be rate-limited, change entitlement or become unavailable; secret compromise may exhaust quotas but must never grant price-signing authority. G05.b must verify access and provider-authenticated on-chain proof; G11/G12 must be revisited if selected route changes operations/acceptance. Mitigate with least privilege, secure owner-controlled injection/rotation, no secret logging, original timestamp/expiry checks and fail-closed risk-increasing actions. No paid/partner dependency or production approval. Status OPEN pending selected provider and evidence.

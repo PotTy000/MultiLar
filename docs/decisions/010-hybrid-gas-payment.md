@@ -12,4 +12,4 @@ Distinguish source network transaction fees, Axelar delivery deposits, destinati
 G04 must verify pinned Axelar and chain SDK fee payment/top-up/refund interfaces, define the attribution and sponsorship decision table, exact CANCEL/ACK fees and independent gas budgets, and specify manual recovery when sponsorship is unavailable. G08/G09/G10/G11/G12 must cover evidence, UX, operational funding/security boundaries and abuse/duplicate tests. No sponsor dependency may bypass authenticated settlement or compromise backing. This policy does not guarantee a recovery/refund SLA or automatic recovery. Production fee economics require separate review.
 
 ## Execution boundary
-RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No product code, deployment, funding, signing, real spend or new transactions authorized by this decision. D01/D02/B06 remain open; G04 remains READY for detailed design.
+RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No product code, deployment, funding, signing, real spend or new transactions authorized by this decision. D01 is delegated; RD11 compatibility and B06 feasibility remain open; D02 is publication-only; G04 remains READY for detailed design.

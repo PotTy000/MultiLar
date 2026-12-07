@@ -12,13 +12,15 @@ Clear user story: obtain Stellar stablecoin credit without selling tokenized equ
 ## Scope and constraints
 Preserve ADR 001/002/003. Use one clearly labelled mock asset, real testnet transactions where feasible, existing lending protocol integration fixture and a funded demo liquidator. No required issuer approval, private API, commercial capital or market maker partnership. Test-only price scenarios must be disclosed. Proposed fixed-balance/no-rebase semantics for demo do not establish compatibility with actual xStocks corporate actions. No production backing, partnership or integration claims.
 
-## Open decisions
+## Original open decisions (historical; see subsequent ADRs)
 MVP source chain and messaging route selected in ADR 005 (runtime validation pending); source token implementation, Stellar token standard (custom SEP-41 candidate), backing ratio (1:1 by quantity candidate), receipt decimals and conversion policy, messaging/finality/trust model, oracle, lender (Blend candidate), liquidation execution and technology stack. Production requires exact issuer/asset identity, transfer/custody eligibility, multiplier/corporate-action accounting, oracle freshness/market hours, liquidity/exit execution, risk limits and partner listing. No implementation, deployment or integration tests performed.
 
-## Next step
+## Original next step (completed Phase 0 prerequisite; not executable)
 Source-chain comparison completed; Ethereum Sepolia and Axelar GMP selected for validation in [ADR 005](005-source-chain-messaging.md). Run bidirectional messaging PoC before collateral implementation.
 
 Related: [asset research](../research/collateral-asset-selection.md), [ADR 003](003-zero-partnership-dependency.md).
 
 ## Source precision decision (2026-12-07 ICT)
 Owner approved 18 decimals for the TEST-AAPL ERC-20 mock token. The prior 7-decimal source proposal is superseded. The source token is implemented and locally tested. [Wire v1](../design/phase1-wire-v1.md) specifies the delegated 7-decimal integer conversion and quantity backing for the test asset. No product deployment is verified.
+
+Current status: ADR 005 original testnet route evidence passed; ADRs 006/007/011 select independent Blend, team test liquidation and external oracle pricing. Exact integration feasibility remains open in the canonical task registry. RESEARCH_AND_DESIGN_ONLY applies.

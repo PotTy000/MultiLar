@@ -8,4 +8,4 @@ If required, design a minimal read-only SEP-40 adapter mapping the exact mlAAPL 
 
 If Reflector cannot support the approved asset or route, investigate eligible external alternatives and record evidence; do not silently change approved collateral category or custody, or count an unsupported integration toward the bonus. Work is delegated to compare ecosystem tools and choose a viable additional category under the hackathon criteria. No requirement to integrate all four.
 
-RESEARCH_AND_DESIGN_ONLY remains active; no product implementation, deploy, funding, signing or publication authorized. G05 and tool feasibility remain open; D01/D02/B06 unchanged.
+RESEARCH_AND_DESIGN_ONLY remains active; no product implementation, deploy, funding, signing or publication authorized. G05 and tool feasibility remain open; D01 is delegated; RD11 compatibility and B06 feasibility remain open. D02 is publication-only.

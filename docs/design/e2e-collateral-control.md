@@ -45,7 +45,7 @@ Selected baseline (D01, DELEGATED_DECISION): reject positive ordinary burn/burn_
 | Phase 0 | Retain historical Axelar evidence and pinned dependencies; actors and probes are not new product endpoints. |
 
 ## Hybrid gas policy extension
-[ADR 010](../decisions/010-hybrid-gas-payment.md) governs payer responsibility. Specify signed amounts, fee caps, refund identities and isolated sponsorship for same-intent recovery; no arbitrary asset rights or replacement business nonce. Exact interfaces remain G04 work.
+[ADR 010](../decisions/010-hybrid-gas-payment.md) governs payer responsibility. Specify signed amounts, fee caps, refund identities and isolated sponsorship for same-intent recovery; no arbitrary asset rights or replacement business nonce. Exact interfaces are specified in the detailed control-plane and gas identities sections below; runtime validation remains deferred.
 
 
 ## Detailed v1 control-plane specification — 2026-12-07 ICT

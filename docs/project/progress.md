@@ -1,6 +1,12 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — Technical Design Gate PASS (2026-12-08 ICT)
+## Current checkpoint — audit amendments recorded, final reassessment pending (2026-12-08 ICT)
+
+Reviewed baseline `17d41ea71123c3cb354f3beda7d1d895cfb33764`. AUD01–AUD06 addressed in documentation: D07 removes standalone epoch; AUD02 canonical multi-overlay projection; AUD03 residual borrower exit; D08 healthy demo separate from full technical E2E; D09 oracle data validity only; AUD06 ADR and reference consistency. No code or runtime execution. Prior D06 PASS is retained as historical evidence; independent post-audit gate reassessment is pending. Do not transition to implementation without explicit owner authorization.
+
+The prior 59-task registry is retained; G13.b/RD14.b and their parent rollups must be reassessed against amendments before a refreshed gate result. B06 runtime validation, optional G14.b and D02 publication remain unchanged. See [audit consistency](repository-consistency.md) and [acceptance refinements](../design/e2e-verification.md).
+
+## Historical checkpoint — Technical Design Gate PASS (2026-12-08 ICT)
 
 Mode RESEARCH_AND_DESIGN_ONLY. This run loaded latest main `2bd7303a7118c931f363519f286dc10c4a7968ce` and verified the design package at `0a0806c986182f04d8e497fd324e30cfab4b7458`. **Technical Design Gate PASS** under D06. Completed RD12.b → G07.b → G12.b → G13.b → RD14.b and parent rollups. Existing D05 source evidence was reused. Stellar Raven surfaced official deployer, asset token and resource/authorization documentation; pinned Blend, Comet and emitter sources establish exact constructor order, nested initialization and role boundaries. Historical test artifacts remain scoped to their prior runs.
 

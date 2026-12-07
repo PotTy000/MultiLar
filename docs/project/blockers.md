@@ -1,4 +1,6 @@
 # Blockers and external actions
+
+> Post-audit: B05 still prohibits execution without explicit owner authorization; prior design PASS awaits independent reassessment after AUD01–AUD06. B06 is unchanged.
 2026-12-07 ICT.
 
 | ID | Condition | Affected work | Independent work | Status |

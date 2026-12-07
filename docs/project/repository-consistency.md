@@ -69,3 +69,6 @@ Owner approved D08. Healthy V3.c is the required demo, V4.c/AUD03 and recovery r
 
 ### AUD05 — oracle validity boundary
 D09 removes unsupported market-price deviation gating and economic price bands; retains checked arithmetic, exact source identity, freshness and trusted publisher disclosure. Lending risk policy remains external. AUD06 and final reassessment remain open. Design only.
+
+### AUD06 — synchronize ADRs and current specifications
+Reconciled ADRs 008–011 and 013–014, wire/phase1, route manifest and acceptance references to approved policy. 3600-second cancellation is request eligibility only, CANCEL user-funded and ACK separately funded subject to existing attribution. Historical source evidence retained. AUD01–AUD06 addressed in documentation: D07 removes standalone epoch; AUD02 canonical multi-overlay projection; AUD03 residual borrower exit; D08 healthy demo separate from full technical E2E; D09 oracle data validity only; AUD06 ADR and reference consistency. No code or runtime execution. Prior D06 PASS is retained as historical evidence; independent post-audit gate reassessment is pending. Do not transition to implementation without explicit owner authorization.

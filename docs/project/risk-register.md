@@ -19,7 +19,7 @@
 | R14 | Data gaps from Stellar RPC retention or testnet resets | High | Persist checkpoints, archive/backfill, isolate deployments by epoch, halt false completion | Open |
 | R15 | Early lock before controller binding | High | ADR 008 requires authenticated one-way READY gate; withhold distribution until verified; wire specified, runtime tests pending | Open |
 | R17 | Unauthenticated upstream first initialization can bind unintended Comet/emitter dependencies | High | Atomic deploy and initialize in a dedicated restricted setup helper and verify resulting configuration; run targeted unsigned/isolated feasibility on exact Wasms | Open runtime/feasibility |
-| R18 | No qualifying AAPL stock reference verified after live testnet and official alternatives | High | Gate exact external provider/denomination/timestamps and real auction path; keep test-only doubles isolated | Open B08 |
+| R18 | No qualifying stock/ETF reference verified after expanded testnet, issuer and fallback investigation | High | Gate exact external provider/denomination/timestamps and real auction path; keep test-only doubles isolated | Open B08 |
 | R16 | Public submission exposes private history or mismatches license | High | D02 sanitized release decision, source and notices, eligibility and history review | Open |
 
 ADR 009 adds a critical mint/cancel race and late-message risk; persistent mutually exclusive terminal states, authenticated ACK and one-time depositor refund must be verified. Risk remains OPEN.

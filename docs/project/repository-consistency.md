@@ -47,3 +47,6 @@ Owner clarified that current work is architecture and design, not execution. Bas
 
 ## D06 instruction and status normalization (2026-12-08 ICT)
 Baseline 08fb5d60ff5812a3d7ab4feb1163d0d23f4b537e. Reconciled controller, registry, checkpoint, gate, README, risk/decision and hackathon instructions. Added WAITING_DEPENDENCY for internal design edges and DEFERRED_VALIDATION for later-stage optional evidence. B06 execution is not a design blocker; 47 DONE, 2 READY, 8 WAITING_DEPENDENCY, 1 DEFERRED_VALIDATION, 1 release-only BLOCKED_OWNER, zero BLOCKED_EXTERNAL/IN_PROGRESS. No task completion, gate PASS, implementation or runtime evidence asserted.
+
+### D06 specification and ADR sweep
+Follow-up to 4fada7e: reconciled current fixture/verification references, selected USTRY asset, architecture, ADRs and operations. Existing historical Phase 0, prior provider evidence and future runtime test plans preserved. B06 remains IMPLEMENTATION_VALIDATION_REQUIRED, no external design blocker recorded. This is a documentation consistency pass, not execution of RD12.b or final technical review.

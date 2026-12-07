@@ -1,4 +1,6 @@
 # ADR 008 — Authenticated one-way vault readiness
+
+> **D06 applicability:** Active stage is research and system design only. Actual execution, signing, simulation, measured fees and deployment evidence described here are future implementation/validation requirements, not current design prerequisites. See [canonical design gate](../project/e2e-design-gate.md) and [live task registry](../project/e2e-gap-worklist.md).
 Date: 2026-12-07 ICT
 Status: OWNER APPROVED — design direction; detailed wire and runtime verification pending.
 
@@ -12,7 +14,7 @@ Authenticate the gateway approval, source chain, source controller, domain and e
 Operational-only gating was rejected because direct contract calls can bypass the app. The authenticated route adds a bootstrap message and gas cost, but reuses the approved Axelar trust model. READY attests initial configuration, not ongoing network availability, oracle freshness, lending pool activation or future successful delivery. The app must still show separate lending and transport readiness; no unilateral timeout refunds or automatic asset rescue; subsequent ADR 009 allows authenticated cancellation of never-minted locks.
 
 ## Remaining engineering
-G03 must finalize version/kind/length, domain and configuration commitments, exact controller checks, immutable state transitions, duplicate and failure semantics, gas funding and golden vectors with G04/G07. Preserve existing LOCK/RELEASE evidence; review protocol compatibility before modifying wire or contracts. Test preactivation rejection without side effects, wrong peer/domain/payload, authentic activation, duplicate readiness, rollback and postactivation lock; verify actual gateway delivery on testnet when authorized. G03 and R15 are not closed by this decision.
+G03 design (DONE in registry) specifies version/kind/length, domain and configuration commitments, exact controller checks, immutable state transitions, duplicate and failure semantics, gas funding and golden vectors with G04/G07. Preserve existing LOCK/RELEASE evidence; review protocol compatibility before modifying wire or contracts. Test preactivation rejection without side effects, wrong peer/domain/payload, authentic activation, duplicate readiness, rollback and postactivation lock; verify actual gateway delivery on testnet when authorized. G03 and R15 are not closed by this decision.
 
 ## Execution boundary
-RESEARCH_AND_DESIGN_ONLY remains active. No code implementation, deployment, signing or new transaction is authorized by this decision. D01 is delegated; RD11 pinned source-level compatibility is DONE; product runtime acceptance and B06 feasibility remain open. D02 is publication-only.
+RESEARCH_AND_DESIGN_ONLY remains active. No code implementation, deployment, signing or new transaction is authorized by this decision. D01 is delegated; RD11 pinned source-level compatibility is DONE; product runtime acceptance and B06 verification are deferred to implementation/validation under D06. D02 is publication-only.

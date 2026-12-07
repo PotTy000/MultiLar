@@ -1,5 +1,7 @@
 # Application, indexing and testnet operations
 
+> **D06 applicability:** All transaction preparation, signing, deployment, monitoring and recovery procedures below describe the future system and implementation runbook. Do not execute them during design. G11 design is DONE; B06 runtime validation is deferred. Complete G07.b with symbolic manifest and role bindings.
+
 See the [detailed projection and API contract](#detailed-projection-and-api-contract--2026-12-07-ict) for refined implementation boundaries. Earlier tables are retained as design history.
 
 2026-12-07 ICT. Design specification. No app, observer, fixture or deployment is added by this research run.
@@ -50,7 +52,7 @@ Read Ethereum by bounded finalized eth_getLogs and receipts. Read Stellar getEve
 ## Future execution order
 
 1. Resolve design gate and separate implementation authorization. Verify license/release evidence, immutable testnet endpoints, account allocations, source vault readiness and fee caps. Verify Stellar operator signers against authorized test balances. Preserve original probes.
-2. Build/review and pin contracts and ABI using CI. Follow [ADR 013](../decisions/013-sequential-deployment.md): deploy selected mock token (TEST-AAPL is historical prototype), unbound Stellar controller, receipt, EVM vault, authenticated one-time binding and finalized READY. Verify exact domain and configuration; record stage evidence in the immutable deployment manifest. Withhold distribution until applicable readiness checks pass. G07 finalizes runbook; upstream-required deterministic bootstrap remains permitted.
+2. Build/review and pin contracts and ABI using CI. Follow [ADR 013](../decisions/013-sequential-deployment.md): deploy selected TEST-USTRY mock token (TEST-AAPL is historical prototype), unbound Stellar controller, receipt, EVM vault, authenticated one-time binding and finalized READY. Verify exact domain and configuration; record stage evidence in the immutable deployment manifest. Withhold distribution until applicable readiness checks pass. G07 finalizes runbook; upstream-required deterministic bootstrap remains permitted.
 3. Demonstrate a separate collateral round trip, including transfer/partial redemption and historical evidence retention; provision pinned Blend fixture, verified external oracle mapping under ADR 011, and role inventory including backstop and lender/maker funding. Set and verify reserves and active state. If authorized test funds are unavailable, defer actual fixture execution and continue feasible design. Synthetic oracle scenarios are isolated deterministic tests only, not the external-oracle demo path.
 4. Publish test build and start read-only observer from exact deployment ledgers, complete normal and liquidation runs, export public transaction hashes and non-secret manifest, validate restart/recovery. Prepare reproducible demo and evidence bundle; external repo publication requires D02 approval.
 

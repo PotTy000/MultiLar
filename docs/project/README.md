@@ -1,4 +1,6 @@
 # MultiLar project control center
+
+> D06 governs the current design-only run. Runtime checks and implementation runbooks are future-stage material; dispatch only from the canonical registry and checkpoint.
 Start with [AGENTS.md](../../AGENTS.md), [sole Work execution controller](autonomous-rd.md#chatgpt-work--dependency-driven-execution-controller-2026-12-07-ict), and [mandatory E2E research/design gate](e2e-design-gate.md).
 
 Active mode: RESEARCH_AND_DESIGN_ONLY. Read the active checkpoint before historical milestones; no incremental product implementation.

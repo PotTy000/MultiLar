@@ -1,4 +1,6 @@
 # ADR 013 — Sequential deployment and authenticated one-time binding
+
+> **D06 applicability:** Active stage is research and system design only. Actual execution, signing, simulation, measured fees and deployment evidence described here are future implementation/validation requirements, not current design prerequisites. See [canonical design gate](../project/e2e-design-gate.md) and [live task registry](../project/e2e-gap-worklist.md).
 Date: 2026-12-07 ICT
 Status: OWNER APPROVED — deployment strategy; exact runbook and execution unverified.
 
@@ -18,4 +20,4 @@ The owner selected Option A: deploy MultiLar contracts sequentially, obtain thei
 Require a versioned immutable deployment manifest with network/epoch, source commits, artifact hashes, contract identities, route domain, actor roles, finalized transaction hashes and stage results. Before resuming, read authoritative on-chain state and compare exact configuration; never blindly redeploy, reinitialize or resend after an uncertain result. Stop a mismatched route before activation. A failed immutable binding may require a new deployment domain; preserve old evidence and never migrate outstanding backing or pending operations without separate approved design. No rollback across finalized chains is assumed.
 
 ## Remaining engineering
-G07 must finalize dependency DAG, exact constructor/bind APIs and authentication, upstream bootstrap requirements, manifest schema, stage checks and recovery/epoch procedures, and coordinate G03/G04/G05/G06/G12. Test unauthorized or duplicate initialization, partial deployment, wrong domain/peer, delayed READY, reset and manifest mismatch. No deployment, product code, signing or transactions authorized. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. D01 is delegated; RD11 pinned source-level compatibility is DONE; product runtime acceptance and B06 feasibility remain open. D02 is publication-only.
+G07 must finalize dependency DAG, exact constructor/bind APIs and authentication, upstream bootstrap requirements, manifest schema, stage checks and recovery/epoch procedures, and coordinate G03/G04/G05/G06/G12. Specify future acceptance cases for unauthorized or duplicate initialization, partial deployment, wrong domain/peer, delayed READY, reset and manifest mismatch. No deployment, product code, signing or transactions authorized. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. D01 is delegated; RD11 pinned source-level compatibility is DONE; product runtime acceptance and B06 verification are deferred to implementation/validation under D06. D02 is publication-only.

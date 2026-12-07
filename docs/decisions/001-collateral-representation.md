@@ -1,5 +1,7 @@
 # ADR 001 — Collateral receipt tokens
 
+> **D06 applicability:** Active stage is research and system design only. Actual execution, signing, simulation, measured fees and deployment evidence described here are future implementation/validation requirements, not current design prerequisites. See [canonical design gate](../project/e2e-design-gate.md) and [live task registry](../project/e2e-gap-worklist.md).
+
 Date: 2026-12-06
 Status: Accepted (product direction only)
 

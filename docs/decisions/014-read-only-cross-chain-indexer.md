@@ -1,4 +1,6 @@
 # ADR 014 — Read-only cross-chain indexer and reconciliation
+
+> **D06 applicability:** Active stage is research and system design only. Actual execution, signing, simulation, measured fees and deployment evidence described here are future implementation/validation requirements, not current design prerequisites. See [canonical design gate](../project/e2e-design-gate.md) and [live task registry](../project/e2e-gap-worklist.md).
 Date: 2026-12-07 ICT
 Status: OWNER APPROVED — architecture direction; detailed design and runtime unverified.
 
@@ -12,6 +14,6 @@ Finalized on-chain state and authenticated contract execution are authoritative 
 Persist checkpoints atomically with idempotent event ingestion; tolerate duplicates, out-of-order observations, restarts and tentative EVM reorgs. Never interpret missing events, expired RPC history, archived state or an unavailable provider as proof that an operation did not occur. Fail closed on conflicting evidence or incomplete history, expose freshness and uncertainty, and alert operators without changing asset rights. Cancellation eligibility is distinct from destination cancellation and finalized refund. Keep the original operation and linked transport attempts under recovery; no replacement lock nonce or unilateral timeout refund.
 
 ## Remaining engineering
-G08 must finalize exact reconciliation transitions, finalized snapshot alignment, checkpoint/backfill and recovery rules; G09 must specify PostgreSQL schema/constraints and API contracts; G10/G11/G12 cover UX, hosting, operational alerts and restart/reorg/history-gap/cancellation acceptance tests. Existing design in e2e-operations.md is the baseline, not proof of a functioning indexer. Backend/API/framework choices beyond the existing baseline remain delegated routine technical decisions.
+G08 completed design specifies exact reconciliation transitions, finalized snapshot alignment, checkpoint/backfill and recovery rules; G09 completed design specifies PostgreSQL schema/constraints and API contracts; G10/G11/G12 cover UX, hosting, operational alerts and restart/reorg/history-gap/cancellation acceptance tests. Existing design in e2e-operations.md is the baseline, not proof of a functioning indexer. Backend/API/framework choices beyond the existing baseline remain delegated routine technical decisions.
 
-RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No product implementation, deployment, signing or transactions authorized. D01 is delegated; RD11 pinned source-level compatibility is DONE; product runtime acceptance and B06 feasibility remain open. D02 is publication-only.
+RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No product implementation, deployment, signing or transactions authorized. D01 is delegated; RD11 pinned source-level compatibility is DONE; product runtime acceptance and B06 verification are deferred to implementation/validation under D06. D02 is publication-only.

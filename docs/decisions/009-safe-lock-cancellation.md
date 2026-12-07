@@ -1,4 +1,6 @@
 # ADR 009 — Bounded retry window and authenticated lock cancellation
+
+> **D06 applicability:** Active stage is research and system design only. Actual execution, signing, simulation, measured fees and deployment evidence described here are future implementation/validation requirements, not current design prerequisites. See [canonical design gate](../project/e2e-design-gate.md) and [live task registry](../project/e2e-gap-worklist.md).
 Date: 2026-12-07 ICT
 Status: OWNER APPROVED — recovery policy; exact protocol and feasibility pending.
 
@@ -12,4 +14,4 @@ Use exact deployment domain and original lock nonce; record depositor, units and
 The retry deadline permits requesting cancellation, not guaranteed refund completion. If messaging or destination execution is unavailable, cancellation can remain pending; do not promise a fixed refund SLA. Research exact wire, auth, fees in both directions, retry/ack liveness, who funds the acknowledgment, timeout/race semantics, storage/TTL, source refund accounting and UI. In causally aligned accounting add Q = cancelled unminted backing awaiting refund; L = S + M + R + C + Q; M -> Q on terminal cancellation, Q and L decrease on refund. No duplicate issue/release. Prove both race orders, late original message, wrong peer/domain/nonce, forged or duplicate ACK, archived state and no refund after any mint. G04/G06/G08/G12 and G03/G07 wire/deployment review remain open. Prior no-timeout-refund rules remain valid against unilateral refunds, not against this authenticated cancellation policy.
 
 ## Execution boundary
-RESEARCH_AND_DESIGN_ONLY. No product code, deployment, signing or new transactions authorized. D01 is delegated; RD11 pinned source-level compatibility is DONE; product runtime acceptance and B06 feasibility remain open. D02 is publication-only.
+RESEARCH_AND_DESIGN_ONLY. No product code, deployment, signing or new transactions authorized. D01 is delegated; RD11 pinned source-level compatibility is DONE; product runtime acceptance and B06 verification are deferred to implementation/validation under D06. D02 is publication-only.

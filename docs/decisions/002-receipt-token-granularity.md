@@ -1,5 +1,7 @@
 # ADR 002 — Asset-specific receipt tokens
 
+> **D06 applicability:** This document specifies the design and future execution requirements; any deployment, signing, simulation, measured fee, live auth trace or actual address requirement is implementation/validation only. The [design gate](../project/e2e-design-gate.md) and [registry](../project/e2e-gap-worklist.md) govern current work. TEST-USTRY/mlUSTRY is selected; earlier AAPL examples are historical unless explicitly retained as generic wire vectors.
+
 Date: 2026-12-06
 Status: Accepted (product direction)
 
@@ -20,4 +22,4 @@ Related: [ADR 001](001-collateral-representation.md).
 Scope clarification: [ADR 003](003-zero-partnership-dependency.md) removes external partnership approval from the hackathon critical path without changing receipt granularity or production listing requirements.
 
 ## Current scope reference (2026-12-07 ICT)
-ADR 004/005 retain one selected mock stock/ETF/bond asset (CETES/USTRY candidates under D05) and the Sepolia/Stellar route; current delegated design uses exact 18-to-7 normalization and 1:1 backing. See canonical architecture and RD11 for completed pinned source-level compatibility (runtime acceptance pending). Earlier open questions are historical, not owner approval gates.
+ADR 004/005 retain one selected mock bond reference (TEST-USTRY/mlUSTRY under D05) and the Sepolia/Stellar route; current delegated design uses exact 18-to-7 normalization and 1:1 backing. See canonical architecture and RD11 for completed pinned source-level compatibility (runtime acceptance pending). Earlier open questions are historical, not owner approval gates.

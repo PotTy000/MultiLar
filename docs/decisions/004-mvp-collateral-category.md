@@ -1,8 +1,10 @@
 # ADR 004 — MVP collateral category: tokenized stocks, ETFs and bonds
 
+> **D06 applicability:** This document specifies the design and future execution requirements; any deployment, signing, simulation, measured fee, live auth trace or actual address requirement is implementation/validation only. The [design gate](../project/e2e-design-gate.md) and [registry](../project/e2e-gap-worklist.md) govern current work. TEST-USTRY/mlUSTRY is selected; earlier AAPL examples are historical unless explicitly retained as generic wire vectors.
+
 ## Current binding decision (D04/D05, 2026-12-08 ICT)
 
-Stocks, ETFs and bonds only. CETES and USTRY are owner-selected test/reference candidates; qualify both under D05, select one required MVP asset on evidence. TEST-AAPL/mlAAPL is retained as historical feasibility code and example, not a required ticker. Ethereum Sepolia remains approved; Base issuer evidence may establish economic context for a clearly labelled Sepolia mock, not a real Ethereum issuer deployment. A source-chain change requires separate owner approval. Preserve 18-to-7 exact quantity backing and asset-specific receipts. Historical sections below do not impose an equity-only or native-Testnet oracle requirement. See [ADR 011](011-external-oracle.md).
+Stocks, ETFs and bonds only. CETES and USTRY are owner-selected test/reference candidates; both qualified at design level under D05; TEST-USTRY/mlUSTRY selected for the one required mock market. TEST-AAPL/mlAAPL is retained as historical feasibility code and example, not a required ticker. Ethereum Sepolia remains approved; Base issuer evidence may establish economic context for a clearly labelled Sepolia mock, not a real Ethereum issuer deployment. A source-chain change requires separate owner approval. Preserve 18-to-7 exact quantity backing and asset-specific receipts. Historical sections below do not impose an equity-only or native-Testnet oracle requirement. See [ADR 011](011-external-oracle.md).
 
 Date: 2026-12-06
 Status: Accepted (category selection; technical implementation pending)

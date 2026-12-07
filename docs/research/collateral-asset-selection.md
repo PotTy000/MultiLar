@@ -1,6 +1,6 @@
 # Collateral asset selection
 
-> **Current applicability (2026-12-07 ICT):** ADR 004/005 retain TEST-AAPL as historical prototype and Sepolia/Stellar via Axelar as approved route; D04/D05 prioritize CETES/USTRY reference qualification, one required mock market. The original Phase 0 prerequisite passed; do not repeat probes. Current research resumes from the canonical task registry, not the original next gate. See [active project control](../project/README.md).
+> **Current applicability (2026-12-07 ICT):** ADR 004/005 retain TEST-AAPL as historical prototype and Sepolia/Stellar via Axelar as approved route; D04/D05 qualified CETES/USTRY and selected TEST-USTRY/mlUSTRY for one required mock market. The original Phase 0 prerequisite passed; do not repeat probes. Current research resumes from the canonical task registry, not the original next gate. See [active project control](../project/README.md).
 Date: 2026-12-06. Status: historical comparison; Option B selected by owner in ADR 004. Exact production asset and source chain remain open.
 
 ## Constraints

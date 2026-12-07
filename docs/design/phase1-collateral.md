@@ -1,5 +1,7 @@
 # Phase 1 — collateral infrastructure design proposal
 
+> **D06 applicability:** This document specifies the design and future execution requirements; any deployment, signing, simulation, measured fee, live auth trace or actual address requirement is implementation/validation only. The [design gate](../project/e2e-design-gate.md) and [registry](../project/e2e-gap-worklist.md) govern current work. TEST-USTRY/mlUSTRY is selected; earlier AAPL examples are historical unless explicitly retained as generic wire vectors.
+
 > Current applicability (2026-12-08 ICT): TEST-AAPL/mlAAPL identifiers below denote the existing prototype, not mandatory final ticker. D04/D05 select CETES/USTRY as candidates for one qualifying mock market; preserve exact 18-to-7 accounting, Sepolia route and historical tests. See ADR 004/011 and canonical architecture.
 Date: 2026-12-07 ICT | Historical proposal and implementation checkpoint. Current design is [E2E architecture](e2e-architecture.md), subject to ADRs 001–014. The historical proposals below do not override ADR 006/008–014, delegated D01, or RESEARCH_AND_DESIGN_ONLY.
 Prerequisite: [Phase 0 final evidence](../validation/phase0-final.md). Existing ADRs 001–005 govern product direction. This proposal does not select a production asset or lending protocol.

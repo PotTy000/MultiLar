@@ -1,5 +1,7 @@
 # Phase 1 collateral wire v1
 
+> **D06 applicability:** This document specifies the design and future execution requirements; any deployment, signing, simulation, measured fee, live auth trace or actual address requirement is implementation/validation only. The [design gate](../project/e2e-design-gate.md) and [registry](../project/e2e-gap-worklist.md) govern current work. TEST-USTRY/mlUSTRY is selected; earlier AAPL examples are historical unless explicitly retained as generic wire vectors.
+
 2026-12-07 ICT. Delegated testnet design for the historical single TEST-AAPL prototype; the required MVP will bind one selected mock stock/ETF/bond under ADR 004/011. Independent of ordinary receipt burn policy. Review deployed gateway and chain aliases again before any live setup. This wire is separate from the Phase 0 probe.
 
 ## Route and integer accounting

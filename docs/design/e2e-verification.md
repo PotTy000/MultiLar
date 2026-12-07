@@ -1,16 +1,18 @@
 # E2E design review, evidence and continuation
 
+> **D06 applicability:** This document specifies the design and future execution requirements; any deployment, signing, simulation, measured fee, live auth trace or actual address requirement is implementation/validation only. The [design gate](../project/e2e-design-gate.md) and [registry](../project/e2e-gap-worklist.md) govern current work. TEST-USTRY/mlUSTRY is selected; earlier AAPL examples are historical unless explicitly retained as generic wire vectors.
+
 ## Current design-only review boundary (2026-12-08 ICT)
 
 Prior D05 review remains evidence; its BLOCKED runtime criteria are historical stage classification. Reassess each criterion using source/ABI, coherent symbolic manifest and explicit future acceptance. B06 actual initializer/auth/fee/identity and V2.d/V3.c/V4.c/V6.c execution are deferred under the [binding stage boundary](../project/e2e-design-gate.md). RD12.b READY; final design review not yet performed. Do not automatically PASS the gate.
 
 ## Current D05 review (2026-12-08 ICT)
 
-The [selected route review](#d05-selected-route-review--2026-12-08-ict) records observed prices, closed D05 design decisions, exact remaining fixture feasibility and the updated V2/V3/V4/V6 acceptance. Previous gate results and alternative oracle exercises are historical. Technical Design Gate NOT PASSED (B06).
+The [selected route review](#d05-selected-route-review--2026-12-08-ict) records observed prices, closed D05 design decisions, exact remaining fixture feasibility and the updated V2/V3/V4/V6 acceptance. Previous gate results and alternative oracle exercises are historical. Technical Design Gate NOT PASSED (remaining design specification and review; B06 deferred).
 
 2026-12-07 ICT. Checkpoint STATUS: NOT PASSED. This document supports the [canonical architecture](e2e-architecture.md). No product implementation or transactions were initiated in this design run.
 
-## Current review — 2026-12-07 ICT
+## Historical review — 2026-12-07 ICT
 The sole live task status is [e2e-gap-worklist.md](../project/e2e-gap-worklist.md). D01 is a delegated restricted ordinary burn baseline; RD11 pinned source compatibility is DONE; product runtime acceptance remains pending. RD12/B06 final fixture feasibility remains BLOCKED_EXTERNAL; actual execution resources are not established. D02 gates publication only. G01–G14 contain the detailed work; no owner answer is required for routine engineering. Technical gate NOT PASSED; D02 and release-only RD13/V7 actions do not block technical PASS, while necessary technical license/eligibility evidence remains mandatory. The historical tables below retain original evidence/status, not executable instructions.
 
 ## Follow-up review (historical, 2026-12-07 ICT)
@@ -180,7 +182,7 @@ Test exact receipt/source feed mapping and price denomination, correct USD conve
 
 ## D05 selected route review — 2026-12-08 ICT
 
-D05 source qualification and independent operations are complete at design level. Unsigned Mainnet reads advanced both candidates in matching frames with USDC/USD. TEST-USTRY/mlUSTRY is selected for the single mock market, with exact integer currency conversion, a separately authenticated publisher, pinned Blend SEP-40 consumer shape and independent oracle control. Reserve factor timelock and pinned partial auction guards have a passing local integer scenario. The final selected fixture still lacks exact combined initializer and fitted test-fee identity/preflight evidence (B06). This section adds current review evidence; the task registry is the sole live status authority.
+D05 source qualification and independent operations are complete at design level. Unsigned Mainnet reads advanced both candidates in matching frames with USDC/USD. TEST-USTRY/mlUSTRY is selected for the single mock market, with exact integer currency conversion, a separately authenticated publisher, pinned Blend SEP-40 consumer shape and independent oracle control. Reserve factor timelock and pinned partial auction guards have a passing local integer scenario. The final selected fixture still lacks exact combined initializer and fitted test-fee identity/preflight evidence (B06). This section adds current review evidence; the task registry is the sole live status authority. This is a historical pre-D06 review; its runtime-blocked rows do not govern current design dispatch.
 
 | Technical gate criterion | Result | Evidence and closure boundary |
 |---|---|---|
@@ -201,4 +203,4 @@ D05 source qualification and independent operations are complete at design level
 | V6.c | D05 writer, observer, pause, stale data, malicious publisher and reset boundaries | Match both source observations and destination pair/readback in one epoch; validate wrong role/asset/environment, wrong frame/denomination, bounds, timestamps, duplicate/older frames and replay after restore, fail-closed checks, outbox recovery and rotation before any new risk. |
 | V7.c | Optional ecosystem claim | Actual meaningful Reflector consumption plus organizer interpretation, separately from technical gate. No claim of bonus or public release. |
 
-Use [selected manifest prerequisites](e2e-credit-fixture.md#selected-manifest-inputs-and-remaining-feasibility) before completing G07.b. Prep of V2.d/V3.c/V4.c/V6.c is recorded even though final integrated acceptance and gate closure await the B06 evidence. All runtime evidence above is prospective.
+For current design use [design-only fixture handoff](e2e-credit-fixture.md#design-only-fixture-handoff). The selected manifest prerequisites and V2.d/V3.c/V4.c/V6.c runtime evidence are later-stage acceptance; do not wait for B06 to close the design gate.

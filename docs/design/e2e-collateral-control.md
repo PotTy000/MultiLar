@@ -1,5 +1,7 @@
 # Collateral and message contract
 
+> **D06 applicability:** This document specifies the design and future execution requirements; any deployment, signing, simulation, measured fee, live auth trace or actual address requirement is implementation/validation only. The [design gate](../project/e2e-design-gate.md) and [registry](../project/e2e-gap-worklist.md) govern current work. TEST-USTRY/mlUSTRY is selected; earlier AAPL examples are historical unless explicitly retained as generic wire vectors.
+
 See the [detailed control-plane specification](#detailed-v1-control-plane-specification--2026-12-07-ict) for the current design. The original baseline below is retained as prior evidence.
 
 2026-12-07 ICT. Design interfaces for the single testnet route. D01 is delegated: restricted ordinary burn with explicit redemption is the selected baseline, compatibility remains RD11 work. Existing source ABI and [wire v1](phase1-wire-v1.md) describe the implemented LOCK/RELEASE subset only; READY/CANCEL/CANCEL_ACK extensions are not yet specified or implemented.

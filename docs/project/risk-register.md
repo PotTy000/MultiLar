@@ -21,6 +21,8 @@
 | R17 | Unauthenticated upstream first initialization can bind unintended Comet/emitter dependencies | High | Atomic deploy and initialize in a dedicated restricted setup helper and verify resulting configuration; run targeted unsigned/isolated feasibility on exact Wasms | Open runtime/feasibility |
 | R18 | No qualifying stock/ETF reference verified after expanded testnet, issuer and fallback investigation | High | Gate exact external provider/denomination/timestamps and real auction path; keep test-only doubles isolated | Open B08 |
 | R16 | Public submission exposes private history or mismatches license | High | D02 sanitized release decision, source and notices, eligibility and history review | Open |
+| R19 | Trial entitlement, expiry or key compromise can interrupt signed equity retrieval | High | Read-only secret in owner-controlled retriever, expiry alarms, no secret/log leakage, fail closed on original oracle staleness; signer authority remains with Pyth. [Option A](../design/e2e-credit-fixture.md#option-a-execution-evidence) | Open |
+| R20 | A provider-signed historical or replayed proof can pass the stateless verifier, and an upstream verifier upgrade can alter the trust boundary | High | Pin observed address/environment, check reviewed hash and governance state, enforce monotonic per-feed original timestamp and hard freshness/market gating in adapter. | Open |
 
 ADR 009 adds a critical mint/cancel race and late-message risk; persistent mutually exclusive terminal states, authenticated ACK and one-time depositor refund must be verified. Risk remains OPEN.
 
@@ -28,6 +30,3 @@ ADR 010 introduces sponsorship abuse, fault misclassification and budget exhaust
 
 ## Oracle retrieval credential dependency — Option A (2026-12-07 ICT)
 New approved testnet-only operational dependency, not an established provider: free self-service access may expire, be rate-limited, change entitlement or become unavailable; secret compromise may exhaust quotas but must never grant price-signing authority. G05.b must verify access and provider-authenticated on-chain proof; G11/G12 must be revisited if selected route changes operations/acceptance. Mitigate with least privilege, secure owner-controlled injection/rotation, no secret logging, original timestamp/expiry checks and fail-closed risk-increasing actions. No paid/partner dependency or production approval. Status OPEN pending selected provider and evidence.
-
-| R19 | Trial entitlement, expiry or key compromise can interrupt signed equity retrieval | High | Read-only secret in owner-controlled retriever, expiry alarms, no secret/log leakage, fail closed on original oracle staleness; signer authority remains with Pyth. [Option A](../design/e2e-credit-fixture.md#option-a-execution-evidence) | Open |
-| R20 | A provider-signed historical or replayed proof can pass the stateless verifier, and an upstream verifier upgrade can alter the trust boundary | High | Pin observed address/environment, check reviewed hash and governance state, enforce monotonic per-feed original timestamp and hard freshness/market gating in adapter. | Open |

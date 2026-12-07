@@ -19,3 +19,6 @@ See [audit findings](repository-consistency.md). Documentation precedence and de
 
 ## Phase 0 receipt checkpoint (2026-12-07 ICT)
 Phase 0 ADR 005 evidence gate passed for the original testnet round trip. The read-only receipt verifier completed successfully; no original probe or fixture was redeployed or resent. PING elapsed 3,856 s with manual recovery, PONG elapsed 60 s between chain timestamps. See [receipt evidence](../validation/phase0-receipts.md) for actual charges, bid differences, and limitations. Phase 1 technical and material gates still apply.
+
+## Phase 1 source asset checkpoint (2026-12-07 ICT)
+TEST-AAPL is implemented as an isolated 18-decimal mock ERC-20. The clean Foundry v1.5.1 / Solc 0.8.28 build compiled seven files and passed 5/5 local tests. The pinned OpenZeppelin dependency, reproducible commands and product-only CI are in [product/evm](../../product/evm/README.md). No deployment. [Pinned Blend and SEP-41 source review](../research/receipt-lending-compatibility.md) establishes transfer-based settlement and position-based liquidation at source level. D01 is pending for receipt conformance and burn rights. Next executable packages: exact wire and EVM vault with local tests, receipt auth/storage/recovery review, and the Blend fixture preflight.

@@ -6,3 +6,10 @@ contracts/ethereum/lib/
 .env.*
 !.env.example
 .stellar/
+
+**/node_modules/
+/product/evm/lib/
+/phase0-evidence.json
+/phase0-ping-pong-evidence.json
+/phase0-adversarial-evidence.json
+/phase0-security-evidence.json

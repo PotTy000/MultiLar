@@ -1,6 +1,10 @@
 # Progress and resume checkpoint
 
-## Current checkpoint — D05 Mainnet Reflector relayer approval (2026-12-07 ICT)
+## Current checkpoint — D05 consistency reconciliation (2026-12-08 ICT)
+
+Mode RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. Baseline 4697208316de98b497091a9460cd4517a6edc257. Owner requested conflict resolution; D05 Mainnet Reflector first, CETES/USTRY candidates, one required mock market, Ethereum Sepolia unchanged. Updated active instructions, historical labels, risk and relayer design, acceptance, task status. Registry: 40 DONE, 13 BLOCKED_EXTERNAL, 1 BLOCKED_OWNER, 4 READY (G05/G05.b/G11/G11.a), 0 IN_PROGRESS, 58 total. B08 open: actual Mainnet quote, exact identity and downstream fixture not verified. Dispatch G05.b first and independent G11.a; no Pyth trial/native Testnet prerequisite. No code, CI, RPC, deployment, runtime tests or Work launch. Prior checkpoints are historical.
+
+## Historical checkpoint — D05 Mainnet Reflector relayer approval (2026-12-07 ICT)
 
 Mode RESEARCH_AND_DESIGN_ONLY; Technical Design Gate NOT PASSED. Baseline 49586a63cb97c66731d6edefb062487c2442a685. Owner-approved D05 (2026-12-07 ICT): prioritize real Reflector Stellar Mainnet public Pulse price reads for CETES and USTRY, using a narrowly authorized MultiLar-operated price relayer to publish those observations to an isolated Stellar Testnet SEP-40 adapter for valueless mock collateral and test stablecoins only. The relayer is a trusted price publisher, not an independently verified Mainnet proof. This explicitly supersedes the independent on-chain provider-proof requirement for this test-only path; D03 remains available for signed-provider alternatives. No real fees, paid RPC/subscription, Mainnet writes, production reliance on the relayer, custody/release/admin override, or product implementation are authorized. The approved Ethereum Sepolia/Axelar route and one-asset required MVP remain unchanged; Base is a research candidate only. Qualify both assets, select one on evidence; no final ticker or live quote is verified by approval.
 

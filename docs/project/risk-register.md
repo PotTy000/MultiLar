@@ -19,9 +19,9 @@
 | R14 | Data gaps from Stellar RPC retention or testnet resets | High | Persist checkpoints, archive/backfill, isolate deployments by epoch, halt false completion | Open |
 | R15 | Early lock before controller binding | High | ADR 008 requires authenticated one-way READY gate; withhold distribution until verified; wire specified, runtime tests pending | Open |
 | R17 | Unauthenticated upstream first initialization can bind unintended Comet/emitter dependencies | High | Atomic deploy and initialize in a dedicated restricted setup helper and verify resulting configuration; run targeted unsigned/isolated feasibility on exact Wasms | Open runtime/feasibility |
-| R18 | No qualifying stock/ETF reference verified after expanded testnet, issuer and fallback investigation | High | Gate exact external provider/denomination/timestamps and real auction path; keep test-only doubles isolated | Open B08 |
+| R18 | No qualifying current CETES/USTRY Mainnet Reflector observation verified under D05 | High | Gate exact external provider/denomination/timestamps and real auction path; keep test-only doubles isolated | Open B08 |
 | R16 | Public submission exposes private history or mismatches license | High | D02 sanitized release decision, source and notices, eligibility and history review | Open |
-| R19 | Trial entitlement, expiry or key compromise can interrupt signed equity retrieval | High | Read-only secret in owner-controlled retriever, expiry alarms, no secret/log leakage, fail closed on original oracle staleness; signer authority remains with Pyth. [Option A](../design/e2e-credit-fixture.md#option-a-execution-evidence) | Open |
+| R19 | Trial entitlement, expiry or key compromise can interrupt signed equity retrieval | High | Read-only secret in owner-controlled retriever, expiry alarms, no secret/log leakage, fail closed on original oracle staleness; signer authority remains with Pyth. [Option A](../design/e2e-credit-fixture.md#option-a-execution-evidence) | Historical fallback D03 |
 | R20 | A provider-signed historical or replayed proof can pass the stateless verifier, and an upstream verifier upgrade can alter the trust boundary | High | Pin observed address/environment, check reviewed hash and governance state, enforce monotonic per-feed original timestamp and hard freshness/market gating in adapter. | Open |
 
 ADR 009 adds a critical mint/cancel race and late-message risk; persistent mutually exclusive terminal states, authenticated ACK and one-time depositor refund must be verified. Risk remains OPEN.
@@ -30,3 +30,14 @@ ADR 010 introduces sponsorship abuse, fault misclassification and budget exhaust
 
 ## Oracle retrieval credential dependency — Option A (2026-12-07 ICT)
 New approved testnet-only operational dependency, not an established provider: free self-service access may expire, be rate-limited, change entitlement or become unavailable; secret compromise may exhaust quotas but must never grant price-signing authority. G05.b must verify access and provider-authenticated on-chain proof; G11/G12 must be revisited if selected route changes operations/acceptance. Mitigate with least privilege, secure owner-controlled injection/rotation, no secret logging, original timestamp/expiry checks and fail-closed risk-increasing actions. No paid/partner dependency or production approval. Status OPEN pending selected provider and evidence.
+
+## D05 additional risks (2026-12-08 ICT)
+
+| ID | Risk | Severity | Mitigation / verification required | Status |
+|---|---|---|---|---|
+| R21 | Trusted publisher can falsify valid-looking prices or be compromised | Critical (demo integrity) | Isolated valueless Testnet only, scoped update auth, separate role, revocation/rotation, independent readback and audit, disclose residual trust; never use in production | Open |
+| R22 | Mainnet RPC outage, stale NAV or timestamp/retry replay | High | Preserve source time, monotonic per-feed checks, bounded backoff and freshness, no synthetic fallback, fail closed | Open |
+| R23 | Wrong issuer, USD/MXN conversion, accrued NAV vs spot mismatch | High | Exact asset/denomination provenance, contemporaneous FX if needed, checked integers, no double conversion, reject unsupported mapping | Open |
+| R24 | Testnet reset, signer sequence race, unknown transaction result | High | Manifest epoch fencing, one writer, durable intent and hash/readback reconciliation, isolate key and test gas, pause on ambiguous result | Open |
+| R25 | Bond prices do not cross liquidation threshold during demonstration | High | Derive genuine reproducible protocol scenario, separate synthetic acceptance, no misrepresented live price | Open |
+| R26 | Relayed Reflector data may not qualify for bonus | Medium | Demonstrate actual Blend consumption and transparent provenance; no organizer eligibility claim without confirmation | Open |

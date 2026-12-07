@@ -20,7 +20,7 @@ This file is the sole authoritative task-status register for both RD and G IDs. 
 | RD11 | Receipt interface selection and compatibility | DONE | [Pinned receipt call-path proof](../research/receipt-lending-compatibility.md#rd11-source-closure); V2/V3 product runtime acceptance remains future. |
 | RD12 | Independent fixture feasibility | BLOCKED_EXTERNAL | Independent release, ABI and threshold feasibility established; RD12.b needs selected price/fixture manifest and related B06 evidence. |
 | RD13 | Submission research and publication boundary | DONE | [Technical eligibility/provenance review](hackathon-criteria.md#technical-eligibility-and-ecosystem-selection--2026-12-07-ict); RD13.b is RELEASE_ONLY. |
-| RD14 | Final design review | BLOCKED_EXTERNAL | Criterion review completed; PASS depends on G13.b and unresolved external stock/fixture evidence. |
+| RD14 | Final design review | BLOCKED_EXTERNAL | Criterion review completed; PASS depends on G13.b and unresolved external bond/fixture evidence. |
 
 ## Active tasks
 | ID | Priority | Dependency | Status | Concrete completion evidence / next action |
@@ -35,10 +35,10 @@ This file is the sole authoritative task-status register for both RD and G IDs. 
 | G08 | P1 | RD06 | DONE | [Observer projections and recovery](../design/e2e-operations.md#detailed-projection-and-api-contract--2026-12-07-ict); V6.a. |
 | G09 | P2 | RD06,G08 | DONE | [Database and read API contract](../design/e2e-operations.md#postgresql-17-schema-contract); V6.a. |
 | G10 | P2 | RD07,G08 | DONE | [Core wallet signing and UI design](../design/e2e-operations.md#client-signing-and-operations); optional bonus runtime separately tracked. |
-| G11 | P2 | RD08 | DONE | [Hosting, pin candidates, key boundaries and recovery design](../design/e2e-operations.md#client-signing-and-operations); exact image digests belong to future builds. |
+| G11 | P2 | RD08 | READY | Prior hosting/key baseline retained; G11.a reopened for D05 separate writer review; exact image digests belong to future builds. |
 | G12 | P2 | G02–G11 | BLOCKED_EXTERNAL | [Expanded acceptance design](../design/e2e-verification.md#expanded-acceptance-design); final live external risk fixture parameters await G07.b and G02.b. |
 | G14 | P1 | G05,RD07,RD08 | DONE | [All four categories compared and scoped](hackathon-criteria.md#technical-eligibility-and-ecosystem-selection--2026-12-07-ict); optional bonus claim depends on G14.b and integration. |
-| G13 | P0 | G01–G12,G14,RD11,RD12 | BLOCKED_EXTERNAL | Independent security and compatibility review done; final design compatibility blocked by G05.b and inherited dependencies. |
+| G13 | P0 | G01–G12,G14,RD11,RD12 | BLOCKED_EXTERNAL | Independent security and compatibility review done; final design compatibility blocked by G05.b, G11.a and inherited dependencies. |
 
 READY on a parent with prerequisites is an aggregate hint only. Before dispatch, create stable child IDs (e.g. G02.a) in this same registry with scope, hard dependencies, acceptance evidence, status and next action; dispatch only READY children whose hard dependencies are satisfied. Soft dependencies permit explicitly conditional analysis but not final closure. Parent DONE requires all required children and closure evidence; release-only children are tagged RELEASE_ONLY and excluded from technical gate closure. Record subtask IDs when only part is blocked. Do not mark an entire task blocked if its source review, conditional analysis, test design or fallback comparison can still proceed.
 
@@ -51,7 +51,7 @@ Dependency IDs in this table are hard for closure. Conditional design uses expli
 | G01.a | RD04 | DONE | [LP threshold, roles and init order](../design/e2e-credit-fixture.md#fixture-ordering-init-hazards-and-threshold). |
 | G01.b | G01.a | DONE | [Six official releases, exact hashes, license and Wasm ABI](../design/e2e-credit-fixture.md#source-to-release-manifest). |
 | G02.a | RD05 | DONE | [Integer and auction reference quantities and independent budgets](../design/e2e-credit-fixture.md#reserve-and-auction-parameters); no protocol simulation. |
-| G02.b | G01.b, G02.a, G05.b | BLOCKED_EXTERNAL | G05.b: requires qualifying stock feed and associated solvency/auction simulation inputs. |
+| G02.b | G01.b, G02.a, G05.b | BLOCKED_EXTERNAL | G05.b: requires qualifying selected collateral feed and associated solvency/auction simulation inputs. |
 | G03.a | RD02, RD03 | DONE | [Bootstrap and wires](../design/e2e-collateral-control.md#route-bootstrap-and-wire); [reference vectors](../design/e2e-verification.md#wire-reference-vectors). |
 | G04.a | G03.a | DONE | [Fee and payer contract](../design/e2e-collateral-control.md#gas-identities-and-bounded-recovery). |
 | G04.b | G04.a | DONE | [Pinned calls and observed transport identity](../design/e2e-collateral-control.md#route-source-cross-check); ACK settlement remains future V5.c. |
@@ -64,7 +64,7 @@ Dependency IDs in this table are hard for closure. Conditional design uses expli
 | G08.a | RD06 | DONE | [Reconciliation table](../design/e2e-operations.md#detailed-projection-and-api-contract--2026-12-07-ict). |
 | G09.a | G08.a | DONE | [Schema, leases and API](../design/e2e-operations.md#postgresql-17-schema-contract). |
 | G10.a | RD07, G08.a | DONE | [Core wallet/UX contract](../design/e2e-operations.md#client-signing-and-operations). |
-| G11.a | RD08 | DONE | [Operational topology, stack and runbook](../design/e2e-operations.md#client-signing-and-operations). |
+| G11.a | RD08 | READY | Prior topology retained; review [D05 relayer operations](../design/e2e-operations.md#d05-isolated-oracle-relayer-operations), exact role, recovery and evidence contract; finalize conditional operational design independently of quote. |
 | G12.a | RD10 | DONE | [Independent detailed test designs](../design/e2e-verification.md#expanded-acceptance-design). |
 | G12.b | G02.b, G04.b, G07.b, G12.a | BLOCKED_EXTERNAL | G02.b and G07.b: final external-credit test cannot use synthetic inputs as live evidence. |
 | G14.a | RD07, RD08 | DONE | [All four categories and a scoped second choice](hackathon-criteria.md#technical-eligibility-and-ecosystem-selection--2026-12-07-ict). |

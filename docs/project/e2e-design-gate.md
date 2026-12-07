@@ -8,9 +8,9 @@ This is a completion criterion, not an intermediate owner approval meeting. The 
 
 ## Latest design review
 
-See the [Option A gate follow-up](../design/e2e-verification.md#option-a-gate-follow-up) for the most recent disposition of B08. Historical-proof verification closes the independent verifier research only; the current trial entitlement and live stock sample remain required.
+See the [D05 gate follow-up](../design/e2e-verification.md#d05-gate-follow-up-2026-12-07-ict) and [D05 qualification](../design/e2e-credit-fixture.md#mainnet-reflector-relayer-qualification). D03 historical-proof evidence remains valid only for its own scope; trial entitlement is not required for D05.
 
-The [canonical E2E architecture](../design/e2e-architecture.md) links the completed conditional design, retained evidence and precise interfaces. The [review and task inventory](../design/e2e-verification.md) record the per-criterion result. Gate remains NOT PASSED. The latest [follow-up gate review](../design/e2e-verification.md#asset-first-follow-up-gate-review-2026-12-07-ict) records the prior qualifying stock/ETF oracle gap (B08); G05.b is now reopened under owner-approved Option A for [credential-enabled signed oracle research](../design/e2e-credit-fixture.md#credential-enabled-oracle-resolution), without waiving the gap, the affected final Blend/auction design, and fixture prerequisites (B06). The [active worklist](e2e-gap-worklist.md) records completed independent work and exact dependency blocking. D02 applies to public submission. No further product implementation is authorized.
+The [canonical E2E architecture](../design/e2e-architecture.md) links the completed conditional design, retained evidence and precise interfaces. The [review and task inventory](../design/e2e-verification.md) record the per-criterion result. Gate remains NOT PASSED. The latest [follow-up gate review](../design/e2e-verification.md#asset-first-follow-up-gate-review-2026-12-07-ict) records the prior qualifying stock/ETF oracle gap (B08); G05.b is READY under owner-approved D05 for [D05 qualification](../design/e2e-credit-fixture.md#mainnet-reflector-relayer-qualification), without waiving the gap, the affected final Blend/auction design, and fixture prerequisites (B06). The [active worklist](e2e-gap-worklist.md) records completed independent work and exact dependency blocking. D02 applies to public submission. No further product implementation is authorized.
 
 ## Continuous execution
 The sole execution/dispatch/termination authority is the [Work controller](autonomous-rd.md#chatgpt-work--dependency-driven-execution-controller-2026-12-07-ict). The following describes required deliverables, not a second scheduler.
@@ -37,7 +37,7 @@ Use existing detailed documents where appropriate; create a canonical docs/desig
 | Messaging | Axelar chain identities, wire format, gateway verification, finality, gas, retries, replay, asynchronous recovery and transaction evidence |
 | Stellar | Receipt/controller interfaces, SEP-41/SAC compatibility, mint/burn/redeem rights, storage/TTL, auth and invariant accounting |
 | Lending | Compare protocols, exact pinned reserve/pool/backstop/factory calls, collateral token behavior, oracle listing, funding, stablecoin, supply/borrow/repay/withdraw, actual liquidation/debt assumptions; no custom production pool |
-| Oracle and liquidation | Price feed coverage, test feed disclosure, precision/freshness, risk parameters, actual auction/settlement semantics, funded liquidator, receipt ownership and redemption |
+| Oracle and liquidation | Actual Mainnet feed coverage, exact issuer/NAV/FX mapping, trusted Testnet publisher disclosure and least privilege, precision/freshness/replay/key recovery, risk parameters, actual auction/settlement semantics, funded liquidator, receipt ownership and redemption |
 | Backend/operations | Justified minimal indexer/API/DB/SDK, schema, state transitions, retries/idempotency, reconciliation, monitoring, secrets and no unauthorized custody |
 | Frontend | Wallet/network/identity mapping, transaction construction/signing, UI routes and states, errors/recovery, lending/repay/redeem/liquidation visibility |
 | Infrastructure | Pinned stack, deployment/config sequence, testnet identities, funding, CI, security, reproducibility, licenses and hackathon eligibility |
@@ -67,3 +67,5 @@ Apply the autonomous-by-default classification in autonomous-rd.md. Routine and 
 
 ## Securities scope reaffirmation (2026-12-07 ICT)
 G05.b reopened for [securities/bond research](../design/e2e-credit-fixture.md#securities-and-bond-continuation). Gold excluded; one qualifying stock/ETF/bond only. Existing Ethereum Sepolia route remains approved. Gate NOT PASSED; no verification requirement waived.
+
+D05 consistency follow-up (2026-12-08 ICT): qualify actual prices and finalize the asset-specific fixture; require G11 relayer role/recovery review and G12 negative acceptance cases before G13/RD14 closure. No production trust waiver, no synthetic price presented as external evidence. No requirement to prove two live collateral markets in the required one-asset MVP. Gate NOT PASSED.

@@ -4,7 +4,7 @@
 
 ## Current checkpoint — detailed system design pending
 
-Architecture gate remains PASS. Next: Database design, then Backend design, then Frontend design, then TDD consolidation/review. No implementation authority. No GitHub issues. Existing 59-task architecture registry retained, not reset. 
+Architecture gate remains PASS. Next: Database design, then Backend design, then Frontend design, then TDD consolidation/review. Owner prefers PostgreSQL, NestJS, Next.js, Docker and Node.js where suitable; exact selections and compatible versions are delegated to detailed design. No implementation authority. No GitHub issues. Existing 59-task architecture registry retained, not reset. 
 
 
 ## Historical architecture checkpoint — post-audit Technical Design Gate PASS (2026-12-08 ICT)

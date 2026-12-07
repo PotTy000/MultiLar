@@ -1,5 +1,7 @@
 # Pre-implementation System Design and Technical Decision Document workflow
 
+> Owner technology preference (2026-12-08 ICT): prioritize PostgreSQL, NestJS, Next.js, Docker and Node.js where technically appropriate. This is a preference, not a mandatory stack constraint or implementation authorization. Existing PostgreSQL and Node.js/TypeScript design remains compatible; evaluate NestJS for backend modules/workers, Next.js for the React frontend, and Docker/Compose for reproducible local services. Select supported compatible versions and justify choices during SD1–SD3/TDD. Do not add unnecessary services or change Solidity/Soroban Rust, Axelar, Blend, Reflector or approved trust boundaries merely to match this preference. Routine stack choices remain delegated; document any deviations with rationale.
+
 Owner direction, 2026-12-08 ICT. Baseline 7f013fa62f5b50ea73aaa300114ed4ce3f97b495. Architecture gate PASS is preserved as prior evidence; the following additional handoff is required before implementation. The active mode remains RESEARCH_AND_DESIGN_ONLY.
 
 ## Reference format

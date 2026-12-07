@@ -4,6 +4,8 @@ This is a completion criterion, not an intermediate owner approval meeting. The 
 
 ## Latest design review
 
+See the [Option A gate follow-up](../design/e2e-verification.md#option-a-gate-follow-up) for the most recent disposition of B08. Historical-proof verification closes the independent verifier research only; the current trial entitlement and live stock sample remain required.
+
 The [canonical E2E architecture](../design/e2e-architecture.md) links the completed conditional design, retained evidence and precise interfaces. The [review and task inventory](../design/e2e-verification.md) record the per-criterion result. Gate remains NOT PASSED. The latest [follow-up gate review](../design/e2e-verification.md#asset-first-follow-up-gate-review-2026-12-07-ict) records the prior qualifying stock/ETF oracle gap (B08); G05.b is now reopened under owner-approved Option A for [credential-enabled signed oracle research](../design/e2e-credit-fixture.md#credential-enabled-oracle-resolution), without waiving the gap, the affected final Blend/auction design, and fixture prerequisites (B06). The [active worklist](e2e-gap-worklist.md) records completed independent work and exact dependency blocking. D02 applies to public submission. No further product implementation is authorized.
 
 ## Continuous execution

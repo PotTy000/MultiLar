@@ -2,10 +2,9 @@
 
 > Owner-directed pre-implementation sequence (2026-12-08 ICT): retain the completed architecture-level Technical Design Gate; next complete detailed System Design in order Database → Backend → Frontend, with explicit smart-contract, messaging and external protocol interface dependencies reconciled at every step. Then produce and review the indexed Technical Decision Document (TDD) package as the implementation baseline, following the supplied TOSBI TDD repository's documentation style, not its product-specific rules. No GitHub issues or issue-based task board. Use repository Markdown and existing checkpoint/decision records. Implementation requires completed TDD acceptance and a separate explicit execution request; no code, migration execution, build, simulation, deployment or transaction in these preparatory stages. See [handoff workflow](pre-implementation-workflow.md).
 
-## Current checkpoint — detailed system design pending
+## Current checkpoint — SD1–SD3 complete; TDD consolidation in progress
 
-Architecture gate remains PASS. Next: Database design, then Backend design, then Frontend design, then TDD consolidation/review. Context7 connection and documentation retrieval were verified in the interactive session (NestJS library resolution `/nestjs/docs.nestjs.com`, module/provider encapsulation and dependency injection retrieval; source https://docs.nestjs.com/modules). Verify availability in each new Work execution when needed; use official documentation/pinned source as fallback. No runtime or implementation evidence added. Owner prefers PostgreSQL, NestJS, Next.js, Docker and Node.js where suitable; exact selections and compatible versions are delegated to detailed design. No implementation authority. No GitHub issues. Existing 59-task architecture registry retained, not reset. 
-
+Resumed `95124f788532f28efc2807e2f9c51b2d26f139bd`; Architecture Design Gate remains PASS and the 59-task architecture registry is preserved. Read-back verified the [database](../tdd/database.md), [backend](../tdd/backend.md), [read API](../tdd/api.md) and [frontend](../tdd/frontend.md) at `553444fd10b75794ff6bfe1e5070d704e6d5cb6a`. Next: complete the TDD index, architecture/contract/oracle/deployment/testing/decisions/implementation handoff, reconcile authority and interface contradictions, then perform the TDD acceptance and record the reviewed commit. This in-progress checkpoint does not authorize implementation or runtime execution.
 
 ## Historical architecture checkpoint — post-audit Technical Design Gate PASS (2026-12-08 ICT)
 

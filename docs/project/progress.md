@@ -1,5 +1,8 @@
 # Progress and resume checkpoint
 
+## ACTIVE oracle and hackathon criteria checkpoint — 2026-12-07 ICT
+Owner selected external oracle pricing (ADR 011), prioritize Reflector subject to verified coverage. [Hackathon criteria](hackathon-criteria.md) records owner screenshot bonus and track prizes, distinguishes separate payments challenge and delegates ecosystem tool selection. G05 updated; G14 READY for meaningful second-tool research; G13 must include G14. Synthetic oracle baseline retained only for isolated deterministic tests. No integrations verified, code changed, signing or transactions. D01/D02/B06 unchanged; RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED.
+
 ## ACTIVE hybrid gas decision checkpoint — 2026-12-07 ICT
 Owner selected Option C ([ADR 010](../decisions/010-hybrid-gas-payment.md)): user-funded normal operations and attributable underfunding, team-funded infrastructure and bounded support for MultiLar-attributable recovery. Cancellation/ACK allocation, fault attribution, exact fee interfaces, limits and sponsorship feasibility remain G04 work. ADR 009 unchanged except fee-policy reference. D01/D02/B06 unresolved. RESEARCH_AND_DESIGN_ONLY; gate NOT PASSED. No new code, tests, funding or transactions.
 

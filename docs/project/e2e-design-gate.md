@@ -50,3 +50,6 @@ All criteria must have concrete linked evidence, not merely file existence. Mark
 ## Implementation restriction
 While mode is RESEARCH_AND_DESIGN_ONLY, do not add/extend product contracts, backend or frontend, deploy new product contracts or submit new asset transactions. Preserve existing code, CI and evidence. Read-only checks and isolated minimal feasibility experiments are allowed only when necessary to answer a concrete design question, safe, labelled and separate from product implementation; no unauthorized funding/signing or repeat of completed Phase 0. Record experiment scope/evidence. Do not use the exception to build the product incrementally.
 Even after gate PASS, stop and report the completed blueprint. Start implementation only on a separate explicit owner execution request, with gate PASS and existing material/evidence gates intact. No additional routine owner approval required during research/design. This mode supersedes older instructions to implement dependency-ready packages now.
+
+## Hackathon tool review extension
+Evaluate G14 alongside G01–G13 and RD01–RD14. External oracle ADR 011 and the [hackathon criteria](hackathon-criteria.md) require meaningful tool feasibility review and evidence planning; two listed categories earn a bonus, not mandatory eligibility. Do not sacrifice core security or misrepresent a mock as a live integration.

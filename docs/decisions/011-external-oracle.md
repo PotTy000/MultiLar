@@ -1,0 +1,11 @@
+# ADR 011 — External oracle for hackathon MVP
+Date: 2026-12-07 ICT
+Status: OWNER APPROVED — external oracle direction; provider/asset compatibility and runtime unverified.
+
+The owner selected Option A: use an external oracle for meaningful MVP pricing rather than rely solely on team-set synthetic prices. Prefer Reflector because it is explicitly listed in the hackathon ecosystem-tool bonus criterion ([criteria](../project/hackathon-criteria.md)). Reflector itself is not mandatory under the supplied rule. G05 must verify the actual external feed and exact supported asset/denomination on Stellar Testnet, including stock proxy mapping, freshness, market closure and Blend SEP-40 compatibility. Official Reflector docs confirm SEP-40 and testnet deployments, not exact AAPL coverage.
+
+If required, design a minimal read-only SEP-40 adapter mapping the exact mlAAPL contract to the supported underlying reference feed and the mock stablecoin to a clearly identified reference. Preserve original timestamps and precision; never let an operator silently replace a live quote with an invented one. Mock TEST-AAPL is valueless; external stock prices are illustrative reference prices, not proof of real equity backing. Validate price provenance, mapping, stale/missing prices, repay/withdraw behavior and liquidation. A controlled synthetic-price fixture may remain for isolated deterministic tests only, labeled separately from external-oracle demo evidence. Do not assume live prices will drop during a demo; research reproducible external-feed-compatible liquidation scenarios without manipulating or misrepresenting live data.
+
+If Reflector cannot support the approved asset or route, investigate eligible external alternatives and record evidence; do not silently change approved collateral category or custody, or count an unsupported integration toward the bonus. Work is delegated to compare ecosystem tools and choose a viable additional category under the hackathon criteria. No requirement to integrate all four.
+
+RESEARCH_AND_DESIGN_ONLY remains active; no product implementation, deploy, funding, signing or publication authorized. G05 and tool feasibility remain open; D01/D02/B06 unchanged.

@@ -18,6 +18,8 @@ This repository is the canonical source of truth for MultiLar. The human owner r
 
 ## Hackathon delivery rule — Zero Partnership Dependency (approved)
 
+- Read [hackathon criteria](docs/project/hackathon-criteria.md) before selecting integrations. Aim for two meaningful listed ecosystem tool categories where feasible; bonus is not a mandatory provider requirement. ADR 011 selects external oracle pricing, prioritizing Reflector subject to verified coverage. Autonomous tool selection must preserve approved scope and security.
+
 - Owner-approved ADR 006 selects a self-contained unmodified Blend v2/Comet testnet fixture with team-issued valueless mock assets. Public Blend inventory is not the required route. Feasibility remains open; no deployment or implementation authorization.
 
 - Do not make the required MVP path depend on a partner response, listing approval from an external admin, private API key, real market maker or third-party capital.

@@ -14,7 +14,8 @@
 | Authenticated one-way vault readiness (Option B) | OWNER APPROVED direction; wire/runtime unverified | [ADR 008](../decisions/008-authenticated-vault-readiness.md) |
 | Bounded retry and authenticated cancellation/refund for never-minted locks | OWNER APPROVED policy; protocol unverified | [ADR 009](../decisions/009-safe-lock-cancellation.md) |
 | Hybrid gas payment (Option C) | OWNER APPROVED responsibility policy; mechanism and limits unverified | [ADR 010](../decisions/010-hybrid-gas-payment.md) |
-| Synthetic SEP-40 feed | DELEGATED DESIGN; runtime unverified | [Credit fixture](../design/e2e-credit-fixture.md) |
+| External oracle pricing, Reflector preferred | OWNER APPROVED direction; exact feed/provider compatibility unverified | [ADR 011](../decisions/011-external-oracle.md) |
+| Synthetic SEP-40 feed | Isolated deterministic tests only; not external oracle demo evidence | [Credit fixture](../design/e2e-credit-fixture.md) |
 | EIP-1193/Varial wallets, read-only observer and PostgreSQL | DELEGATED DESIGN; no product implementation | [Operations](../design/e2e-operations.md) |
 
 For future delegated decisions record date, alternatives, choice, rationale, pinned sources, E2E compatibility, risks, acceptance tests and implementation/verification status. Material owner decisions go to backlog, not this table as accepted.

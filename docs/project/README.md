@@ -16,3 +16,5 @@ All substantive research, design, questions, decisions, implementation, tests an
 - [Repository consistency and readiness review](repository-consistency.md)
 
 - [Active E2E gap worklist and termination ledger rules](e2e-gap-worklist.md)
+
+- [Hackathon criteria and ecosystem-tool selection](hackathon-criteria.md)

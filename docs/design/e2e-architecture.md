@@ -1,6 +1,6 @@
 # MultiLar end-to-end MVP architecture
 
-2026-12-07 ICT. RESEARCH_AND_DESIGN_ONLY. Conditional design. See [validation and gate](e2e-verification.md) for evidence and unresolved exit criteria. This entry point supersedes proposal-era design choices where explicitly identified, subject to ADRs 001–009.
+2026-12-07 ICT. RESEARCH_AND_DESIGN_ONLY. Conditional design. See [validation and gate](e2e-verification.md) for evidence and unresolved exit criteria. This entry point supersedes proposal-era design choices where explicitly identified, subject to ADRs 001–010.
 
 ## Scope and actor model
 
@@ -43,3 +43,6 @@ Reconcile finalized, causally aligned chain snapshots. Let L be accounted backin
 
 ## Approved bootstrap readiness
 The vault accepts locks only after authenticated one-way READY activation from the bound Stellar controller ([ADR 008](../decisions/008-authenticated-vault-readiness.md)). This is a design requirement, not implemented behavior. Initial readiness does not guarantee ongoing message delivery or Blend pool activeness.
+
+## Approved hybrid gas responsibility
+[ADR 010](../decisions/010-hybrid-gas-payment.md): users fund ordinary lock/redeem and user-attributable shortfalls; team funds initialization and conditionally supports MultiLar-attributable recovery within bounded test budgets. Exact cancellation/ACK coverage, attribution and sponsorship mechanism remain G04 design work. The read-only observer does not sign or control backing.

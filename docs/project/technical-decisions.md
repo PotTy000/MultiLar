@@ -13,6 +13,7 @@
 | Team-operated funded test liquidator (Option B) | OWNER APPROVED actor model; execution unverified | [ADR 007](../decisions/007-team-test-liquidator.md) |
 | Authenticated one-way vault readiness (Option B) | OWNER APPROVED direction; wire/runtime unverified | [ADR 008](../decisions/008-authenticated-vault-readiness.md) |
 | Bounded retry and authenticated cancellation/refund for never-minted locks | OWNER APPROVED policy; protocol unverified | [ADR 009](../decisions/009-safe-lock-cancellation.md) |
+| Hybrid gas payment (Option C) | OWNER APPROVED responsibility policy; mechanism and limits unverified | [ADR 010](../decisions/010-hybrid-gas-payment.md) |
 | Synthetic SEP-40 feed | DELEGATED DESIGN; runtime unverified | [Credit fixture](../design/e2e-credit-fixture.md) |
 | EIP-1193/Varial wallets, read-only observer and PostgreSQL | DELEGATED DESIGN; no product implementation | [Operations](../design/e2e-operations.md) |
 

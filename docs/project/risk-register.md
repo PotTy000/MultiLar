@@ -21,3 +21,5 @@
 | R16 | Public submission exposes private history or mismatches license | High | D02 sanitized release decision, source and notices, eligibility and history review | Open |
 
 ADR 009 adds a critical mint/cancel race and late-message risk; persistent mutually exclusive terminal states, authenticated ACK and one-time depositor refund must be verified. Risk remains OPEN.
+
+ADR 010 introduces sponsorship abuse, fault misclassification and budget exhaustion risk. Verify evidence-based eligibility, per-intent and aggregate caps, isolated fee payer, duplicate prevention and manual recovery without custody escalation. Risk OPEN.

@@ -29,6 +29,8 @@ This repository is the canonical source of truth for MultiLar. The human owner r
 
 ## Initial design status
 
+- ADR 010 selects hybrid gas payment: user-funded ordinary operations and user-attributable gas shortfalls, bounded team sponsorship for MultiLar-attributable recovery and team-funded infrastructure setup. Detailed fee attribution, cancellation coverage and budgets remain open; no custody override or real spend authorization.
+
 - ADR 009 permits bounded retry followed by authenticated destination cancellation and refund of never-minted locks to the original depositor. Timeout alone never authorizes release; detailed design pending.
 
 - ADR 008 requires authenticated one-way vault activation via READY from the bound Stellar controller before any lock. No admin bypass or new custody powers; detailed design and verification pending.

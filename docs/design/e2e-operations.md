@@ -52,3 +52,6 @@ Read Ethereum by bounded finalized eth_getLogs and receipts. Read Stellar getEve
 
 ## Approved cancellation policy extension
 ADR 009 requires a separate cancellation-requested, destination-cancelled, refund-final/reconciled lifecycle for never-minted locks. UI distinguishes eligibility to request cancellation from confirmed refund; observers do not authorize refund. G08/G09/G10 must finalize exact projection and API fields; no fixed refund SLA.
+
+## Approved hybrid gas policy
+Under ADR 010, show separate network and Axelar fees, payer, quote expiry, top-up requirement, sponsorship eligibility and budget status. Unknown fault attribution and depleted sponsorship must be explicit; do not promise free retries. Any future authorized gas payer is isolated from the read-only observer and cannot authorize asset movements. G04/G08/G09/G10/G11/G12 must finalize evidence, fee interfaces, limits and tests.

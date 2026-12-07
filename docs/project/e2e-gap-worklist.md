@@ -9,14 +9,14 @@ This file is the sole authoritative task-status register for both RD and G IDs. 
 |---|---|---|---|
 | RD01 | Baseline product/scope research | DONE | [Baseline review](../design/e2e-verification.md); detailed updates tracked in G tasks. |
 | RD02 | Baseline EVM/messaging research | DONE | Phase 0 and wire evidence; G03/G04 extensions remain open. |
-| RD03 | Baseline receipt/controller research | DONE | Source-level baseline only; RD11/G06 remain open. |
-| RD04 | Baseline lending selection | DONE | ADR 006; RD12/G01/G02 remain open. |
-| RD05 | Baseline oracle/liquidation research | DONE | Historical synthetic baseline, superseded for demo by ADR 011; G05 remains open. |
-| RD06 | Baseline backend research | DONE | ADR 014 and operations baseline; G08/G09 remain open. |
-| RD07 | Baseline frontend research | DONE | G10/G14 remain open. |
-| RD08 | Baseline infra/license research | DONE | G07/G11/G14 and RD13 remain open. |
-| RD09 | Baseline cross-component review | DONE | G13 final review remains open. |
-| RD10 | Baseline validation matrix | DONE | G12 detailed cases remain open. |
+| RD03 | Baseline receipt/controller research | DONE | Source-level baseline; RD11/G06 detailed closure is linked below. |
+| RD04 | Baseline lending selection | DONE | ADR 006; RD12/G01/G02 track the detailed outcomes below. |
+| RD05 | Baseline oracle/liquidation research | DONE | Historical synthetic baseline, superseded for demo by ADR 011; see G05. |
+| RD06 | Baseline backend research | DONE | ADR 014 and operations baseline; see G08/G09. |
+| RD07 | Baseline frontend research | DONE | See detailed G10/G14 design below. |
+| RD08 | Baseline infra/license research | DONE | See G07/G11/G14 and RD13 below. |
+| RD09 | Baseline cross-component review | DONE | See G13 final review dependencies. |
+| RD10 | Baseline validation matrix | DONE | See G12 detailed cases below. |
 | RD11 | Receipt interface selection and compatibility | DONE | [Pinned receipt call-path proof](../research/receipt-lending-compatibility.md#rd11-source-closure); V2/V3 product runtime acceptance remains future. |
 | RD12 | Independent fixture feasibility | BLOCKED_EXTERNAL | Independent release, ABI and threshold feasibility established; RD12.b needs selected price/fixture manifest and related B06 evidence. |
 | RD13 | Submission research and publication boundary | DONE | [Technical eligibility/provenance review](hackathon-criteria.md#technical-eligibility-and-ecosystem-selection--2026-12-07-ict); RD13.b is RELEASE_ONLY. |

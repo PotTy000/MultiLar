@@ -2,7 +2,7 @@
 
 This TDD defines the proposed MultiLar testnet product, the exact interfaces between its components and the dependency-ordered implementation handoff. It follows the supplied TOSBI document structure while using MultiLar's approved cross-chain custody, receipt, lending-fixture and oracle decisions.
 
-Revision 2.0, 2026-12-08 ICT. Revision started from main `816fe835010fdc9437600149b757f6ba7ea021e2`. The immutable reviewed package commit and revised acceptance outcome are recorded in [progress](../project/progress.md). Previous v1.0 PASS and its diagram supplement are historical results; this revision addresses the owner's format/depth rejection.
+Revision 2.0, 2026-12-08 ICT. Revised TDD Acceptance Gate PASS at design level; [criterion assessment](decisions-and-risks.md#revised-acceptance-assessment). Revision started from main `816fe835010fdc9437600149b757f6ba7ea021e2`. The immutable reviewed package commit and revised acceptance outcome are recorded in [progress](../project/progress.md). Previous v1.0 PASS and its diagram supplement are historical results; this revision addresses the owner's format/depth rejection.
 
 ## How to use it
 

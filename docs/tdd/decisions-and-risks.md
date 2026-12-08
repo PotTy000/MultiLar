@@ -66,7 +66,7 @@ Initial baseline `816fe835010fdc9437600149b757f6ba7ea021e2` was read document by
 | REV12 | decisions-and-risks.md / known gaps | Major | No revision findings inventory, disposition or criterion-level acceptance evidence. | CLOSED DESIGN — [specification](decisions-and-risks.md#revision-findings-inventory--tdd-r01). Original findings and new review corrections have explicit dispositions and review evidence. |
 | REV13 | implementation-plan.md / package handoff | Major | Packages need exact spec dependencies and observable completion, connected to the revised validation contract. | CLOSED DESIGN — [specification](implementation-plan.md#work-packages). I0–I8 link exact inputs, dependencies, scenarios and observable completion. |
 | REV14 | database/api/backend / fee correlation | Critical | A transaction fee can be associated with several operation records; aggregate de-duplication and failed-attempt evidence behavior unspecified. | CLOSED DESIGN — [specification](database.md#fee_observation). Canonical payment identity, whole-transaction scope, shared-fee lock and aggregate de-duplication. |
-| REV15 | api/backend / position scalar and withdrawal | Critical | Effective collateral/liability values lack explicit scale; withdrawable_units has no deterministic safe definition for indebted positions. | CLOSED DESIGN — [specification](backend.md#position-read-model). 14-decimal base and7-decimal ratio fixed; supply shares and bounded debt-free full-withdraw estimate defined. |
+| REV15 | api/backend / position scalar and withdrawal | Critical | Effective collateral/liability values lack explicit scale; withdrawable_units has no deterministic safe definition for indebted positions. | CLOSED DESIGN — [specification](backend.md#position-read-model). 14-decimal base and 7-decimal ratio fixed; supply shares and bounded debt-free full-withdraw estimate defined. |
 | REV16 | smart-contract/frontend / unknown submission | Critical | Generated ABI artifacts are deferred but owned signatures and recovery reads must be fixed in design; hashless submission recovery needs persisted identity and no blind replacement. | CLOSED DESIGN — [specification](frontend.md#state-and-local-attempt-contract). Owned signatures fixed; hashless/known hash watch persists original account/domain/intent with no blind replacement. |
 
 ### Additional review findings
@@ -103,4 +103,28 @@ Review used pinned source for Axelar executable/messaging/gas, Blend positions/r
 
 ## Revised acceptance assessment
 
-Pending the final immutable-content review under TDD-R08. All findings currently have explicit design corrections and linked future verification, with task closure controlled by the registry. The final criterion table and reviewed commit will be recorded here after readback and consistency review. No runtime gate is closed by this document.
+**PASS at design level**, 2026-12-08 ICT. Reviewed immutable content `48828116c2e4939c2ffb15690203be0a9f708e54`. This record is committed after that content review to avoid a self-referential hash. The review covers the proposed testnet design and its implementation handoff. Generated product artifacts and actual integration remain future work.
+
+| Criterion | Result | Design evidence and rationale |
+|---|---|---|
+| TOSBI format and usable document entry | PASS | README purpose/baseline/how-to/contents/glossary; exact per-contract, storage, API, component, deployment, test and risk sections across all twelve documents |
+| Architecture and lifecycle visibility | PASS | Planned locations, custody/signing/data calls and bounded sequences cover READY, healthy credit/exit, transfer, cancellation race, liquidation and residual borrower exit |
+| Owned and external interfaces | PASS | Exact proposed constructor/mutation/view/types/events/errors/validation and bootstrap; external Axelar, Blend, SEP/SDK and wallet signatures checked against named pinned source |
+| Database correctness contract | PASS | Bounded integer types, compound domain FKs, nullable partial proof, exact source/fee identities, ordered overlay checks, atomic work/frontier and sorted shared-fee locks |
+| Backend/API consistency | PASS | Typed dependencies and source-to-field mapping, strict complete GET examples, errors/pagination, pinned health/debt math and read-only composition roots |
+| Frontend and signer interaction | PASS | Screen/field/action tables, wallet return shapes, signed-intent comparison, durable unknown submission handling and U01–U15 worked operations |
+| D05 and D09 oracle scope | PASS | Same-source original frame/pair and checked normalization, exact pub/guardian/history/config ABI, no economic filters, pause/resume liveness and isolated fenced budgets |
+| Deployment and future verification | PASS | Exact C/F ordering and fixed atomic initialization, roles/config/materialized manifest/artifact hash semantics, native caps and 44 concrete scenarios plus IV-B06 |
+| Complete producer/consumer trace | PASS | Cross-component review table checks all required operation, custody, message, record, API, UI and oracle boundaries with concrete test mapping |
+| Findings and remaining assumptions | PASS | 22 findings, including 13 critical, have linked specification corrections; no unresolved critical design contradiction or new material owner decision identified |
+| Persistence and scope | PASS | All twelve content files read back at reviewed revision, diff confined to documentation, existing authority preserved; these checks support rather than substitute for the semantic review |
+
+### Supporting checks and limitations
+
+All complete JSON examples parsed, required scenario IDs are unique, referenced local files/anchors were checked and sequences have at most five participants. Static price and position arithmetic matches the historical reference values. Diagram topology, labels and contracts were reviewed in source. Visual rendering was **not performed** because a local Mermaid renderer was unavailable; no claim of visual-render validation is made. These are documentation checks, not application/contract tests.
+
+Stellar Raven executed official RPC/archival documentation retrieval. Context7 executed PostgreSQL 17 queries and current-document fallbacks for NestJS 11/Next.js 16.5.1; exact relevant behavior was cross-checked against pinned official source. Existing Reflector, upstream fixture and historical test evidence was reused rather than rerun.
+
+Remaining obligations are IV-B06-1–5 actual artifact/ID/auth/resource/fee/fixture checks, installed dependency/wallet qualification, real V3.c healthy demo, separate V4.c/AUD03 and negative/recovery E2E, visual diagram rendering review, and independently authorized D02/G14.b release/bonus evidence where applicable. D05 trusted-publisher and source/RPC/archival risks remain explicit. Runtime cases are planned, not executed by this acceptance.
+
+The revised design workflow stops here. A separate explicit owner implementation request resumes I0 from the accepted revision.

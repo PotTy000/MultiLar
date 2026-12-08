@@ -2,13 +2,19 @@
 
 > Owner-directed pre-implementation sequence (2026-12-08 ICT): retain the completed architecture-level Technical Design Gate; next complete detailed System Design in order Database → Backend → Frontend, with explicit smart-contract, messaging and external protocol interface dependencies reconciled at every step. Then produce and review the indexed Technical Decision Document (TDD) package as the implementation baseline, following the supplied TOSBI TDD repository's documentation style, not its product-specific rules. No GitHub issues or issue-based task board. Use repository Markdown and existing checkpoint/decision records. Implementation requires completed TDD acceptance and a separate explicit execution request; no code, migration execution, build, simulation, deployment or transaction in these preparatory stages. See [handoff workflow](pre-implementation-workflow.md).
 
-## Current checkpoint — consistency review complete; acceptance assessment in progress (2026-12-08 ICT)
+## Current checkpoint — revised TDD Acceptance Gate PASS (2026-12-08 ICT)
 
-TDD-R01–R07 complete. All twelve TDD documents have substantive revisions in TOSBI-style sections/tables with exact interfaces, algorithms, complete JSON and Mermaid. [Finding log](../tdd/decisions-and-risks.md#known-defects-and-revision-findings) closes 16 original and6 discovered design findings, including13 critical gaps. Cross-component trace checks healthy credit/exit, cancellation race, holder mobility, gas recovery, actual liquidation/residual exit, chain→DB→API→wallet, oracle and fixture setup.
+Started from main `816fe835010fdc9437600149b757f6ba7ea021e2`; reviewed the revised content at `48828116c2e4939c2ffb15690203be0a9f708e54`. [Revised TDD assessment](../tdd/decisions-and-risks.md#revised-acceptance-assessment) records criterion-level PASS at design scope. All twelve TDD files were read back at that immutable content revision; the complete diff contains documentation paths only. Final acceptance/status records are committed after the reviewed content and read back at their resulting commit.
 
-Additional corrections include sorted shared-fee advisory locking, count/byte-truncated RPC paging, receipt SDK25 ordinary-Address compatibility, exact fixed bootstrap, explicit14/7 scalar, conservative withdrawal estimate, root/DB promotion mismatch and oracle pause/resume/expiry semantics. No approved custody, user-rights or lending-policy change.
+Canonical registry: TDD-R01–TDD-R08 all DONE. The earlier architecture ledger retains 57 DONE, G14.b DEFERRED_VALIDATION and RD13.b/D02 BLOCKED_OWNER for release only. The 67 registered tasks comprise 65 DONE, 1 deferred validation and 1 release-only owner block. No required revision design task remains.
 
-Next TDD-R08: review the immutable content commit from this package, read back all modified files, validate links/JSON/scenario and diagram source, assess each acceptance criterion and record actual visual-render status. Current design acceptance is pending final assessment; no runtime tests or implementation occurred.
+Deliverables now follow the TOSBI-style document structure with exact contract/receipt/bootstrap and oracle interfaces, schema/access/retention/concurrency, complete per-route JSON/errors, backend and frontend action/wallet algorithms, ordered deployment/roles/manifests/fees, 44 concrete planned scenarios, and implementation handoff. 22 design findings (13 critical) are resolved with linked corrections and a complete producer/consumer flow trace.
+
+Stellar Raven executed official RPC and archival documentation reads. Context7 returned PostgreSQL 17 docs plus current-doc fallback for NestJS 11 and Next.js 16.5.1; relevant official version-pinned source was checked. Existing D05/source/fixture evidence was reused. Static examples, math, links, diagram source and bounded participant structure were reviewed. Visual Mermaid rendering was not performed because a local renderer was unavailable; it remains a documentation validation item.
+
+Future runtime obligations are IV-B06-1–5, dependency/installed-wallet qualification, real V3.c healthy flow and separately scheduled V4.c/AUD03 plus failure/recovery E2E. D05 trusted publisher, public upstream/RPC/retention/reset and actual fees/resources remain explicit risks. D02 publication and G14.b optional evidence remain separate. This run added no product implementation or runtime execution evidence.
+
+**Next checkpoint:** stop the design run after this PASS. Await a separate explicit owner implementation request; if received, reload latest main and resume [I0](../tdd/implementation-plan.md) against the accepted revision. No automatic implementation transition.
 
 ## Historical checkpoint — TDD Acceptance Gate PASS (2026-12-08 ICT)
 

@@ -35,3 +35,8 @@ Domain = immutable 32-byte bridge identity. Operation = domain/kind/business non
 | Source and review | Reviewed against current approved architecture, pinned upstream ABI and official version/support documents. Context7 version availability and remaining runtime evidence are identified in deployment/testing. Relevant paths and anchors are checked at package review. |
 
 Static acceptance covers the design. Passing acceptance authorizes no migrations, implementations, builds, simulations, live deployments, transactions or publication. An explicit owner implementation request resumes I0.
+
+## Visual architecture supplement (2026-12-08 ICT)
+
+The owner requested TOSBI-style Mermaid diagrams in the accepted TDD. The package now includes 13 diagrams: [system and lifecycle views](architecture.md#architecture-diagrams) (7), [ERD](database.md#entity-relationship-diagrams), [backend modules](backend.md#backend-module-architecture), [operation projection](backend.md#operation-state-machine), [frontend components](frontend.md#frontend-component-architecture), [oracle flow](oracle.md#oracle-price-flow), and [deployment graph](deployment.md#deployment-dependency-graph). The exact previously accepted specifications govern; the diagrams do not create new components, API endpoints, signing authority, or deployment prerequisites. See progress for review evidence and rendering limitations.
+

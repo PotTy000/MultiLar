@@ -13,3 +13,40 @@ The immutable SEP-40 pair uses exact configured Testnet reserve addresses, preci
 | Pause/reset | Authorized guardian pauses on integrity/signer incidents. Rotate paused, then verify signer and coherent frame before resume. History is immutable, source time never rewritten. New Testnet adapter/network binding after reset; quarantine old attempts. |
 
 Public state is [read API Price](api.md#shared-response-types) from Testnet readback, with unavailable/stale/paused status and older frame timestamps retained when verified. If triggered source integrity alarms leave readings stale, Blend's own price consumption and action constraints still decide each transaction. Publisher never receives custody, pool, bridge or release authority. Future validation V6.c includes large valid movements, cap, malformed provenance, stale reads, role rotation, duplicate/time bounds, restart/reset and true cashless mock scope.
+
+## Oracle price flow
+
+```mermaid
+sequenceDiagram
+  participant M as Mainnet Reflector
+  participant W as Isolated publisher
+  participant D as Oracle DB
+  participant A as Testnet SEP-40 adapter
+  participant B as Blend
+  participant O as Observer / read API
+  loop Poll every 30 seconds
+    W->>M: Read exact USTRY/USDC and USDC/USD with ledger fence
+    M-->>W: Original aligned frame, ledger/hash and raw quotes
+    alt Coherent fresh valid source and allowed signer/budget
+      W->>D: Reserve outbox frame and fenced attempt
+      W->>A: Publisher-authorized publish original frame
+      A->>A: Validate authorization, timestamp and checked normalization
+      A-->>W: Successful metadata and stored atomic pair
+      W->>A: Verify latest_observation readback
+      W->>D: Record confirmed or unknown outcome
+    else Invalid source or unavailable or exhausted
+      Note over W,D: Do not substitute or publish invalid data
+    end
+  end
+  B->>A: SEP-40 decimals / lastprice
+  alt Fresh valid unpaused pair
+    A-->>B: 14-decimal prices with original time
+  else Stale / paused / unavailable
+    A-->>B: None where applicable
+  end
+  O->>A: Read latest_observation and verified metadata
+  Note over W,B: Valid price movements pass; Blend owns lending policy
+```
+
+The publisher is trusted for Mainnet observations; the adapter does not independently prove source provenance. All writes are future Testnet actions, not evidence of current runtime.
+

@@ -32,3 +32,84 @@ Use one closed-ledger fence for get_positions, reserve/config/auction and requir
 Run API with projection SELECT only, observer with scoped ingest/projection role, relayer with its database role, migration role outside each process. Private DB networking, same-origin HTTPS public routes, structured allowlists and explicit upstream timeouts. Rate-limit by ingress and route, with no frontend custody credentials. Validate configured paths against manifest digests before browser build/runtime readiness. Store no arbitrary provider URLs from clients. Public JSON schema is allowlisted; internal raw diagnostics and connection details stay private. See [deployment](deployment.md) and [acceptance](testing.md).
 
 [Official Nest standalone applications](https://docs.nestjs.com/standalone-applications) · [Stellar getEvents](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getEvents) · [Stellar getTransaction](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getTransaction) · [Ethereum JSON-RPC](https://ethereum.org/en/developers/docs/apis/json-rpc/)
+
+## Backend module architecture
+
+```mermaid
+flowchart TB
+  UI["Browser"]
+  subgraph HTTP["NestJS HTTP process"]
+    H["PublicRead controllers / serialization"]
+    POS["Positions bounded read-only cache-miss path"]
+    H --> POS
+  end
+  subgraph OBS["NestJS Observer process"]
+    E["EvmSource"]
+    S["StellarSource"]
+    A["AxelarReads"]
+    I["Ingest / checkpoint transaction"]
+    P["Projection / reconciliation"]
+    PS["Positions snapshot writer"]
+    E --> I
+    S --> I
+    A --> I
+    I --> P
+    S --> PS
+  end
+  DB[("Observer PostgreSQL")]
+  subgraph WR["Isolated NestJS publisher process"]
+    Q["PriceSource"]
+    W["Writer / fencing / caps"]
+    ODB[("Oracle PostgreSQL")]
+    Q --> W
+    W --> ODB
+  end
+  RPC["Sepolia / Stellar Testnet RPC"]
+  AX["Axelar read endpoints"]
+  REF["Mainnet Reflector"]
+  AD["Testnet SEP-40 adapter"]
+  M["Pinned manifest / pure codecs"]
+  UI --> H
+  H -->|"SELECT only"| DB
+  POS -->|"read-only"| RPC
+  E --> RPC
+  S --> RPC
+  A --> AX
+  I --> DB
+  P --> DB
+  PS --> DB
+  Q --> REF
+  W -->|"publisher-signed write only"| AD
+  M -.-> HTTP
+  M -.-> OBS
+  M -.-> WR
+```
+
+Only the isolated publisher has its scoped signer; operator tooling is separate. No HTTP-to-observer command, writer database access from HTTP, or generic transaction relay.
+
+## Operation state machine
+
+```mermaid
+stateDiagram-v2
+  [*] --> SOURCE_PENDING: local hash watcher
+  [*] --> DESTINATION_ONLY: verified destination first
+  [*] --> DELIVERY_PENDING: final source first
+  SOURCE_PENDING --> DELIVERY_PENDING: verified source
+  DESTINATION_ONLY --> MINT_FINAL: correlate mint and LOCK
+  DESTINATION_ONLY --> CANCELLED_ACK_PENDING: correlate terminal cancellation and LOCK
+  DESTINATION_ONLY --> REFUND_FINAL: correlate complete refund facts
+  DESTINATION_ONLY --> RELEASE_FINAL: correlate release and redeem
+  DELIVERY_PENDING --> MINT_FINAL: verified mint
+  DELIVERY_PENDING --> CANCEL_REQUESTED: final cancel request
+  DELIVERY_PENDING --> CANCELLED_ACK_PENDING: correlated cancelled evidence
+  DELIVERY_PENDING --> RELEASE_FINAL: verified release
+  CANCEL_REQUESTED --> MINT_FINAL: mint won
+  CANCEL_REQUESTED --> CANCELLED_ACK_PENDING: cancellation won
+  CANCELLED_ACK_PENDING --> REFUND_FINAL: verified refund
+  MINT_FINAL --> RECONCILED: full causal evidence
+  REFUND_FINAL --> RECONCILED: full causal evidence
+  RELEASE_FINAL --> RECONCILED: full causal evidence
+```
+
+This is an evidence-derived projection, not an on-chain state machine or a required arrival order. Backfill may skip intermediate display states. SOURCE_PENDING may exist only locally; DESTINATION_ONLY requires verified units to persist an operation. ACK submission alone leaves CANCELLED_ACK_PENDING unchanged. Independent overlays (PENDING_GAS, EXECUTION_FAILED, PROVIDER_STALE, RESTORE_REQUIRED, BUDGET_EXHAUSTED, HISTORY_GAP, CONFLICT) may coexist at any state; gap/conflict withhold authoritative reconciliation without deleting verified terminal facts. See [projection rules](database.md#projection-rules).
+

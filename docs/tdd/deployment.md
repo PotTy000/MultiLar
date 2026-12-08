@@ -28,3 +28,40 @@ Plan artifact contains schema_version, environment, artifact revisions and immut
 Environment configuration partitions PUBLIC (signed-release manifest digest, domain/hashes, network/base URLs without secrets, demo flags), API_READ (DB read credentials, read-only RPC timeout/rates), OBSERVER (ingest SQL role, provider/archive identity and limits), ORACLE_WRITER (isolated DB, Testnet writer credentials + allowed Mainnet read endpoints, caps), and OPERATOR (separate local spend roles). Compose runs proxy/web, API, observer, DB under scoped networks; writer profile isolated with distinct credentials/database and explicit enablement. Migrations don't run in API startup. Infrastructure control authorization, provisioning and startup are future runtime only.
 
 Future CI checks docs/ABI schema, static typing, wire vectors and units, migration replay/isolation, read API and UI guards. Use product-scope path filters and pinned action revisions. Integration uses isolated local/mock dependencies; testnet sends only under separately authorized workflow with no push-triggered deployment. Capture fee preflight per exact role/action using pinned G07.b caps, EVM gas limit×ceiling plus Axelar, Stellar inclusion/resource plus deposit, restoration counted once, 30% fee buffer and reserve/trustline minimum. Failed cap/anchor/identity or unverified transaction holds affected lane at last verified stage. No automatic redeploy or nonce replacement.
+
+## Deployment dependency graph
+
+```mermaid
+flowchart TB
+  I["I0: reviewed baseline / authorized implementation"]
+  APP["I1–I4: contracts, DB, backend, frontend artifacts"]
+  AUTH["Separate chain execution authority / B06 preflight"]
+  C0["C0 immutable plan and route checks"]
+  C1["C1 TEST-USTRY / controller / receipt"]
+  C2["C2 vault / one-shot bind"]
+  C3["C3 authenticated READY"]
+  F0["F0–F4 pinned upstream setup / mocks / Comet / backstop"]
+  F5["F5–F6 adapter / pool / fresh pair / reserves / active liquidity"]
+  HOST["Host / separate DB migrations / service readiness"]
+  D1["D1 integrated healthy V3.c"]
+  V4["Separate V4.c / AUD03 / recovery validation"]
+  PUB["D02 separately approved final publication"]
+  I --> APP
+  APP --> AUTH
+  AUTH --> C0
+  AUTH --> HOST
+  C0 --> C1
+  C1 --> C2
+  C2 --> C3
+  C0 --> F0
+  C2 --> F5
+  F0 --> F5
+  C3 --> D1
+  F5 --> D1
+  HOST --> D1
+  D1 --> V4
+  D1 --> PUB
+```
+
+F0–F4 may proceed independently of the bridge branch after C0. F5–F6 depends on C2 and F4; D1 depends on C3, F6 and ready app services. V4.c and recovery are full technical E2E obligations, not healthy demo prerequisites. Publication remains separate owner authority, not automatic on D1. The graph aggregates existing stages; exact ordered calls and evidence checks remain in G07.b/RD12.b. All execution is pending authorization.
+

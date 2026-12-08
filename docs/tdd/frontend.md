@@ -29,3 +29,37 @@ Stellar: build exact controller or Blend call and bind current account sequence,
 Fees are separate native chain fee, Axelar deposit/top-up and optional refund. Show exact payer, quote age, cap, recipient and body before approval. Cancel action requires original depositor and on-chain +3600s trigger. ACK is funding of the existing terminal cancellation. Refund recipient is original depositor and remains fixed. Mint winning the race directs user to holder redemption. A stale observer never authorizes nor alone invalidates a separately verified user exit. Show timeline evidence with the relevant explorer network. Never expose the oracle publisher, pool admin or infrastructure wallets through baseline user flows.
 
 [Next.js component boundary](https://nextjs.org/docs/app/getting-started/server-and-client-components) · [EIP-1193](https://eips.ethereum.org/EIPS/eip-1193) · [Pinned Varial source](https://github.com/stellar/freighter/tree/8cac3de02dd59d758088c050859c80dbf8b87c4b)
+
+## Frontend component architecture
+
+```mermaid
+flowchart TB
+  A["Next.js App Router / shared server shells"]
+  A --> H["/ — DeploymentBanner / HealthSummary"]
+  A --> C["/collateral — WalletPair / AmountInput / IntentReview"]
+  A --> P["/positions — PositionTable / OracleBadge / CreditForm"]
+  A --> R["/redeem — ReceiptBalance / DestinationInput / FeeBreakdown"]
+  A --> O["/operations — OperationsTable"]
+  A --> D["/operations/id — Timeline / EvidenceLinks / ActionPanel"]
+  A --> L["/demo/liquidation — public observational view"]
+  C --> W["Client wallet provider / intent review"]
+  P --> W
+  R --> W
+  D --> W
+  W --> B["Exact unsigned builders / pinned codecs"]
+  B --> Q["Independent RPC preflight"]
+  Q --> X["EVM wallet or Stellar wallet"]
+  X --> S["Chain submission / hash watcher"]
+  H --> API["Public read client / GET v1"]
+  C --> API
+  P --> API
+  R --> API
+  O --> API
+  D --> API
+  L --> API
+  S --> O
+  API --> N["NestJS read API"]
+```
+
+The signer is always the selected wallet, never the server shell or HTTP API. Stellar signed XDR is checked in the browser before RPC submission. The liquidation page observes; separately authorized maker/keeper tooling executes. Invalidation and unknown outcomes follow the wallet and intent state contract above.
+

@@ -282,3 +282,8 @@ Next: read the product EVM, Stellar wire and Blend preflight workflow results on
 - Repository historical ADR/research/validation consistency pass used the complete GitHub compare inventory against root `35509e6`. Phase 0 original and positive fixture receipts are verified; proposal-era instructions are labelled or linked to the current record.
 
 Resume on the latest main. [Wire v1 controller integration order](../design/phase1-wire-v1.md#stellar-implementation-checkpoint) gives the next concrete dependency-ready work. Continue isolated controller and receipt authorization tests and preflight test gas/capital requirements. D01 separately gates ordinary-burn policy and finalized receipt use. Do not send new Phase 0 probes or claim product deployment or E2E.
+
+## Visual architecture supplement — 2026-12-08 ICT
+
+Owner requested architecture diagrams following the supplied TOSBI archive's architecture format. Baseline 6f0055b262fa8b62008e5ec0fa2aef262151c4dd. Added 13 Mermaid diagrams across architecture/database/backend/frontend/oracle/deployment, with index links. Reviewed against existing TDD, G07.b and RD12.b; no change to approved scope, ABI, schema, source of truth, dependencies or custody. Existing design and TDD acceptance retained; diagram presentation supplement only. No implementation authorization, GitHub issues, build, simulation, or live execution. Next checkpoint remains I0 after explicit owner request.
+

@@ -44,3 +44,79 @@ Version schema with ordered immutable migrations and one migration role. Separat
 Retain all pinned deployment manifests, final correlation evidence, ledger anchors, unresolved incidents and terminal facts through the demo lifecycle and frozen-domain archive. Prune only rebuildable stale position snapshots and nonreferenced transient diagnostics after 30 days, and only after covered backup. Back up daily with encrypted private storage and consistent schema/evidence export. Future restoration drill proves backup readability, anchor identity, replay of overlap, queue convergence and unchanged terminal proof before API promotion. Daily backup targets RPO ≤24h for local-only metadata, subject to verified retained RPC/archives for chain replay; missing replay coverage stays a visible gap.
 
 [PostgreSQL 17 numeric coercion](https://www.postgresql.org/docs/17/datatype-numeric.html) · [Locking clause](https://www.postgresql.org/docs/17/sql-select.html) · [Architecture projection baseline and AUD02](../design/e2e-operations.md#operation-status-and-overlays-aud02)
+
+## Entity relationship diagrams
+The ERD shows cardinality and actual foreign-key structure. Composite key columns are abbreviated; the exact tables and constraints above govern. Work is domain-scoped but deliberately has no operation FK. Source event and fee event references are optional. The oracle database is physically/credential isolated with no cross-database FK.
+
+```mermaid
+erDiagram
+  deployment ||--o{ checkpoint : scopes
+  deployment ||--o{ chain_event : scopes
+  deployment ||--o{ raw_observation : scopes
+  deployment ||--o{ operation : scopes
+  deployment ||--o{ projection_work : scopes
+  deployment ||--o{ position_snapshot : scopes
+  chain_event o|--o{ operation : optional_source
+  operation ||--o{ operation_evidence : links
+  chain_event ||--o{ operation_evidence : supports
+  operation ||--o{ transport_attempt : tracks
+  operation ||--o{ fee_observation : tracks
+  chain_event o|--o{ fee_observation : optional_event
+  oracle_outbox ||--o{ oracle_attempt : attempts
+  oracle_attempt ||--o{ oracle_send : reserves
+  oracle_writer {
+    H32 network PK
+    text adapter PK
+    bigint fence
+  }
+  deployment {
+    H32 domain PK
+    H32 manifest_hash UK
+  }
+  checkpoint {
+    H32 domain PK,FK
+    text chain PK
+    text stream PK
+  }
+  chain_event {
+    H32 domain PK,FK
+    bigint event_pk PK
+    H32 tx_hash
+    U32 event_index
+  }
+  operation {
+    H32 domain PK,FK
+    text kind PK
+    U64 nonce PK
+    Units units
+    bigint source_id FK
+  }
+  operation_evidence {
+    H32 domain PK,FK
+    text kind PK,FK
+    U64 nonce PK,FK
+    bigint event_pk PK,FK
+    text role PK
+  }
+  oracle_outbox {
+    H32 network PK
+    text adapter PK
+    U64 frame PK
+  }
+  oracle_attempt {
+    H32 network PK,FK
+    text adapter PK,FK
+    U64 frame PK,FK
+    U32 attempt_no PK
+  }
+  oracle_send {
+    H32 network PK,FK
+    text adapter PK,FK
+    U64 frame PK,FK
+    U32 attempt_no PK,FK
+    U32 send_no PK
+  }
+```
+
+The independent oracle_writer lease is a logical serialization boundary for the writer, not a new FK. The two disconnected database groups share no tables, accounts or credentials.
+

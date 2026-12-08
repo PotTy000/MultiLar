@@ -1,46 +1,106 @@
-# Decisions, constraints and residual risk
+# Decisions and risks
 
-[Owner and delegated decisions](../project/technical-decisions.md) · [Owner backlog](../project/decision-backlog.md) · [Risk register](../project/risk-register.md) · [Blockers](../project/blockers.md)
+This document records selected routine choices, actual owner questions, residual risks and the revised TDD review. Task status remains in [the canonical registry](../project/e2e-gap-worklist.md#tdd-revision-tasks). Earlier v1.0 review is historical.
 
-| Decision | Selected design and rationale |
-|---|---|
-| SD-D01 | Keep PostgreSQL 17 with node-postgres and explicit SQL. Numeric bounds prevent coercion drift; durable dirty-work queue handles at-least-once ingest without adding broker/ORM. Preserve hash, domain and original event identity. |
-| SD-D02 | NestJS modular API and two standalone workers. Observer is read-only toward chains; price writer uses isolated DB and key. Simpler than separate services per reader or reusing a privileged signer in the backend. |
-| SD-D03 | Next.js App Router replaces historical Vite shell. Small browser-only wallet adapter boundary, same-origin read API, direct chain preparation. Retain approved G-account and optional independent C-account lanes. |
-| SD-D04 | Config domain/history and bounded tx-hash lookup use GET semantics. Preserve null partials and all diagnostics. Canonical latest oracle audit read and event add observability without new custody or price powers. |
-| SD-D05 | Docker Compose for reproducible local/test profiles; PostgreSQL/Node retained. Dependency selection and official support details in [deployment](deployment.md). |
+## Open decisions
 
-D02 remains release-only. D05 trust exception, D06 execution restriction, D07 no epoch, D08 healthy scope and D09 oracle validity-only remain binding. Add no product-level credit restrictions, clearing, loan accounting or pooled fund management. No new material decision has been identified.
+| ID | Question | Options | Needed by |
+|---|---|---|---|
+| D02 | Final public submission boundary | Owner-authorized sanitized artifact or approved canonical visibility change, subject to rights/organizer review | Final release only; design work proceeds |
 
-| Risk / dependency | Containment and remaining validation |
-|---|---|
-| Trusted publisher or compromised source/RPC (D05) | Testnet mock scope only; exact pair/freshness/metadata, pause/rotation, pinned chain checks. Validate signer integrity and V6.c before trial. This design offers no Mainnet proof. |
-| Retention/reset/finality divergence | Freeze affected authority, retain immutable old domains, recover via archive or visible gap; B06/V6.a verify actual provider behavior, archive restore and fences. |
-| Partial SEP-41 and TTL budget | Source compatibility and storage design accepted. Confirm actual Blend transfers, auth tree, tooling and restore behavior with pinned runtime before integration claims. |
-| Actual fees/fee sponsor/resources and blind initializers (B06) | Measure later against caps and exact role inventory; verify atomic initializers with pinned artifacts. If over cap or any authority mismatch, stop that execution stage. |
-| Public unmodified pool state, keeper and maker funding | Preserve upstream risk and execution policy, verify status/liquidity at each action. V4.c depends on timed reserve flow and maker budget separately from D08. |
-| Framework patches and relevant advisories | Tags establish design compatibility. Future install/release evidence requires patched exact lock, artifacts and dependency integrity check. |
-| Licensing, external eligibility, publication (D02/G14.b) | Carry upstream notices and actual integration evidence; owner determines final release. No publication or enrichment of technical gate from optional claims. |
+No unresolved material decision is required for this testnet design revision. Approved D05 trusted publisher, D06 design-only, D07 no epoch, D08 healthy scope and D09 validity-only pricing govern the package. Any proposed new custody or user-rights policy must return to [the owner backlog](../project/decision-backlog.md).
 
-## Revision findings inventory — TDD-R01
+## Selected delegated decisions
 
-Reviewed baseline `816fe835010fdc9437600149b757f6ba7ea021e2` on 2026-12-08 ICT against the [format and acceptance rubric](../project/pre-implementation-workflow.md). Read all twelve TDD documents and the approved control-plane, fixture, operations and verification specifications. Earlier approved architecture is retained. A finding is closed only with the linked corrected specification and producer/consumer review.
+| ID | Selection | Alternatives / rationale | Consequence / evidence |
+|---|---|---|---|
+| SD-D01 | PostgreSQL17 with node-postgres and explicit transactions | Retain existing exact-integer/relational evidence design; a broker/ORM adds an unnecessary representation | Atomic ingest/work/frontier; schema and concurrency in database.md |
+| SD-D02 | Nest HTTP, standalone observer and isolated publisher | Separate composition roots make key/SQL capabilities explicit; no generic transaction relay | Read-only API/observer versus narrowly scoped D05 writer |
+| SD-D03 | Next App Router with browser wallet boundary | Owner-preferred framework; shells/public reads with browser-only wallet loading | Pinned source supports boundary; actual package/extension validation deferred |
+| SD-D04 | Domain-scoped GET and tx-hash correlation | Exact original evidence survives UI closure without server custody/session | Current reconciliation authority and dynamic freshness exposed explicitly |
+| SD-D05 | Docker/Compose local/test service profiles | Minimal reproducible process/database boundary | Exact digests/advisories/host resources qualified at implementation |
+| REV-D01 | Fix owned ABI/types/errors/read views before implementation | Generating ABI later supplies bytes, while signatures/behavior must already be coherent | smart-contract.md exact proposed interfaces; no new custody power |
+| REV-D02 | Whole-transaction fee identity and sorted fee locks | Avoid proportional fee allocation assumptions and duplicate aggregate sums | Fee scope public; totals dedupe canonical identity; T29 |
+| REV-D03 | Export14-decimal effective values and ratio_7 explicitly | Hidden scalar conversion invites money/health errors | Pinned Blend conversions, sample ratio14587039; T30 |
+| REV-D04 | Conservative withdrawable display, direct exact simulation for entered amount | Avoid inventing a max-withdraw risk policy | null on debt/uncertain guards; users can preflight an explicit allowed action |
+| REV-D05 | Keep plain-Address receipt path and disclosed partial SEP-41 | Muxed destinations add unsupported scope; pinned ordinary Blend calls remain source-compatible | SDK union/source reviewed; T05/T24 runtime compatibility still required |
+| REV-D06 | Concrete fixed bootstrap interface | Required existing atomic init helper must have bounded input/output/auth rather than generic dispatch | Exact plan/methods in smart-contract.md, no retained token authority |
+| REV-D07 | Qualify exact event cursor semantics | Page length alone is unreliable with count/byte/scan limits | Pinned handler and local≤500-ledger range, T26 |
 
-| ID | Location | Severity | Concrete gap | Revision tasks | Disposition |
-|---|---|---|---|---|---|
-| REV01 | README.md / How to use it, status | Major | No usable task reading order, old acceptance dominates revision scope. | TDD-R02,TDD-R08 | OPEN |
-| REV02 | architecture.md / components and diagrams | Major | Component locations missing; sequences exceed five participants; calls and handoff identities cannot be checked at a glance. | TDD-R02 | OPEN |
-| REV03 | smart-contract.md / entry points and Types | Critical | Owned constructors, getter schemas, return values and error registry incomplete; controller internal invocation interface underspecified. | TDD-R02 | OPEN |
-| REV04 | smart-contract.md / Storage, Parameters, Events | Critical | Behavior is compressed into external references; exact event indexed fields, storage values and validation order absent from handoff. | TDD-R02 | OPEN |
-| REV05 | database.md / schema and outbox | Critical | Dense table hides constraints, stream cursor versus covered range, partial evidence and per-row access contracts; JSON payload schemas and writer/reader/retention need explicit definitions. | TDD-R03 | OPEN |
-| REV06 | api.md / Routes | Major | Only partial JSON excerpts; no complete per-endpoint request/response/validation/error sections. | TDD-R04 | OPEN |
-| REV07 | backend.md / projection and positions | Critical | Dependency signatures and exact source-to-API mappings incomplete; health scalar named ambiguously; stream coverage and queue retries need explicit observable rules. | TDD-R04 | OPEN |
-| REV08 | oracle.md / ABI and recording | Critical | Config/history types, readback fields, exact publish/guardian errors and restart/fencing transitions insufficiently specified. | TDD-R04 | OPEN |
-| REV09 | frontend.md / action and wallet state | Major | Screens lack field-by-field action contracts, failure-to-UI mapping, complete example for each operation and narrow sequence boundaries. | TDD-R05 | OPEN |
-| REV10 | deployment.md / setup and environment | Major | Proposed roles/variables and exact ordered stage outputs are compressed; future release pins and authorizations need a concrete handoff. | TDD-R06 | OPEN |
-| REV11 | testing.md / scenario matrix | Major | Grouped case families omit per-operation input, boundary and exact expected result; no explicit design trace for every user action. | TDD-R06 | OPEN |
-| REV12 | decisions-and-risks.md / known gaps | Major | No revision findings inventory, disposition or criterion-level acceptance evidence. | TDD-R01,TDD-R07,TDD-R08 | OPEN |
-| REV13 | implementation-plan.md / package handoff | Major | Packages need exact spec dependencies and observable completion, connected to the revised validation contract. | TDD-R06 | OPEN |
-| REV14 | database/api/backend / fee correlation | Critical | A transaction fee can be associated with several operation records; aggregate de-duplication and failed-attempt evidence behavior unspecified. | TDD-R03,TDD-R04 | OPEN |
-| REV15 | api/backend / position scalar and withdrawal | Critical | Effective collateral/liability values lack explicit scale; withdrawable_units has no deterministic safe definition for indebted positions. | TDD-R04 | OPEN |
-| REV16 | smart-contract/frontend / unknown submission | Critical | Generated ABI artifacts are deferred but owned signatures and recovery reads must be fixed in design; hashless submission recovery needs persisted identity and no blind replacement. | TDD-R02,TDD-R05 | OPEN |
+## Risks
+
+| Risk | Effect | Mitigation / future obligation |
+|---|---|---|
+| D05 publisher or source/RPC compromise | False valid-looking test prices possible | Isolated mock scope, exact source/role/time/math, guardian pause/rotate and V6.c; no independent Mainnet proof |
+| RPC retention/finality/reset | Missing or contradictory evidence | Verified anchors, cursor/coverage rules, archived replay or visible gap/frozen domain; T26/T31/T42 |
+| Partial SEP-41 and archived keys | Consumer mismatch or missing-state mistakes | Explicit plain-Address/burn restrictions, persistent replay/balance restoration and T05–T07/T24 |
+| Actual setup auth/resources/fees B06 | A coherent stage may exceed real limits or fail authorization | Exact stage/role/artifact preflight, caps and atomic rollback; IV-B06 |
+| Public unmodified pool/Comet state | Liquidity/rates/status/auction assumptions can drift | Re-read exact current state and simulate user action; abort drifted separate rehearsal |
+| Framework/dependency advisories | Design baseline may need a patch before build | Exact release integrity/peer/engine/security check in I0 and later regression evidence |
+| Whole-transaction fee sharing | UI aggregation could overstate cost | scope=whole_transaction and canonical payment-id de-duplication |
+| Timelock/maker readiness | Separate liquidation validation needs scheduled window/resources | D08 healthy lane independent; V4.c and AUD03 remain mandatory for full technical E2E |
+| Licensing/public release/bonus claims | Distribution or unsupported ecosystem claim | Retain notices, inspect rights and actual evidence; D02/G14.b separate |
+| Diagram renderer differences | Markdown may display differently in GitHub client | Bounded participant/source review; visual rendering verification status recorded below |
+
+## Known defects and revision findings
+
+Findings below concern the reviewed baseline and are closed at specification level by the linked correction and cross-component review. They make no claim that a runtime implementation defect has been fixed.
+
+### Revision findings inventory — TDD-R01
+
+Initial baseline `816fe835010fdc9437600149b757f6ba7ea021e2` was read document by document on 2026-12-08 ICT. Sixteen original gaps included eight critical ambiguities.
+
+| ID | Location | Severity | Gap | Correction / disposition |
+|---|---|---|---|---|
+| REV01 | README.md / How to use it, status | Major | No usable task reading order, old acceptance dominates revision scope. | CLOSED DESIGN — [specification](README.md#how-to-use-it). Purpose/baseline, task reading order, evidence labels and content/glossary rebuilt. |
+| REV02 | architecture.md / components and diagrams | Major | Component locations missing; sequences exceed five participants; calls and handoff identities cannot be checked at a glance. | CLOSED DESIGN — [specification](architecture.md#components). Planned locations and exact bounded call/lifecycle sequences; units/custody/signer paths explicit. |
+| REV03 | smart-contract.md / entry points and Types | Critical | Owned constructors, getter schemas, return values and error registry incomplete; controller internal invocation interface underspecified. | CLOSED DESIGN — [specification](smart-contract.md#controller-entry-points). Exact constructor/public/internal/read ABI, typed structs and stable error registry. |
+| REV04 | smart-contract.md / Storage, Parameters, Events | Critical | Behavior is compressed into external references; exact event indexed fields, storage values and validation order absent from handoff. | CLOSED DESIGN — [specification](smart-contract.md#state-changing-operations). Storage/parameter/event definitions and ordered checks/effects for every mutation. |
+| REV05 | database.md / schema and outbox | Critical | Dense table hides constraints, stream cursor versus covered range, partial evidence and per-row access contracts; JSON payload schemas and writer/reader/retention need explicit definitions. | CLOSED DESIGN — [specification](database.md#observer-schema). Per-relation columns/constraints/access, writer/reader/retention, payload types and atomic work/coverage. |
+| REV06 | api.md / Routes | Major | Only partial JSON excerpts; no complete per-endpoint request/response/validation/error sections. | CLOSED DESIGN — [specification](api.md#get-v1config). Complete route sections and response examples with exact validation/null/error contracts. |
+| REV07 | backend.md / projection and positions | Critical | Dependency signatures and exact source-to-API mappings incomplete; health scalar named ambiguously; stream coverage and queue retries need explicit observable rules. | CLOSED DESIGN — [specification](backend.md#dependencies-and-types). Typed process contracts, source→API mapping, pinned math and ingestion/projection recording. |
+| REV08 | oracle.md / ABI and recording | Critical | Config/history types, readback fields, exact publish/guardian errors and restart/fencing transitions insufficiently specified. | CLOSED DESIGN — [specification](oracle.md#adapter-entry-points). Exact config/frame/history/pub/guardian ABI, role/time/math errors and durable writer recovery. |
+| REV09 | frontend.md / action and wallet state | Major | Screens lack field-by-field action contracts, failure-to-UI mapping, complete example for each operation and narrow sequence boundaries. | CLOSED DESIGN — [specification](frontend.md#action-contracts). Field/action mappings, wallet return shapes, state/recovery and U01–U15 worked operations. |
+| REV10 | deployment.md / setup and environment | Major | Proposed roles/variables and exact ordered stage outputs are compressed; future release pins and authorizations need a concrete handoff. | CLOSED DESIGN — [specification](deployment.md#deploy-from-scratch). Ordered exact C/F calls, config/role/fee tables, source artifact identities and stage resume. |
+| REV11 | testing.md / scenario matrix | Major | Grouped case families omit per-operation input, boundary and exact expected result; no explicit design trace for every user action. | CLOSED DESIGN — [specification](testing.md#scenario-matrix). 44 cases specify inputs, expected effects/failures, layers and evidence; B06 has role/timing/consequence. |
+| REV12 | decisions-and-risks.md / known gaps | Major | No revision findings inventory, disposition or criterion-level acceptance evidence. | CLOSED DESIGN — [specification](decisions-and-risks.md#revision-findings-inventory--tdd-r01). Original findings and new review corrections have explicit dispositions and review evidence. |
+| REV13 | implementation-plan.md / package handoff | Major | Packages need exact spec dependencies and observable completion, connected to the revised validation contract. | CLOSED DESIGN — [specification](implementation-plan.md#work-packages). I0–I8 link exact inputs, dependencies, scenarios and observable completion. |
+| REV14 | database/api/backend / fee correlation | Critical | A transaction fee can be associated with several operation records; aggregate de-duplication and failed-attempt evidence behavior unspecified. | CLOSED DESIGN — [specification](database.md#fee_observation). Canonical payment identity, whole-transaction scope, shared-fee lock and aggregate de-duplication. |
+| REV15 | api/backend / position scalar and withdrawal | Critical | Effective collateral/liability values lack explicit scale; withdrawable_units has no deterministic safe definition for indebted positions. | CLOSED DESIGN — [specification](backend.md#position-read-model). 14-decimal base and7-decimal ratio fixed; supply shares and bounded debt-free full-withdraw estimate defined. |
+| REV16 | smart-contract/frontend / unknown submission | Critical | Generated ABI artifacts are deferred but owned signatures and recovery reads must be fixed in design; hashless submission recovery needs persisted identity and no blind replacement. | CLOSED DESIGN — [specification](frontend.md#state-and-local-attempt-contract). Owned signatures fixed; hashless/known hash watch persists original account/domain/intent with no blind replacement. |
+
+### Additional review findings
+
+| ID | Location | Severity | Gap | Correction / disposition |
+|---|---|---|---|---|
+| REV17 | Receipt/SDK transfer ABI | Major | SDK25 uses MuxedAddress, while selected receipt supports ordinary G/C Address only. | CLOSED DESIGN — [specification](smart-contract.md#receipt-entry-points). Pinned SDK MuxedAddress union accepts ordinary Address; explicit partial-standard scope and direct Blend call paths documented. |
+| REV18 | Fixture-owned bootstrap ABI | Critical | Fixed atomic initializer helper had no exact constructor/entry/read/error contract. | CLOSED DESIGN — [specification](smart-contract.md#fixture-bootstrap-interface). Immutable BootstrapPlan and two fixed deploy/init methods with exact views/events/errors and rollback. |
+| REV19 | RPC empty/short event pages | Critical | A byte-limited short page can look exhausted and silently skip evidence. | CLOSED DESIGN — [specification](backend.md#observer-loop). Pinned RPC count/byte-limit versus search-window cursor behavior, bounded scan and reset-on-overflow coverage rules. |
+| REV20 | Shared fee transaction race | Critical | Different operation workers could concurrently associate contradictory amounts under one payment identity. | CLOSED DESIGN — [specification](database.md#fee_observation). Sorted payment-identity advisory locks before operation locks; canonical amount/proof compare and conflict handling. |
+| REV21 | Deployment selection rollout | Critical | Independent release root and DB active row cannot switch in one cross-system transaction. | CLOSED DESIGN — [specification](database.md#deployment). DB promotion then expected-root rollout with frozen/unavailable readiness on mismatch; pending old-domain intents retained. |
+| REV22 | Oracle resume ordering | Critical | Requiring a fresh stored price before resume would prevent publishing after a long pause. | CLOSED DESIGN — [specification](oracle.md#adapter-entry-points). Guardian resumes after external review; stale stored lastprice remains None until the new valid publication. |
+
+## Cross-component review
+
+| Boundary / required flow | Producer → consumer check | Disposition / future test |
+|---|---|---|
+| C0–C3 activation | Symbolic plan/role/hash inputs → exact constructor/bind/fingerprint → original READY bytes → expected EVM peer/event/flag → config bridge_ready | Types, nonce1, immutable peers and domain-stage evidence agree; T02/B06 |
+| U01/U02 lock→mint | UI100 tokens→1e20 raw→lock units1e9 → exact87-byte payload → controller Minted→receipt1e9 → matching DB fields | SCALE10^11 and actor/beneficiary/event/digest provenance agree; T03/T04 |
+| U03/U04 credit | Owned receipt→Blend request2; TUSD request4 → exact token/position deltas → getter rate/price/health → API fields | Wallet underlying versus b/d shares and14/7 scales explicit; T08–T10/T30 |
+| U05/U06 repayment/withdrawal | Exact request5 gross transfer/refund → actual zero debt → request3 → actual wallet receipt | Accrual/gross funding and auction/status/liquidity preconditions preserved; T11/T12 |
+| U07 release | Holder auth on redeem and burn subtree→recorded RELEASE bytes→EVM nonce/recipient/backing→final Released | Payout follows signed holder beneficiary; no original-lot coupling; T13/T14 |
+| U08/U09 cancel/refund | Original depositor/source3600s → CANCEL race → stored Cancelled → independent ACK payer→source refund original depositor | Terminal exclusivity, exact digest/units and no timer payout; T15–T18 |
+| U10 transferable partial rights | Token transfer changes only holder balances; each holder authorizes own redeem; no raw pool-share redemption | Supply/backing invariant unchanged on transfer; T05/T14 |
+| U11/U12 lender | Fixture TUSD actor→requests0/1→noncollateral supply map → API supply_shares | Not mistaken for borrower collateral/debt; runtime liquidity guards retained |
+| U13–U15 recovery | Exact original transport/body/approval and gas payer→fee-only add_gas/addNativeGas/execute→same business nonce | Owner-approved caps/attribution and unknown-result fence preserved; T19/T20 |
+| V4.c/AUD03 | Native policy timelock and true auction → maker shares/debt repayment/receipt → separate residual borrower exit → both holder burns/releases | Genuine price path and two actor proofs, no forced price substitution; T21–T24 |
+| Chain→DB | Successful receipt/XDR/emitter/peer/ordinal + raw original payload → compound keys and nullable facts → atomic frontier/work | No cursor-as-event-index, no commit-order gap or false zero; T25–T28/T31/T32 |
+| DB→API→UI | Exact decimal/null/event/fee/coverage schema and current authority→complete response→field/action/wallet state | Every GET example and each action maps to named source/consumer; T29/T33–T35 |
+| Oracle source→adapter→Blend | Same Mainnet frame/identity/precision → publisher auth + checked normalization → atomic original timestamp pair → lastprice/None | Role, stale/paused/resume/fence/budget semantics explicit; T36–T39 |
+| Setup/host and public roots | Fixed bootstrap input→atomic init→role/stage code checks; DB promotion→expected-root rollout | No uninitialized child window, no false same-transaction external config switch; T40–T42 |
+
+Review used pinned source for Axelar executable/messaging/gas, Blend positions/reserve/repayment/health/auction, SDK25 token/MuxedAddress, wallet API and RPC scan semantics. Logical pass/fail observations above are design review only. Relevant proof sources are linked at each canonical specification.
+
+## Revised acceptance assessment
+
+Pending the final immutable-content review under TDD-R08. All findings currently have explicit design corrections and linked future verification, with task closure controlled by the registry. The final criterion table and reviewed commit will be recorded here after readback and consistency review. No runtime gate is closed by this document.

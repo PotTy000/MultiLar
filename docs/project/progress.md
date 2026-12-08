@@ -2,13 +2,13 @@
 
 > Owner-directed pre-implementation sequence (2026-12-08 ICT): retain the completed architecture-level Technical Design Gate; next complete detailed System Design in order Database → Backend → Frontend, with explicit smart-contract, messaging and external protocol interface dependencies reconciled at every step. Then produce and review the indexed Technical Decision Document (TDD) package as the implementation baseline, following the supplied TOSBI TDD repository's documentation style, not its product-specific rules. No GitHub issues or issue-based task board. Use repository Markdown and existing checkpoint/decision records. Implementation requires completed TDD acceptance and a separate explicit execution request; no code, migration execution, build, simulation, deployment or transaction in these preparatory stages. See [handoff workflow](pre-implementation-workflow.md).
 
-## Current checkpoint — detailed design complete; consistency review in progress (2026-12-08 ICT)
+## Current checkpoint — consistency review complete; acceptance assessment in progress (2026-12-08 ICT)
 
-TDD-R01–R06 complete. Deployment now specifies exact planned roles, manifest/journal types, environment boundaries, six retained upstream Wasm hashes, ordered C/F stages and ReserveConfig values, fee attribution/caps and unknown-stage recovery. Testing has 44 concrete scenarios and IV-B06 role/timing/failure consequences. Implementation plan maps I0–I8 to accepted spec inputs and observable completion.
+TDD-R01–R07 complete. All twelve TDD documents have substantive revisions in TOSBI-style sections/tables with exact interfaces, algorithms, complete JSON and Mermaid. [Finding log](../tdd/decisions-and-risks.md#known-defects-and-revision-findings) closes 16 original and6 discovered design findings, including13 critical gaps. Cross-component trace checks healthy credit/exit, cancellation race, holder mobility, gas recovery, actual liquidation/residual exit, chain→DB→API→wallet, oracle and fixture setup.
 
-Review exposed an owned fixture-bootstrap interface gap, now resolved in smart-contract.md with immutable plan, two fixed deploy/init entry points, result views, errors and atomic rollback. Healthy V3.c remains independent of maker funding and the V4.c one-week timelock.
+Additional corrections include sorted shared-fee advisory locking, count/byte-truncated RPC paging, receipt SDK25 ordinary-Address compatibility, exact fixed bootstrap, explicit14/7 scalar, conservative withdrawal estimate, root/DB promotion mismatch and oracle pause/resume/expiry semantics. No approved custody, user-rights or lending-policy change.
 
-Next TDD-R07: challenge producer/consumer definitions and every required flow, fix schema/API/diagram mismatches, update full finding dispositions and format checklist. R08 waits on that review. TDD acceptance pending; no runtime activity added.
+Next TDD-R08: review the immutable content commit from this package, read back all modified files, validate links/JSON/scenario and diagram source, assess each acceptance criterion and record actual visual-render status. Current design acceptance is pending final assessment; no runtime tests or implementation occurred.
 
 ## Historical checkpoint — TDD Acceptance Gate PASS (2026-12-08 ICT)
 

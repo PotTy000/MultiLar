@@ -55,7 +55,7 @@ The domains permit SQL NULL where a column explicitly allows it. Bounds exclude 
 | state | deployment_state | pending, active, frozen, retired |
 | manifest | jsonb | Strict version-1 public deployment schema from deployment.md |
 
-Partial UNIQUE(env) WHERE state='active'. Default config selection is independently configured by (env,selected_domain,manifest_hash); if that selected row is frozen, return frozen history/health rather than silently selecting another deployment. Promotion of a verified replacement changes the configured selection and active row transactionally. Referenced manifests, facts and anchors never mutate. Old in-flight browser intents keep their original domain.
+Partial UNIQUE(env) WHERE state='active'. Default config selection is independently configured by (env,selected_domain,manifest_hash); if that selected row is frozen, return frozen history/health rather than silently selecting another deployment. Promote a verified pending row to active in a DB transaction while freezing/retiring the old active row, then roll out the matching independently configured selection/digest to services and browser release. Any intermediate root/row mismatch returns frozen/unavailable readiness; services must not silently switch domains. Pending user attempts keep their old root and domain. Referenced manifests, facts and anchors never mutate. Old in-flight browser intents keep their original domain.
 
 ### checkpoint
 
@@ -174,7 +174,7 @@ PK(domain,kind,nonce,leg,provenance,external_id,evidence_digest). Repeated obser
 
 PK(domain,kind,nonce,leg,chain,category,tx_hash,ordinal). Require raw_sha to resolve to preserved raw_observation.content_hash under domain+chain and key tx:tx_hash or event:tx_hash:ordinal during projection validation. A failed tx has no successful business event but can still have fee evidence tied to its verified original intent. Pre-source attempts without a business nonce stay raw and in the browser.
 
-The canonical payment identity is (domain,chain,category,tx_hash,ordinal). All rows sharing this identity must have the same amount/raw proof, checked under serialized projection; a mismatch is CONFLICT. One batch transaction fee may appear under multiple affected operations for display. Each API fee is labelled whole_transaction. Domain/global totals dedupe by payment identity, never sum operation rows. Collateral, network fee, Axelar payment and observed Axelar refund remain separate.
+The canonical payment identity is (domain,chain,category,tx_hash,ordinal). All rows sharing this identity must have the same amount/raw proof. Acquire transaction-scoped advisory locks for all fee payment identities in sorted order before locking operation rows and checking/inserting associations; a mismatch is CONFLICT. Add index(domain,chain,category,tx_hash,ordinal) for canonical payment lookup. One batch transaction fee may appear under multiple affected operations for display. Each API fee is labelled whole_transaction. Domain/global totals dedupe by payment identity, never sum operation rows. Collateral, network fee, Axelar payment and observed Axelar refund remain separate.
 
 ### projection_work
 
@@ -198,6 +198,7 @@ PK(domain,kind,nonce). Index(due_at,domain,kind,nonce). A projector claims and h
 | evidence | jsonb | SnapshotEvidence defined below |
 
 ```text
+GorC = canonical CRC-checked G/C Address
 SnapshotEvidence {
   getter_calls: [{contract:GorC, function:string, arguments_xdr:base64,
     result_xdr:base64, latest_ledger:U32, result_sha256:H32}],
@@ -228,7 +229,7 @@ Each getter must share snapshot ledger and matching header before/after. All res
 1. Worker acquires dedicated-session advisory lock for stream, fetches RPC outside DB transaction and validates hashes/ABI.
 2. Ingest transaction locks checkpoint, verifies expected filter/frontier/cursor and upserts exact facts. Insert immutable conflicts into raw evidence; do not overwrite valid facts. Upsert dirty keys in deterministic (domain,kind,nonce) order.
 3. Advance frontier only after complete scan proof, including empty ranges. Store cursor independently. Rollback preserves old frontier and work on any failure.
-4. Project in short READ COMMITTED transaction, claim due work via FOR UPDATE SKIP LOCKED and then operation rows in primary-key order. All writers use work→operation lock order; ingesters never hold operation locks.
+4. Project in short READ COMMITTED transaction, claim due work via FOR UPDATE SKIP LOCKED and then operation rows in primary-key order. All projection writers use work rows→sorted fee-identity advisory locks→operation rows lock order; ingesters never hold fee/operation locks.
 5. Insert evidence idempotently, preserve unknowns, compute complete normalized overlay set independently, and increment visible version only when facts/state/overlay/evidence/fee references change. Always update timestamp with a monotonic millisecond value for that row. Dynamic freshness/actions are derived at read time and do not themselves imply a stored version change; API states this distinction.
 6. Unknown units remain raw. Destination-first known units seed DESTINATION_ONLY. Late source correlation fills only matching fields. Successful facts determine lifecycle, while HISTORY_GAP/CONFLICT suppress authoritative reconciliation without deleting known terminal effects.
 7. Only exact fully correlated lock+mint, lock+cancel+ACK+refund or redeem+release with required verified coverage and causal accounting cut becomes RECONCILED. Retain terminal outcome from evidence roles. Original controller/gateway payload is required to validate business digest.

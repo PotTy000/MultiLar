@@ -73,6 +73,29 @@ local_id identifies only browser bookkeeping and is never a deployment/business 
 
 When no tx hash is returned and the provider cannot prove rejection, persist unknown with original account, intent digest and any known prepared nonce. On reload require wallet-history/chain inspection to identify or prove failure before replacement. The UI presents manual lookup guidance and an input for the actual hash. Absence from the API alone cannot prove failure.
 
+### Intent transitions
+
+```mermaid
+stateDiagram-v2
+  direction TB
+  Draft --> Validating
+  Validating --> ReviewReady: fresh guards and exact data
+  ReviewReady --> AwaitingWallet: explicit consent
+  AwaitingWallet --> Draft: known rejection
+  AwaitingWallet --> Submitted: known transaction hash
+  AwaitingWallet --> Unknown: outcome uncertain
+  Submitted --> Unknown: lookup unavailable
+  Submitted --> SourceFinal: proved local effect
+  Unknown --> SourceFinal: exact evidence found
+  Unknown --> ProvedFailed: verified failed or never sent
+  ProvedFailed --> Draft: new explicit review
+  SourceFinal --> OperationLinked: observed business nonce
+  OperationLinked --> TerminalObserved: matching destination effect
+  TerminalObserved --> Reconciled: current verified correlation
+```
+
+Signing invalidation returns an unsigned draft to validation. Submitted/Unknown attempts keep their original identity. The watcher never transitions Unknown directly into a replacement submission.
+
 ## Wallet preparation and signing
 
 ### EVM

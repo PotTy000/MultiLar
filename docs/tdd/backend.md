@@ -89,7 +89,7 @@ RPC and SQL exceptions carry typed internal context only. PublicRead maps them t
 3. EVM reads a finalized target header and a bounded log range, starting at 500 blocks and splitting provider-limited ranges down to one block. Verify emitter/topics, receipt status=1, block hash and transaction-local linkage. A persistent single-block failure leaves that range incomplete.
 4. Stellar chooses a target at most500 ledgers past its covered frontier, checks effective oldest ledger and uses getEvents(startLedger,endLedger=target+1) for initial page. Continuation uses only pagination.cursor plus unchanged filters/limit. Preserve opaque cursor and exact returned canonical event ID.
 5. Verify successful transaction metadata, contract emitter, inSuccessfulContractCall and tx-local ordinal. Never use cursor as ordinal. Read corresponding headers, original gateway bytes and invocation metadata for correlation.
-6. A page containing an event beyond target proves the ordered boundary after retaining all through target. For other pages use the [source-pinned handler semantics](https://github.com/stellar/stellar-rpc/blob/9c991fdf3de01e312c73baf05e336b7b5d5d0f62/cmd/stellar-rpc/internal/methods/get_events.go): a response cursor equal to the last returned event ID means a count/byte-limited page, so continue even if fewer events than requested. A distinct terminal search cursor, including a successful empty result, marks exhaustion of its searched window. With local range≤500, known continuation start no later than target, latestLedger≥target and this handler's 10,000-ledger scan bound, exhaustion covers the local target. Store null covered_to until these premises hold. Treat cursor as opaque for resubmission and equality comparison only; never derive event ordinal from it. Provider preflight must qualify this response behavior; an incompatible/unknown provider leaves coverage pending and uses a verified fallback. A short page alone proves nothing.
+6. A page containing an event beyond target proves the ordered boundary after retaining all through target. For other pages use the [source-pinned handler semantics](https://github.com/stellar/stellar-rpc/blob/9c991fdf3de01e312c73baf05e336b7b5d5d0f62/cmd/stellar-rpc/internal/methods/get_events.go): a response cursor equal to the last returned event ID means a count/byte-limited page, so continue even if fewer events than requested. A distinct terminal search cursor, including a successful empty result, marks exhaustion of its searched window. With local range≤500, known continuation start no later than target, latestLedger≥target and this handler's 10,000-ledger scan bound, exhaustion covers the local target. Store null covered_to until these premises hold. Treat cursor as opaque for resubmission and equality comparison only; never derive event ordinal from it. When an overflow event proves target coverage, discard later events for this batch, clear the paging cursor and start a new bounded range from target+1. Persist a cursor only when the page facts it covers were absorbed; a completed range restarts by ledger. Provider preflight must qualify this response behavior; an incompatible/unknown provider leaves coverage pending and uses a verified fallback. A short page alone proves nothing.
 7. Ingest the verified page under the database transaction contract, including verified empty ranges. Coverage cannot move beyond a missing block/page/metadata range. Decoder-partial raw data is retained and retried for proof.
 8. Run projection worker and bounded watched-account snapshots, then reconciliation and alerts. Sleep by configured per-stream poll; drain or roll back bounded DB work on shutdown.
 
@@ -174,3 +174,35 @@ Use exact authenticated event evidence and chain state at a causally consistent 
 | Shutdown | Stop scheduling/network fetch; commit or rollback bounded transaction; release pool and standalone context |
 
 Structured diagnostics include domain, stream, event key, code, checkpoint and timing. Exclude secrets, signed XDR, RPC credentials and unnecessary account logging. Health is public summary; raw diagnostics stay private. Minimal API role SELECT, observer scoped evidence/projection writes, publisher isolated role and migration role outside services. [Nest standalone lifecycle](https://docs.nestjs.com/standalone-applications) was checked with current-doc fallback and pinned Nest 11 application-context source.
+
+## Operation state diagrams
+
+These are evidence-derived views. Backfill may skip intermediate display states; arrival order does not alter accepted contract effects. Terminal role and current reconciliation authority are retained independently from all simultaneous overlays.
+
+```mermaid
+stateDiagram-v2
+  direction TB
+  [*] --> DELIVERY_PENDING: final lock first
+  [*] --> DESTINATION_ONLY: destination first
+  DESTINATION_ONLY --> MINT_FINAL: exact source correlation
+  DESTINATION_ONLY --> CANCELLED_ACK_PENDING: exact cancelled lock
+  DELIVERY_PENDING --> MINT_FINAL: matched mint
+  DELIVERY_PENDING --> CANCEL_REQUESTED: final source request
+  CANCEL_REQUESTED --> MINT_FINAL: mint wins
+  CANCEL_REQUESTED --> CANCELLED_ACK_PENDING: cancellation wins
+  CANCELLED_ACK_PENDING --> REFUND_FINAL: matched final refund
+  MINT_FINAL --> RECONCILED: complete proof and cut
+  REFUND_FINAL --> RECONCILED: complete proof and cut
+```
+
+```mermaid
+stateDiagram-v2
+  direction TB
+  [*] --> DELIVERY_PENDING: final redeem first
+  [*] --> DESTINATION_ONLY: release first
+  DESTINATION_ONLY --> RELEASE_FINAL: source burn correlation
+  DELIVERY_PENDING --> RELEASE_FINAL: exact final payout
+  RELEASE_FINAL --> RECONCILED: complete proof and cut
+```
+
+SOURCE_PENDING stays in the local browser hash watcher. Exact later source/refund/release evidence may jump directly to a supported final state. HISTORY_GAP/CONFLICT disables reconciliation_current even when a previous accepted RECONCILED state remains stored.

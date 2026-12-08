@@ -43,7 +43,7 @@ Soroban signatures omit Env. ContractError codes come from [smart-contract.md](s
 | base() | Asset | none | Other(Symbol USD) | host/storage |
 | assets() | Vec<Asset> | none | [Stellar(receipt),Stellar(tusd)] in this order | host/storage |
 | decimals(), resolution() | u32 each | none | 14 and 300 | host/storage |
-| lastprice(asset:Asset) | Option<PriceData> | none | Latest unpaused fresh valid pair leg | None for unknown/missing/stale/paused |
+| lastprice(asset:Asset) | Option<PriceData> | none | Latest unpaused fresh valid pair leg | None for unknown/missing/stale/expired-source/paused |
 | price(asset:Asset,timestamp:u64) | Option<PriceData> | none | Exact retained accepted frame | None for unknown/unretained/out-of-window/paused |
 | prices(asset:Asset,records:u32) | Option<Vec<PriceData>> | none | Up to requested accepted frames, newest first | None for unknown/records0 or >12/empty/paused |
 
@@ -102,7 +102,7 @@ Keep timestamp and source-ledger fences in Latest; history pruning cannot reset 
 3. If Latest exists, require time strictly greater and source_ledger≥previous source ledger. Exact duplicate, old timestamp or decreasing ledger aborts without change.
 4. Compute checked positive i128 product bond_usdc×usdc_usd. Divide by 10^14 rounding down; require resulting bond_usd>0 and representable. Set tusd_usd=usdc_usd.
 5. Store Frame/Latest and bounded history atomically, emit oracle_frame_v1. No smoothing, clamps, economic bands, percentage movement rejection or price substitution.
-6. Both lastprice calls expose the same original timestamp. A subsequent read checks paused and source age. Blend's broader upstream stale-price guard does not relax the adapter's 600s limit.
+6. Both lastprice calls expose the same original timestamp. A subsequent latest-price read checks paused, source age and configured source expiry; an expired listed source is unavailable even if its last frame is less than600s old. Blend's broader upstream stale-price guard does not relax the adapter's 600s limit.
 
 At historical frame 1796676900 the raw legs are 108052141694021 and 100032436835950, giving bond_usd=108087190389962 and tusd_usd=100032436835950. One TUSD is valued as one USDC reference unit; it has no USDC backing/redemption claim. The timestamp remains 1796676900; publication time never replaces it.
 
@@ -134,6 +134,31 @@ Publisher authorizes only publish on the manifest-bound Testnet adapter, with ex
 | Wrong source pair or compromised role | Retain incident, writer paused; guardian review |
 | Valid large price movement | Publish normally if integrity/role/time/math checks pass |
 | Lost DB connection or stale lease | Stop new signing; retain unknown signed outcomes for recovery |
+
+## Publication flow
+
+```mermaid
+sequenceDiagram
+  participant S as Reflector source pair
+  participant W as Isolated writer
+  participant D as Publisher DB
+  participant A as Testnet adapter
+  participant B as Blend
+  W->>S: Exact metadata and lastprice for both legs
+  S-->>W: Coherent original frame and ledger fence
+  W->>D: Reserve candidate, fenced attempt and send slot
+  W->>A: Publisher-signed publish tuple
+  W->>A: Verify successful metadata and latest_observation
+  alt Exact confirmed readback
+    W->>D: Confirm frame and actual fee
+  else Unknown or failed
+    W->>D: Preserve outcome and reservations
+  end
+  B->>A: decimals and lastprice for configured asset
+  A-->>B: Fresh pair leg or None
+```
+
+The adapter's successful local state and later RPC confirmation have separate roles. Source-leg validation occurs in the writer; adapter freshness and publisher authorization do not independently prove Mainnet provenance.
 
 ## Events
 

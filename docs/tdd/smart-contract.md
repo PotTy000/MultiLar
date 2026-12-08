@@ -143,6 +143,9 @@ Critical keys never use temporary storage. Maintenance threshold 17,280 ledgers,
 
 ### Lock and mint
 
+EVM lock, requestCancel and the business _execute handler use one reentrancy guard per invocation. Do not guard both the inherited execute wrapper and its nested handler. Use checks-effects-interactions, checked amount/counter/deadline conversions and exact source-token deltas; any failure unwinds both local state and synchronous gateway/gas calls.
+
+
 1. EVM verifies READY, payment, deadline, source amount>0, exact divisibility by SCALE, aggregate cap and canonical recipient kind/bytes. Increment counter with overflow check.
 2. Write lock/recipient/digest/time, increase accountedBacking. Transfer exact amount from depositor and require exact vault balance delta.
 3. Pay EVM Gas Service with vault as sender and depositor as refundAddress; call Gateway with exact LOCK. Emit Locked and return nonce. Any local failure rolls back token, state and gas calls.

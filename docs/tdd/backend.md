@@ -1,115 +1,176 @@
-# Backend system design (SD2)
+# Backend
 
-One TypeScript workspace and three NestJS composition roots. HTTP uses the standard Express adapter. Observer and oracle relayer use standalone application contexts with separate processes, roles and import graphs. Share pure codecs/ABI fixtures only with the relayer and frontend. Use node-postgres, explicit transactions and bounded pools. Do not add an ORM, Redis, message broker, auth system, custody service, pool executor or new risk engine.
+The backend observes and explains chain state. The API and observer have read-only RPC capabilities. A separate oracle publisher has the narrowly scoped Testnet signing capability described in [oracle.md](oracle.md). All paths below are planned locations.
 
-| Module / process | Inputs, outputs and authority |
-|---|---|
-| Manifest / all | Parse strict versioned manifest and canonical signed-artifact references offline; validate deployment identities, anchors, pinned code and digests against independently configured release data. Expose public subset. Mismatch freezes observer promotion and transaction preparation for that domain. |
-| EvmSource / observer | Fetch Sepolia finalized headers/logs/receipts. Persist canonical finalized vault and relevant Gateway/Gas Service facts. Require exact address, topics, block hash, tx success and event identity. Evidence without chain checks is advisory. |
-| StellarSource / observer | Poll closed ledgers, event pages and successful transaction metadata. Validate canonical event ID, ordered position, emitter and inSuccessfulContractCall. Match to transaction metadata with tx hash and ledger hash. Read code, balances, storage restoration status and current fixture evidence. |
-| AxelarReads / observer | Explorer/SDK observations guide diagnostics; match approvals/delivery to exact configured peer, command, original transaction/log/message ID and payload. Never substitute a Gateway hint for mint, cancellation, refund or release. No transaction sender. |
-| Projection / observer | Consume work by SD1 and derive lifecycle plus independent evidence overlays. Correlate LOCK/CANCEL/ACK by original lock, RELEASE by redeem. Record exact deltas on conflicts. Compare chain backing/supply only at a causal cut after verified stream coverage. |
-| Positions / observer and HTTP | Observer stores fenced snapshots for configured demo borrowers/lenders/maker plus manifest-bound observed participants, in bounded rounds. HTTP reads the DB and can perform bounded stateless read-only ledger-fenced queries on explicit account cache misses or refresh. HTTP never writes snapshots. Verify pool address, indexes, metadata, pool status, position and on-chain rate/auction/price inputs. Use pinned Blend conversion for accrued debt and protocol health. A missing or failed read yields null or stale, not zero. |
-| PublicRead / HTTP | Read-only config, operation/evidence joins, positions, health using the API contract. Use one read snapshot for result and watermark composition, deterministic serialization, short timeouts and no privileged endpoint. Read latest adapter observation independently; never consult publisher outbox. |
-| PriceSource + Writer / isolated relayer | Own D05 Mainnet read adapter, Testnet-only writer and isolated outbox. Only component with the publisher key; guardian separate. Fence source reads and publication, enforce valid frame and allowlist, recover serially under bounded policy. See [oracle](oracle.md). |
-| Operator tooling / separately authorized | Manually verified setup, keeper, maker, guardian, recovery sponsor and archival/TTL runbooks. Fees bind the correct payer and original immutable payload. No operator writes through PublicRead or Observer. |
+## Components
 
-## Ingestion and reconciliation
+| Module / location | Process | Responsibility |
+|---|---|---|
+| ManifestReader, packages/protocol/manifest | All | Strict public manifest and schema/code/ABI digests; independent configured root digest |
+| EvmSource, apps/observer/evm | Observer | Finalized-tag range/log/receipt validation and exact emitter decoding |
+| StellarSource, apps/observer/stellar | Observer | Closed-ledger bounded event pages, transaction linkage and metadata |
+| AxelarReads, apps/observer/axelar | Observer | Exact original message IDs, verified approvals and advisory transport diagnostics |
+| IngestStore, apps/observer/storage | Observer | Atomic evidence insert, dirty generation and covered checkpoints |
+| Projection, apps/observer/projection | Observer | Business evidence joins, lifecycle/overlays and fee proof |
+| Reconciler, apps/observer/reconcile | Observer | Causally aligned L/S/M/R/Q cut and conflict alerts |
+| PositionReader, packages/protocol/blend-read | Observer and read API | Bounded read-only getters and pinned exact position conversion |
+| PublicRead, apps/api | HTTP | Strict GET validation, one SQL read snapshot, exact JSON mapping |
+| PriceSource/Writer, apps/oracle-publisher | Isolated publisher | Fenced D05 source-read and publication loop |
+| Protocol codecs, packages/protocol | Shared pure types | Wire/ABI/JSON/integer validation without keys or transaction sending |
 
-1. On startup check manifest identity, both chain anchors and minimum provider availability. EVM reads established finalized tag. Split a batch starting at 500 blocks on range/size limits down to one block. Verify receipts and exact log identity. If one block still fails, leave coverage pending and use an independently checked provider or verified archive. On suspected finalized divergence cross-check independently, preserve both observations and freeze affected scope on verified conflict.
-2. Stellar: establish a target closed ledger and start from last fully scanned + 1 (or anchored beginning). Initial getEvents uses start inclusive and end exclusive. Continuation uses returned cursor alone with the unchanged filter; when cursor pages cross the local target, commit only events through the target, then restart by ledger for the next batch. Mark target scanned only after observing the ordered boundary or draining the filtered response with RPC tip/effective window covering target and successful page semantics. On exact-limit page without boundary, continue paging. Verify header hashes through ledger reads. A short/unavailable page without coverage evidence never completes a scan. Persist cursor with ingested facts and completed height separately. On restart/expired cursor, rewind within retained range with idempotence. A missing prefix beyond retention needs independently verifiable archive/export; until then set gap and keep the actual covered frontier.
-3. Ingest in a short DB transaction per chunk. Parse raw facts through strict readers, retain unknown/partial metadata separately, and enqueue affected operations only after sufficient identifiers. Project using SD1 fencing. Attach immutable fee evidence separately by leg, chain and category. Receipt ledger state is independent of Blend shares and fee transfers. For a consistent accounting cut, grow per-chain finalized frontiers until each included effect has its causally required origin and each included chain header is anchored and fully covered, then compute L/S/M/R/Q using finalized facts and matched chain state. A missing dependency holds the aggregate unavailable; refuse to mix sampled heads.
-4. Restart never sends an asset transaction. For unknown outcome compare exact hash and chain context. For wrong anchors, pause old domain and keep history. Require explicit verified new identities/domain, fresh start anchors and coverage before promotion. Drain workers on SIGTERM, cancel network calls, finish or rollback the bounded DB transaction, then release connection and lease. On restore compare replay overlap and invariant before serving fresh claims.
+Use NestJS 11 HTTP composition root with Express adapter; observer and publisher use standalone application contexts. Share pure definitions and explicitly read-only clients. Bound SQL pools and RPC concurrency. An observer build must not import publisher signer or wallet/operator code. PostgreSQL provides durable work; no additional message broker, ORM, Redis or registration service is needed.
 
-EVM poll 30s, Stellar 10s; backoff 2× with jitter up to 60s. Independent streams do not block each other. Alert after 3 repeated failures; mark degraded on observed lag (EVM 24 finalized blocks, Stellar 36 ledgers), Stellar retention margin <1 day, gap/conflict, required TTL below threshold, source-price age 450s, and verified delivery pending 5m. Cancel offer begins at chain timestamp +3600 with fresh independent eligibility checks. Use structured counters by domain/stream and scrub addresses, envelopes, credentials and URLs carrying tokens from logs. Readiness requires schema/role and manifest integrity; liveness may stay up during upstream outage. Serve stale last-known views with coverage flags where possible.
-
-## Position calculation boundary
-
-Use one closed-ledger fence for get_positions, reserve/config/auction and required SEP-40 observations. Stellar RPC has bounded history and does not promise arbitrary historical view execution. For a set of read-only getter simulations use a fetched header before/after and require matching latest ledger for each getter response. Retry twice then use last good snapshot if available. Match semantic position fields to upstream source, never infer shares from transfer events. Report raw b/d shares, accrued debt (repay rounding for UI estimate, exact execution requires simulation), and withdrawable_units only when a bounded exact withdrawal is verified at the observed ledger or no claim exists. Missing condition yields null. A positive API figure still requires fresh local simulation. Keep current adapter quote and protocol health separated; D09 permits every valid normalized frame independent of price movement. Restrict HTTP position cache misses to 1 concurrent fence per (domain,pool,account), bounded total concurrency and rate limits; never start an observer task or accept a browser tx body.
-
-## Trust and operational boundaries
-
-Run API with projection SELECT only, observer with scoped ingest/projection role, relayer with its database role, migration role outside each process. Private DB networking, same-origin HTTPS public routes, structured allowlists and explicit upstream timeouts. Rate-limit by ingress and route, with no frontend custody credentials. Validate configured paths against manifest digests before browser build/runtime readiness. Store no arbitrary provider URLs from clients. Public JSON schema is allowlisted; internal raw diagnostics and connection details stay private. See [deployment](deployment.md) and [acceptance](testing.md).
-
-[Official Nest standalone applications](https://docs.nestjs.com/standalone-applications) · [Stellar getEvents](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getEvents) · [Stellar getTransaction](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getTransaction) · [Ethereum JSON-RPC](https://ethereum.org/en/developers/docs/apis/json-rpc/)
-
-## Backend module architecture
+## Who calls whom
 
 ```mermaid
 flowchart TB
-  UI["Browser"]
-  subgraph HTTP["NestJS HTTP process"]
-    H["PublicRead controllers / serialization"]
-    POS["Positions bounded read-only cache-miss path"]
-    H --> POS
-  end
-  subgraph OBS["NestJS Observer process"]
-    E["EvmSource"]
-    S["StellarSource"]
-    A["AxelarReads"]
-    I["Ingest / checkpoint transaction"]
-    P["Projection / reconciliation"]
-    PS["Positions snapshot writer"]
-    E --> I
-    S --> I
-    A --> I
-    I --> P
-    S --> PS
-  end
-  DB[("Observer PostgreSQL")]
-  subgraph WR["Isolated NestJS publisher process"]
-    Q["PriceSource"]
-    W["Writer / fencing / caps"]
-    ODB[("Oracle PostgreSQL")]
-    Q --> W
-    W --> ODB
-  end
-  RPC["Sepolia / Stellar Testnet RPC"]
-  AX["Axelar read endpoints"]
-  REF["Mainnet Reflector"]
-  AD["Testnet SEP-40 adapter"]
-  M["Pinned manifest / pure codecs"]
-  UI --> H
-  H -->|"SELECT only"| DB
-  POS -->|"read-only"| RPC
-  E --> RPC
-  S --> RPC
-  A --> AX
-  I --> DB
-  P --> DB
-  PS --> DB
-  Q --> REF
-  W -->|"publisher-signed write only"| AD
-  M -.-> HTTP
-  M -.-> OBS
-  M -.-> WR
+  H["HTTP PublicRead"]
+  P["PositionReader"]
+  DB[("Observer DB")]
+  E["EvmSource"]
+  S["StellarSource"]
+  I["IngestStore"]
+  O["Projection and Reconciler"]
+  H -->|"SELECT snapshot"| DB
+  H -->|"bounded cache miss"| P
+  E -->|"VerifiedRange"| I
+  S -->|"VerifiedRange"| I
+  I -->|"atomic facts/work/frontier"| DB
+  O -->|"claim work / read facts / project"| DB
+  P -->|"read-only ledger fence"| S
 ```
 
-Only the isolated publisher has its scoped signer; operator tooling is separate. No HTTP-to-observer command, writer database access from HTTP, or generic transaction relay.
+Publisher topology is documented separately. HTTP has no command channel to the observer and no database access to publisher state.
 
-## Operation state machine
+## Dependencies and types
 
-```mermaid
-stateDiagram-v2
-  [*] --> SOURCE_PENDING: local hash watcher
-  [*] --> DESTINATION_ONLY: verified destination first
-  [*] --> DELIVERY_PENDING: final source first
-  SOURCE_PENDING --> DELIVERY_PENDING: verified source
-  DESTINATION_ONLY --> MINT_FINAL: correlate mint and LOCK
-  DESTINATION_ONLY --> CANCELLED_ACK_PENDING: correlate terminal cancellation and LOCK
-  DESTINATION_ONLY --> REFUND_FINAL: correlate complete refund facts
-  DESTINATION_ONLY --> RELEASE_FINAL: correlate release and redeem
-  DELIVERY_PENDING --> MINT_FINAL: verified mint
-  DELIVERY_PENDING --> CANCEL_REQUESTED: final cancel request
-  DELIVERY_PENDING --> CANCELLED_ACK_PENDING: correlated cancelled evidence
-  DELIVERY_PENDING --> RELEASE_FINAL: verified release
-  CANCEL_REQUESTED --> MINT_FINAL: mint won
-  CANCEL_REQUESTED --> CANCELLED_ACK_PENDING: cancellation won
-  CANCELLED_ACK_PENDING --> REFUND_FINAL: verified refund
-  MINT_FINAL --> RECONCILED: full causal evidence
-  REFUND_FINAL --> RECONCILED: full causal evidence
-  RELEASE_FINAL --> RECONCILED: full causal evidence
+The following are planned TypeScript-facing contracts, expressed as documentation types. Raw chain decoders are pinned to [smart-contract.md](smart-contract.md#events). Types are not implementation files.
+
+```text
+StreamKey = {domain:H32,chain:evm|stellar,stream:string,filter_hash:H32}
+Frontier = {height:U64|null,hash:H32|null,cursor:string|null}
+VerifiedEvent = {
+  identity:{chain,height,block_hash,tx_hash,tx_index,event_index,
+            stellar_event_id:string|null},
+  contract:Address,event_type:string,ordered_at:UTC,
+  raw:bytes,raw_sha256:H32,decoded:DecodedFact
+}
+DecodedFact = {
+  abi_digest:H32,event:{name:string,fields:ExactEventFields},
+  binding:{kind:lock|redeem,nonce:U64,units:Units}|null,
+  original_payload:hex|null,original_payload_sha256:H32|null,
+  invocation_proof_key:string|null,gateway_proof_key:string|null
+}
+VerifiedRange = {key:StreamKey,expected:Frontier,events:[VerifiedEvent],
+  raw_observations:[RawObservation],next_cursor:string|null,
+  covered_to:{height:U64,hash:H32}|null,
+  observed_head:U64,oldest_available:U64|null}
 ```
 
-This is an evidence-derived projection, not an on-chain state machine or a required arrival order. Backfill may skip intermediate display states. SOURCE_PENDING may exist only locally; DESTINATION_ONLY requires verified units to persist an operation. ACK submission alone leaves CANCELLED_ACK_PENDING unchanged. Independent overlays (PENDING_GAS, EXECUTION_FAILED, PROVIDER_STALE, RESTORE_REQUIRED, BUDGET_EXHAUSTED, HISTORY_GAP, CONFLICT) may coexist at any state; gap/conflict withhold authoritative reconciliation without deleting verified terminal facts. See [projection rules](database.md#projection-rules).
+ExactEventFields contains only the matching event fields with exact SCVal/ABI integer names and decimal string values. No actor/digest is manufactured from the event name. Missing verified message/invocation proof stays null. Approval/transport facts with no known quantity cannot create an operation.
 
+| Dependency operation | Input | Result / failure |
+|---|---|---|
+| ManifestReader.load | selected domain/digest or explicit known domain | ValidatedManifest, or WRONG_DEPLOYMENT/unavailable |
+| EvmSource.readRange | StreamKey, expected frontier, bounded target | VerifiedRange, or provider/conflict error without advancing coverage |
+| StellarSource.readPage | Fixed filter and optional range/cursor | VerifiedRange with possibly null covered_to; no assumption that cursor means scanned-through |
+| IngestStore.commitRange | VerifiedRange | InsertResult {inserted,deduped,dirty_keys,frontier}; conflict preserves incident facts |
+| Projection.project | OperationKey and claimed generation | ProjectResult {changed,version,state,overlays,missing_proof}; missing proof reschedules |
+| PositionReader.read | domain,pool,actor | Snapshot at coherent ledger, stale cached result via reader, or unavailable |
+| PublicRead.operation/list | Validated path/query | Exact Operation/list schema or typed HTTP error |
+| Reconciler.check | domain,verified chain cut | matched/unavailable/conflict with exact deltas and evidence |
+
+RPC and SQL exceptions carry typed internal context only. PublicRead maps them to scrubbed error envelopes and stable codes in [api.md](api.md#errors).
+
+## Observer loop
+
+1. Load independent expected manifest digest, schema revision, both network anchors and immutable deployments/code. An identity mismatch freezes the affected domain.
+2. Start EVM and Stellar streams independently. A failure on one stream does not prevent safe ingestion of the other.
+3. EVM reads a finalized target header and a bounded log range, starting at 500 blocks and splitting provider-limited ranges down to one block. Verify emitter/topics, receipt status=1, block hash and transaction-local linkage. A persistent single-block failure leaves that range incomplete.
+4. Stellar chooses a target at most500 ledgers past its covered frontier, checks effective oldest ledger and uses getEvents(startLedger,endLedger=target+1) for initial page. Continuation uses only pagination.cursor plus unchanged filters/limit. Preserve opaque cursor and exact returned canonical event ID.
+5. Verify successful transaction metadata, contract emitter, inSuccessfulContractCall and tx-local ordinal. Never use cursor as ordinal. Read corresponding headers, original gateway bytes and invocation metadata for correlation.
+6. A page containing an event beyond target proves the ordered boundary after retaining all through target. For other pages use the [source-pinned handler semantics](https://github.com/stellar/stellar-rpc/blob/9c991fdf3de01e312c73baf05e336b7b5d5d0f62/cmd/stellar-rpc/internal/methods/get_events.go): a response cursor equal to the last returned event ID means a count/byte-limited page, so continue even if fewer events than requested. A distinct terminal search cursor, including a successful empty result, marks exhaustion of its searched window. With local range≤500, known continuation start no later than target, latestLedger≥target and this handler's 10,000-ledger scan bound, exhaustion covers the local target. Store null covered_to until these premises hold. Treat cursor as opaque for resubmission and equality comparison only; never derive event ordinal from it. Provider preflight must qualify this response behavior; an incompatible/unknown provider leaves coverage pending and uses a verified fallback. A short page alone proves nothing.
+7. Ingest the verified page under the database transaction contract, including verified empty ranges. Coverage cannot move beyond a missing block/page/metadata range. Decoder-partial raw data is retained and retried for proof.
+8. Run projection worker and bounded watched-account snapshots, then reconciliation and alerts. Sleep by configured per-stream poll; drain or roll back bounded DB work on shutdown.
+
+Use effective getHealth oldestLedger/latestLedger rather than a fixed retention promise. Expired cursor replays an overlap from the last covered ledger, with natural-key dedupe. Beyond retention, ingest only a verified repeatable archive/export matching the same network, domain, anchors, transaction and event identities. If absent, HISTORY_GAP remains visible. EVM finalized divergence is cross-checked with an independent endpoint before FINALITY_CONFLICT quarantine. RPC failure never demotes accepted finalized evidence.
+
+Official references were read through Stellar Raven on 2026-12-08 ICT. [getEvents](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getEvents) · [getTransaction](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getTransaction)
+
+## Projection recording rules
+
+| Evidence | Lifecycle / recording |
+|---|---|
+| Wallet submission/hash before business evidence | Local SOURCE_PENDING watcher; raw failed receipt can be retained independently |
+| Final Locked or redeem_v1 | Seed verified units, original actor/beneficiary when present; DELIVERY_PENDING |
+| Destination first with known units | DESTINATION_ONLY, nullable original fields; enqueue correlation |
+| Lock + exact mint | MINT_FINAL, then RECONCILED only with complete proof/cut |
+| CancelRequested without terminal | CANCEL_REQUESTED, preserve original lock |
+| Cancelled exact lock | CANCELLED_ACK_PENDING; ACK submission alone keeps this lifecycle |
+| Matching final CancelRefunded | REFUND_FINAL then correlated RECONCILED |
+| Matching final Released | RELEASE_FINAL then correlated RECONCILED |
+| Conflicting final source/body/units/recipient | Preserve raw alternatives, add CONFLICT, no asset compensation |
+| Missing history or unavailable source | Independent HISTORY_GAP/PROVIDER_STALE; retain proven terminal effects |
+
+Derive all active overlays independently in enum order. Clearing one requires newer matching evidence and cannot clear another. Fee changes and evidence joins increment stored projection version; exact duplicates do not. Dynamic API freshness, advisory actions and reconciliation_current also depend on current checkpoint read snapshot and may change independently of stored version.
+
+### Evidence-to-API mapping
+
+| Public fields | Producer and validation |
+|---|---|
+| domain, contracts, ABI hashes, precision, reserve map | Immutable deployment.manifest plus configured manifest hash |
+| operation kind/nonce/units/actor/beneficiary/digest | operation after exact decoded invocation/wire/event proof |
+| source, destination, terminal_role | operation_evidence→chain_event, matching ABI/type/chain and finalized facts |
+| state, stored overlays, update_version | Projection transaction |
+| current overlays, supported_actions, reconciliation_current | Projection facts plus current relevant checkpoint/chain evidence; advisory |
+| actual fees and payment_id | fee_observation with raw receipt proof and canonical payment identity |
+| as_of, chain health | Minimum verified covered frontier among required streams, with header and observation time |
+| position shares/derived debt/health | PositionReader pinned get_positions/get_reserve/config/price/auction at one ledger |
+| price/source metadata | Adapter latest_observation and optional proved publish transaction; no publisher DB query |
+
+### Advisory action derivation
+
+refresh always exists. preflight_top_up needs a verified original gas message and absent terminal delivery, with actual gas-shortfall evidence. preflight_execute needs current matching gateway approval and no terminal effect. preflight_cancel needs original lock, elapsed source delay and no known final mint/refund plus latest source state. preflight_ack needs terminal Cancelled with no committed ACK. preflight_redeem is offered after mint for currently held rights, but current holder/balance is independently verified in the browser. Historical mint beneficiary need not be current holder. Unavailable/conflicting prerequisites leave refresh only; frontend direct exit checks are independent.
+
+## Position read model
+
+Use [pinned Blend get_positions/get_reserve](https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/contract.rs) and its [Positions](https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/user.rs), [reserve conversions](https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/reserve.rs), [health math](https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/health_factor.rs). get_reserve returns rates accrued to the getter's ledger context.
+
+1. Read closed header H; get pool config, reserve list, actor positions, both reserves, required prices and optional auction. Verify every successful getter's latest ledger=H.sequence and re-read header/hash after the group. If chain advanced across results, retry the whole group twice, then use a labelled last-known snapshot or unavailable. Arbitrary historical simulation is not assumed.
+2. Validate exactly configured pool/assets/index order (receipt=0,TUSD=1), decimals, code and oracle binding. Decode missing valid position-map entries as zero. A failed getter yields no fabricated zero.
+3. Preserve collateral/supply/liability shares separately in reserve decimals. b_rate and d_rate have scale 10^12. Underlying collateral=floor(b_shares×b_rate/10^12). Accrued debt=ceil(d_shares×d_rate/10^12). Borrower display excludes noncollateral supply from collateral health.
+4. Per reserve, effective collateral underlying=floor(collateral_underlying×c_factor/10^7), then USD base=floor(price_raw×effective_underlying/10^reserve_decimals). Effective liability underlying=ceil(debt_underlying×10^7/l_factor), then USD base=ceil(price_raw×effective_underlying/10^reserve_decimals). Sum bases exactly. base_decimals is the configured oracle decimals (14); ratio_7=floor(collateral_base×10^7/liability_base), null when liability_base=0.
+5. l_factor=0 with nonzero debt makes effective liability unavailable, reflecting upstream division guard. Record the actual condition and require protocol preflight; do not substitute a local zero risk value.
+6. Return withdrawable_units=0 for no collateral. For nonzero collateral return its full underlying estimate only when no liabilities/active auction and verified pool/asset/status/liquidity guards permit that full request. Otherwise null; exact entered amount may still pass a fresh upstream transaction simulation. This field is never a maximum-borrow/withdraw policy.
+7. active_auction is null only after a recognised absent-auction result from the pinned getter, not an arbitrary RPC error. On lookup error with otherwise valid shares, retain shares and null eligibility/health where affected with stale snapshot; never label auction-free.
+8. Observer persists snapshots for configured test roles and accounts found in domain business evidence. HTTP on cache miss uses bounded stateless direct reads, no snapshot write; one concurrent read per domain/pool/account and a bounded global pool.
+
+At reference rates 10^12, 1,000,000,000 collateral shares and 400,000,000 TUSD d shares produce 6485231423397720 effective collateral base, 4445886087155136 effective liability base and ratio_7=14587039 using the historical price pair. This is static arithmetic for an example, not an executed loan. It exposes the 14-decimal versus 7-decimal ratio conversion explicitly.
+
+## Reconciliation and accounting
+
+Use exact authenticated event evidence and chain state at a causally consistent candidate cut. L=accountedBacking/SCALE, S=receipt.total_supply(), M=unminted un-cancelled finalized locks, R=finalized burns without final source release, Q=terminal cancelled locks without final source refund. All are receipt raw units. Separate user debt/positions from these sums.
+
+1. Catch up all relevant EVM vault/gateway and Stellar controller/receipt/gateway streams to verified frontiers. Obtain EVM state at the chosen finalized block and Stellar supply/config at a fenced closed ledger, with complete ingest through those points.
+2. Every included destination effect must link to its exact source within the candidate cut. If it refers to a source beyond the chosen frontier, advance only from verified source evidence and select/recheck a new cut.
+3. Record pending M/R/Q using exact origin messages and terminal-state records. Canceled and minted are mutually exclusive per lock. Exclude direct unaccounted source donations.
+4. Compare L versus S+M+R+Q and evidence/event-derived token deltas. A consistent in-transit operation is represented by pending terms; it does not imply failure.
+5. Limit cut-reselection to two attempts per monitoring cycle. On ongoing traffic or missing coherence return unavailable and retain last good cut, then retry next cycle. On a proven mismatch preserve exact operands, chain hashes/frontiers and event references, raise CONFLICT and withhold current authoritative reconciliation.
+6. Final operation lifecycle remains backed by its exact events. Current reconciliation additionally needs matched required coverage/cut. No discrepancy authorizes mint/refund/release.
+
+## Operating limits
+
+| Trigger | Default / response |
+|---|---|
+| EVM poll and lag | 30s; warn lag≥24 blocks behind selected provider's finalized height |
+| Stellar poll and lag | 10s; warn lag≥36 closed ledgers |
+| Stream failures | 3 consecutive failures mark stale; retry exponential jitter cap 60s |
+| Read deadline | 5s; two complete snapshot fence retries |
+| Retention | Warn Stellar margin<17,280 ledgers; never mark uncovered range complete |
+| Delivery | Alert verified pending at 5m; offer cancel eligibility at source age 3600s |
+| TTL | Warn below 17,280 threshold, respect runtime bounds/restoration |
+| Oracle | Warn source age450s; SEP-40 unavailability after600s or paused |
+| Workers | Dedicated stream lease connections, bounded SQL pool; work batch≤25 operations in key order |
+| Shutdown | Stop scheduling/network fetch; commit or rollback bounded transaction; release pool and standalone context |
+
+Structured diagnostics include domain, stream, event key, code, checkpoint and timing. Exclude secrets, signed XDR, RPC credentials and unnecessary account logging. Health is public summary; raw diagnostics stay private. Minimal API role SELECT, observer scoped evidence/projection writes, publisher isolated role and migration role outside services. [Nest standalone lifecycle](https://docs.nestjs.com/standalone-applications) was checked with current-doc fallback and pinned Nest 11 application-context source.

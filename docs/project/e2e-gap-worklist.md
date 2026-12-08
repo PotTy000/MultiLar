@@ -13,12 +13,12 @@ Design-only owner clarification: B06 runtime validation is deferred. The selecte
 
 ## TDD revision tasks
 
-Owner clarification, 2026-12-08 ICT. The following eight tasks extend this single registry. The earlier 59 architecture tasks retain their scoped statuses and evidence. TDD acceptance is pending revision; current ACTIVE task is TDD-R01. No prior TDD closure or architecture stop instruction cancels these new tasks.
+Owner clarification, 2026-12-08 ICT. The following eight tasks extend this single registry. The earlier 59 architecture tasks retain their scoped statuses and evidence. TDD acceptance is pending revision; current ACTIVE task is TDD-R02. No prior TDD closure or architecture stop instruction cancels these new tasks.
 
 | ID | Scope | Status | Hard dependencies | Acceptance evidence / next action |
 |---|---|---|---|---|
-| TDD-R01 | TOSBI format/depth gap inventory | READY | Approved baseline | Read every current TDD file; map gaps to the [format/rubric](pre-implementation-workflow.md). Record concrete locations, required correction and affected flow, using a review section in the TDD. Retain valid content. |
-| TDD-R02 | Flows, architecture and exact interfaces | WAITING_DEPENDENCY | TDD-R01 | Readable component/call/lifecycle Mermaid, complete owned interface definitions and pinned upstream mappings. Trace healthy, liquidation/residual exit, cancellation and recovery; document assumptions and delegated rationale. |
+| TDD-R01 | TOSBI format/depth gap inventory | DONE | Approved baseline | Reviewed all twelve documents; [16 findings, including 8 critical gaps](../tdd/decisions-and-risks.md#revision-findings-inventory--tdd-r01) recorded with affected paths and revision tasks. |
+| TDD-R02 | Flows, architecture and exact interfaces | IN_PROGRESS | TDD-R01 | Readable component/call/lifecycle Mermaid, complete owned interface definitions and pinned upstream mappings. Trace healthy, liquidation/residual exit, cancellation and recovery; document assumptions and delegated rationale. |
 | TDD-R03 | Database design revision | WAITING_DEPENDENCY | TDD-R02 | Exact schema, typed records, writer/reader/retention, ERD, event mapping, transactions, replay, gap/reset and restoration. |
 | TDD-R04 | Backend, API and oracle design revision | WAITING_DEPENDENCY | TDD-R03 | Component algorithms and input/output/dependency contracts, complete per-route examples/errors, field provenance and isolated publisher rules with compatible producers/consumers. |
 | TDD-R05 | Frontend design revision | WAITING_DEPENDENCY | TDD-R04 | Routes/components/state and exact interface mapping, wallet/fee/auth review, lifecycle confirmation and failure/recovery UX. |
@@ -26,7 +26,7 @@ Owner clarification, 2026-12-08 ICT. The following eight tasks extend this singl
 | TDD-R07 | Cross-component consistency review and fixes | WAITING_DEPENDENCY | TDD-R03, TDD-R04, TDD-R05, TDD-R06 | Trace every required flow end to end, producer/consumer types/auth/units/errors/events, format checklist and finding dispositions. Resolve all critical design gaps. |
 | TDD-R08 | Revised TDD acceptance assessment | WAITING_DEPENDENCY | TDD-R07 | Assess [acceptance rubric](pre-implementation-workflow.md#acceptance-rubric-and-evidence) on immutable reviewed content; record pass/fail with reasons, remaining runtime obligations, commit/readback and exact next checkpoint. |
 
-Revision ledger at bootstrap: 1 READY (TDD-R01), 7 WAITING_DEPENDENCY, 0 IN_PROGRESS/DONE/BLOCKED_OWNER/BLOCKED_EXTERNAL/DEFERRED_VALIDATION. Update this ledger from the live task table during execution. Architecture ledger remains 57 DONE, 1 DEFERRED_VALIDATION (G14.b), 1 BLOCKED_OWNER (RD13.b/D02 release-only); total registry 67 tasks. D02, G14.b and B06 runtime obligations are outside the revision design acceptance. Promote hard-dependent tasks automatically and continue independent ready work; the revision ledger is not a second registry.
+Revision ledger: 1 DONE (TDD-R01), 1 IN_PROGRESS (TDD-R02), 6 WAITING_DEPENDENCY, 0 READY/BLOCKED_OWNER/BLOCKED_EXTERNAL/DEFERRED_VALIDATION. Architecture ledger remains 57 DONE, 1 DEFERRED_VALIDATION (G14.b), 1 BLOCKED_OWNER (RD13.b/D02 release-only); total registry 67 tasks. D02, G14.b and B06 runtime obligations are outside the revision design acceptance. Promote hard-dependent tasks automatically and continue independent ready work; the revision ledger is not a second registry.
 
 ## Canonical task status registry
 This file is the sole authoritative task-status register for RD, G and TDD-R IDs. The verification document retains historical evidence and acceptance criteria, not competing live statuses. Progress is a resume pointer; blockers describe constraints, not task completion. READY means at least one feasible independent subset; DONE means only the stated scope is complete. Update this registry first, then linked evidence and the single progress checkpoint.

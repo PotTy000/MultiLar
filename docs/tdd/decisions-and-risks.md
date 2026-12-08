@@ -21,3 +21,26 @@ D02 remains release-only. D05 trust exception, D06 execution restriction, D07 no
 | Public unmodified pool state, keeper and maker funding | Preserve upstream risk and execution policy, verify status/liquidity at each action. V4.c depends on timed reserve flow and maker budget separately from D08. |
 | Framework patches and relevant advisories | Tags establish design compatibility. Future install/release evidence requires patched exact lock, artifacts and dependency integrity check. |
 | Licensing, external eligibility, publication (D02/G14.b) | Carry upstream notices and actual integration evidence; owner determines final release. No publication or enrichment of technical gate from optional claims. |
+
+## Revision findings inventory — TDD-R01
+
+Reviewed baseline `816fe835010fdc9437600149b757f6ba7ea021e2` on 2026-12-08 ICT against the [format and acceptance rubric](../project/pre-implementation-workflow.md). Read all twelve TDD documents and the approved control-plane, fixture, operations and verification specifications. Earlier approved architecture is retained. A finding is closed only with the linked corrected specification and producer/consumer review.
+
+| ID | Location | Severity | Concrete gap | Revision tasks | Disposition |
+|---|---|---|---|---|---|
+| REV01 | README.md / How to use it, status | Major | No usable task reading order, old acceptance dominates revision scope. | TDD-R02,TDD-R08 | OPEN |
+| REV02 | architecture.md / components and diagrams | Major | Component locations missing; sequences exceed five participants; calls and handoff identities cannot be checked at a glance. | TDD-R02 | OPEN |
+| REV03 | smart-contract.md / entry points and Types | Critical | Owned constructors, getter schemas, return values and error registry incomplete; controller internal invocation interface underspecified. | TDD-R02 | OPEN |
+| REV04 | smart-contract.md / Storage, Parameters, Events | Critical | Behavior is compressed into external references; exact event indexed fields, storage values and validation order absent from handoff. | TDD-R02 | OPEN |
+| REV05 | database.md / schema and outbox | Critical | Dense table hides constraints, stream cursor versus covered range, partial evidence and per-row access contracts; JSON payload schemas and writer/reader/retention need explicit definitions. | TDD-R03 | OPEN |
+| REV06 | api.md / Routes | Major | Only partial JSON excerpts; no complete per-endpoint request/response/validation/error sections. | TDD-R04 | OPEN |
+| REV07 | backend.md / projection and positions | Critical | Dependency signatures and exact source-to-API mappings incomplete; health scalar named ambiguously; stream coverage and queue retries need explicit observable rules. | TDD-R04 | OPEN |
+| REV08 | oracle.md / ABI and recording | Critical | Config/history types, readback fields, exact publish/guardian errors and restart/fencing transitions insufficiently specified. | TDD-R04 | OPEN |
+| REV09 | frontend.md / action and wallet state | Major | Screens lack field-by-field action contracts, failure-to-UI mapping, complete example for each operation and narrow sequence boundaries. | TDD-R05 | OPEN |
+| REV10 | deployment.md / setup and environment | Major | Proposed roles/variables and exact ordered stage outputs are compressed; future release pins and authorizations need a concrete handoff. | TDD-R06 | OPEN |
+| REV11 | testing.md / scenario matrix | Major | Grouped case families omit per-operation input, boundary and exact expected result; no explicit design trace for every user action. | TDD-R06 | OPEN |
+| REV12 | decisions-and-risks.md / known gaps | Major | No revision findings inventory, disposition or criterion-level acceptance evidence. | TDD-R01,TDD-R07,TDD-R08 | OPEN |
+| REV13 | implementation-plan.md / package handoff | Major | Packages need exact spec dependencies and observable completion, connected to the revised validation contract. | TDD-R06 | OPEN |
+| REV14 | database/api/backend / fee correlation | Critical | A transaction fee can be associated with several operation records; aggregate de-duplication and failed-attempt evidence behavior unspecified. | TDD-R03,TDD-R04 | OPEN |
+| REV15 | api/backend / position scalar and withdrawal | Critical | Effective collateral/liability values lack explicit scale; withdrawable_units has no deterministic safe definition for indebted positions. | TDD-R04 | OPEN |
+| REV16 | smart-contract/frontend / unknown submission | Critical | Generated ABI artifacts are deferred but owned signatures and recovery reads must be fixed in design; hashless submission recovery needs persisted identity and no blind replacement. | TDD-R02,TDD-R05 | OPEN |

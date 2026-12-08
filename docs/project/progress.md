@@ -2,15 +2,13 @@
 
 > Owner-directed pre-implementation sequence (2026-12-08 ICT): retain the completed architecture-level Technical Design Gate; next complete detailed System Design in order Database → Backend → Frontend, with explicit smart-contract, messaging and external protocol interface dependencies reconciled at every step. Then produce and review the indexed Technical Decision Document (TDD) package as the implementation baseline, following the supplied TOSBI TDD repository's documentation style, not its product-specific rules. No GitHub issues or issue-based task board. Use repository Markdown and existing checkpoint/decision records. Implementation requires completed TDD acceptance and a separate explicit execution request; no code, migration execution, build, simulation, deployment or transaction in these preparatory stages. See [handoff workflow](pre-implementation-workflow.md).
 
-## Current checkpoint — TDD revision ready (2026-12-08 ICT)
+## Current checkpoint — TDD-R01 complete; TDD-R02 in progress (2026-12-08 ICT)
 
-Owner requested a TOSBI-format substantive revision after rejecting the earlier TDD depth and presentation. Baseline main `c03d75f94e718a7e9c09b369522a24a4854ff2b7`. This update prepares Work instructions, task dependencies and acceptance criteria only. The requested substantive TDD rewrite and acceptance review remain to be executed.
+Baseline `816fe835010fdc9437600149b757f6ba7ea021e2`. Inspected all twelve TDD documents and preserved approved architecture/decisions. [Revision inventory](../tdd/decisions-and-risks.md#revision-findings-inventory--tdd-r01) records 16 concrete format/technical findings, including 8 critical interface/data gaps. Registry is authoritative: R01 DONE, R02 IN_PROGRESS, R03–R08 waiting on their stated dependencies.
 
-Resume TDD-R01 from [the sole registry](e2e-gap-worklist.md#tdd-revision-tasks): read all TDD documents and record format/depth/interface gaps against [the workflow](pre-implementation-workflow.md), then automatically continue every dependency-ready revision task through TDD-R08. Registry revision ledger is 1 READY and 7 WAITING_DEPENDENCY, 0 DONE. Architecture remains 57 DONE, G14.b DEFERRED_VALIDATION and RD13.b BLOCKED_OWNER for release only. Preserve approved decisions, valid source evidence and the completed architecture scope. TDD acceptance is pending revision; the PASS record below is historical.
+Stellar Raven executed official getEvents/getTransaction/state archival documentation reads. Context7 retrieved PostgreSQL 17 docs, with current-doc fallback for NestJS 11 and Next.js 16.5.1; pinned official sources are being used for exact compatibility. Source-reviewed Axelar executable/gas, Blend contract/health and SEP-40/41. No runtime calls or simulations.
 
-The workflow embeds the TOSBI format specification so a new Work run does not depend on access to the private ZIP/chat. It requires component/call/lifecycle diagrams, exact proposed interfaces, schema/access contracts, per-route complete JSON, stepwise algorithms, errors, deployment/testing and end-to-end review. Routine interface choices are delegated; external ABI must match pinned upstream source. D06 design-only, D05/D07–D09 and material authority boundaries apply. No implementation or runtime execution is authorized. The next execution checkpoint is TDD-R01, superseding the former I0 pointer for this revision.
-
-The new instructions must be read back at the resulting commit; report its immutable SHA with the update. Completion of this configuration update is not TDD revision completion.
+Next: finish exact owned interfaces and readable architecture sequences under TDD-R02, then schema → backend/API/oracle → frontend and independent deployment/testing design, review and acceptance. D06 design only. No product implementation authorized.
 
 ## Historical checkpoint — TDD Acceptance Gate PASS (2026-12-08 ICT)
 

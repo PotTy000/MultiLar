@@ -2,13 +2,11 @@
 
 > Owner-directed pre-implementation sequence (2026-12-08 ICT): retain the completed architecture-level Technical Design Gate; next complete detailed System Design in order Database → Backend → Frontend, with explicit smart-contract, messaging and external protocol interface dependencies reconciled at every step. Then produce and review the indexed Technical Decision Document (TDD) package as the implementation baseline, following the supplied TOSBI TDD repository's documentation style, not its product-specific rules. No GitHub issues or issue-based task board. Use repository Markdown and existing checkpoint/decision records. Implementation requires completed TDD acceptance and a separate explicit execution request; no code, migration execution, build, simulation, deployment or transaction in these preparatory stages. See [handoff workflow](pre-implementation-workflow.md).
 
-## Current checkpoint — backend/API/oracle complete; frontend revision in progress (2026-12-08 ICT)
+## Current checkpoint — frontend complete; deployment/testing revision in progress (2026-12-08 ICT)
 
-TDD-R01–R04 complete. Rewritten backend includes typed dependencies, exact evidence→API provenance, pinned Blend shares/rates/14-decimal health and a bounded safe withdrawal display estimate. API now has a complete example, input rules and error semantics for each GET route, plus whole-transaction fee identity and current reconciliation authority. Oracle has exact configuration/history/audit types, pub/guardian state transitions, signing/recovery and fee reservation rules. Resume ordering after pause avoids requiring a fresh stored frame before publishing.
+TDD-R01–R05 complete. Frontend now specifies screen fields, per-action direct interfaces and fresh evidence, G-account wallet return shapes from pinned source, draft/submitted/hashless-unknown persistence, signed-envelope verification and 15 worked user/fixture/recovery examples. Pinned Blend repayment source confirms full gross transfer/refund behavior, now called out for funding checks. Required flows retain approved custody and loan-policy boundaries.
 
-Pinned Stellar RPC handler `9c991fdf3de01e312c73baf05e336b7b5d5d0f62` clarifies count/byte-truncated page cursors versus exhausted search-window cursors; complete coverage cannot be inferred from page length alone. Code/official source review only, no RPC simulation or runtime test.
-
-Next TDD-R05: complete frontend field/action contracts, named worked operations and wallet/hashless/unknown-result recovery. Independently READY TDD-R06 covers deployment/test handoff. R07/R08 await their design inputs. D06 remains binding; TDD acceptance pending.
+Next TDD-R06: complete exact configuration/roles and ordered setup/recovery, scenario matrix with concrete expected results, and implementation handoff. Then R07 independent consistency review and corrections, R08 acceptance against immutable revision. No runtime evidence added; TDD acceptance pending.
 
 ## Historical checkpoint — TDD Acceptance Gate PASS (2026-12-08 ICT)
 

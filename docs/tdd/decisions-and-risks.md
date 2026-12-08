@@ -14,7 +14,7 @@ No unresolved material decision is required for this testnet design revision. Ap
 
 | ID | Selection | Alternatives / rationale | Consequence / evidence |
 |---|---|---|---|
-| SD-D01 | PostgreSQL17 with node-postgres and explicit transactions | Retain existing exact-integer/relational evidence design; a broker/ORM adds an unnecessary representation | Atomic ingest/work/frontier; schema and concurrency in database.md |
+| SD-D01 | PostgreSQL 17 with node-postgres and explicit transactions | Retain existing exact-integer/relational evidence design; a broker/ORM adds an unnecessary representation | Atomic ingest/work/frontier; schema and concurrency in database.md |
 | SD-D02 | Nest HTTP, standalone observer and isolated publisher | Separate composition roots make key/SQL capabilities explicit; no generic transaction relay | Read-only API/observer versus narrowly scoped D05 writer |
 | SD-D03 | Next App Router with browser wallet boundary | Owner-preferred framework; shells/public reads with browser-only wallet loading | Pinned source supports boundary; actual package/extension validation deferred |
 | SD-D04 | Domain-scoped GET and tx-hash correlation | Exact original evidence survives UI closure without server custody/session | Current reconciliation authority and dynamic freshness exposed explicitly |
@@ -73,7 +73,7 @@ Initial baseline `816fe835010fdc9437600149b757f6ba7ea021e2` was read document by
 
 | ID | Location | Severity | Gap | Correction / disposition |
 |---|---|---|---|---|
-| REV17 | Receipt/SDK transfer ABI | Major | SDK25 uses MuxedAddress, while selected receipt supports ordinary G/C Address only. | CLOSED DESIGN — [specification](smart-contract.md#receipt-entry-points). Pinned SDK MuxedAddress union accepts ordinary Address; explicit partial-standard scope and direct Blend call paths documented. |
+| REV17 | Receipt/SDK transfer ABI | Major | SDK 25 uses MuxedAddress, while selected receipt supports ordinary G/C Address only. | CLOSED DESIGN — [specification](smart-contract.md#receipt-entry-points). Pinned SDK MuxedAddress union accepts ordinary Address; explicit partial-standard scope and direct Blend call paths documented. |
 | REV18 | Fixture-owned bootstrap ABI | Critical | Fixed atomic initializer helper had no exact constructor/entry/read/error contract. | CLOSED DESIGN — [specification](smart-contract.md#fixture-bootstrap-interface). Immutable BootstrapPlan and two fixed deploy/init methods with exact views/events/errors and rollback. |
 | REV19 | RPC empty/short event pages | Critical | A byte-limited short page can look exhausted and silently skip evidence. | CLOSED DESIGN — [specification](backend.md#observer-loop). Pinned RPC count/byte-limit versus search-window cursor behavior, bounded scan and reset-on-overflow coverage rules. |
 | REV20 | Shared fee transaction race | Critical | Different operation workers could concurrently associate contradictory amounts under one payment identity. | CLOSED DESIGN — [specification](database.md#fee_observation). Sorted payment-identity advisory locks before operation locks; canonical amount/proof compare and conflict handling. |
@@ -85,11 +85,11 @@ Initial baseline `816fe835010fdc9437600149b757f6ba7ea021e2` was read document by
 | Boundary / required flow | Producer → consumer check | Disposition / future test |
 |---|---|---|
 | C0–C3 activation | Symbolic plan/role/hash inputs → exact constructor/bind/fingerprint → original READY bytes → expected EVM peer/event/flag → config bridge_ready | Types, nonce1, immutable peers and domain-stage evidence agree; T02/B06 |
-| U01/U02 lock→mint | UI100 tokens→1e20 raw→lock units1e9 → exact87-byte payload → controller Minted→receipt1e9 → matching DB fields | SCALE10^11 and actor/beneficiary/event/digest provenance agree; T03/T04 |
-| U03/U04 credit | Owned receipt→Blend request2; TUSD request4 → exact token/position deltas → getter rate/price/health → API fields | Wallet underlying versus b/d shares and14/7 scales explicit; T08–T10/T30 |
-| U05/U06 repayment/withdrawal | Exact request5 gross transfer/refund → actual zero debt → request3 → actual wallet receipt | Accrual/gross funding and auction/status/liquidity preconditions preserved; T11/T12 |
+| U01/U02 lock→mint | UI100 tokens→1e20 raw→lock units1e9 → exact87-byte payload → controller Minted→receipt 1e9 → matching DB fields | SCALE10^11 and actor/beneficiary/event/digest provenance agree; T03/T04 |
+| U03/U04 credit | Owned receipt→Blend request 2; TUSD request 4 → exact token/position deltas → getter rate/price/health → API fields | Wallet underlying versus b/d shares and14/7 scales explicit; T08–T10/T30 |
+| U05/U06 repayment/withdrawal | Exact request 5 gross transfer/refund → actual zero debt → request 3 → actual wallet receipt | Accrual/gross funding and auction/status/liquidity preconditions preserved; T11/T12 |
 | U07 release | Holder auth on redeem and burn subtree→recorded RELEASE bytes→EVM nonce/recipient/backing→final Released | Payout follows signed holder beneficiary; no original-lot coupling; T13/T14 |
-| U08/U09 cancel/refund | Original depositor/source3600s → CANCEL race → stored Cancelled → independent ACK payer→source refund original depositor | Terminal exclusivity, exact digest/units and no timer payout; T15–T18 |
+| U08/U09 cancel/refund | Original depositor/source 3600s → CANCEL race → stored Cancelled → independent ACK payer→source refund original depositor | Terminal exclusivity, exact digest/units and no timer payout; T15–T18 |
 | U10 transferable partial rights | Token transfer changes only holder balances; each holder authorizes own redeem; no raw pool-share redemption | Supply/backing invariant unchanged on transfer; T05/T14 |
 | U11/U12 lender | Fixture TUSD actor→requests0/1→noncollateral supply map → API supply_shares | Not mistaken for borrower collateral/debt; runtime liquidity guards retained |
 | U13–U15 recovery | Exact original transport/body/approval and gas payer→fee-only add_gas/addNativeGas/execute→same business nonce | Owner-approved caps/attribution and unknown-result fence preserved; T19/T20 |
@@ -99,7 +99,7 @@ Initial baseline `816fe835010fdc9437600149b757f6ba7ea021e2` was read document by
 | Oracle source→adapter→Blend | Same Mainnet frame/identity/precision → publisher auth + checked normalization → atomic original timestamp pair → lastprice/None | Role, stale/paused/resume/fence/budget semantics explicit; T36–T39 |
 | Setup/host and public roots | Fixed bootstrap input→atomic init→role/stage code checks; DB promotion→expected-root rollout | No uninitialized child window, no false same-transaction external config switch; T40–T42 |
 
-Review used pinned source for Axelar executable/messaging/gas, Blend positions/reserve/repayment/health/auction, SDK25 token/MuxedAddress, wallet API and RPC scan semantics. Logical pass/fail observations above are design review only. Relevant proof sources are linked at each canonical specification.
+Review used pinned source for Axelar executable/messaging/gas, Blend positions/reserve/repayment/health/auction, SDK 25 token/MuxedAddress, wallet API and RPC scan semantics. Logical pass/fail observations above are design review only. Relevant proof sources are linked at each canonical specification.
 
 ## Revised acceptance assessment
 

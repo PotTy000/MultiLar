@@ -45,7 +45,7 @@ Soroban signatures omit Env. ContractError codes come from [smart-contract.md](s
 | decimals(), resolution() | u32 each | none | 14 and 300 | host/storage |
 | lastprice(asset:Asset) | Option<PriceData> | none | Latest unpaused fresh valid pair leg | None for unknown/missing/stale/expired-source/paused |
 | price(asset:Asset,timestamp:u64) | Option<PriceData> | none | Exact retained accepted frame | None for unknown/unretained/out-of-window/paused |
-| prices(asset:Asset,records:u32) | Option<Vec<PriceData>> | none | Up to requested accepted frames, newest first | None for unknown/records0 or >12/empty/paused |
+| prices(asset:Asset,records:u32) | Option<Vec<PriceData>> | none | Up to requested accepted frames, newest first | None for unknown/records 0 or >12/empty/paused |
 
 Initialize paused so setup can verify immutable mapping and roles. Guardian resumes after source review, then publisher writes the first frame. Resume does not require an already-fresh stored frame; until a new valid publication, lastprice remains None. This prevents a pause→stale→cannot-publish deadlock. Invalid/stale on-chain reads remain unavailable after resume and are never relabelled fresh.
 
@@ -82,7 +82,7 @@ PublishIntent = {
 }
 ```
 
-OracleConfig excludes an epoch. destination_network must match env ledger network ID; source_network is the configured Mainnet identity, not destination. Test assets, source assets and source contracts are distinct fields. Constructor verifies canonical nonzero pair addresses, no equal collateral/tusd, distinct guardian/publisher and role/address type expectations from manifest. Metadata constants base USD, source USD asset USDC, precision14/resolution300 and max-age600 are fixed for this adapter.
+OracleConfig excludes an epoch. destination_network must match env ledger network ID; source_network is the configured Mainnet identity, not destination. Test assets, source assets and source contracts are distinct fields. Constructor verifies canonical nonzero pair addresses, no equal collateral/tusd, distinct guardian/publisher and role/address type expectations from manifest. Metadata constants base USD, source USD asset USDC, precision 14/resolution 300 and max-age 600 are fixed for this adapter.
 
 ## Storage
 
@@ -91,7 +91,7 @@ OracleConfig excludes an epoch. destination_network must match env ledger networ
 | Config / Paused | Instance | OracleConfig / bool | Immutable mapping; publisher replaceable by paused guardian |
 | Latest | Persistent | Option<Frame> | Keep latest timestamp/source ledger even if stale or paused |
 | Frame(time) | Persistent | Accepted Frame | Last 12 accepted frames within the 3600s retained window |
-| HistoryTimes | Instance | Vec<u64>, ascending, max12 | Index for bounded historical reads/pruning |
+| HistoryTimes | Instance | Vec<u64>, ascending, max 12 | Index for bounded historical reads/pruning |
 
 Keep timestamp and source-ledger fences in Latest; history pruning cannot reset them. Prune history only as part of a successful new-frame write, preserving Latest and bounded index. price() returns None for older than now−3600s even if an old record remains physically retained; it never interpolates missing ticks. prices() filters that same window and returns up to N frames newest first. Latest audit view can remain stale indefinitely with explicit paused flag. Restore critical persistent entries before reading; unknown archive state cannot initialize a new Latest.
 
@@ -102,7 +102,7 @@ Keep timestamp and source-ledger fences in Latest; history pruning cannot reset 
 3. If Latest exists, require time strictly greater and source_ledger≥previous source ledger. Exact duplicate, old timestamp or decreasing ledger aborts without change.
 4. Compute checked positive i128 product bond_usdc×usdc_usd. Divide by 10^14 rounding down; require resulting bond_usd>0 and representable. Set tusd_usd=usdc_usd.
 5. Store Frame/Latest and bounded history atomically, emit oracle_frame_v1. No smoothing, clamps, economic bands, percentage movement rejection or price substitution.
-6. Both lastprice calls expose the same original timestamp. A subsequent latest-price read checks paused, source age and configured source expiry; an expired listed source is unavailable even if its last frame is less than600s old. Blend's broader upstream stale-price guard does not relax the adapter's 600s limit.
+6. Both lastprice calls expose the same original timestamp. A subsequent latest-price read checks paused, source age and configured source expiry; an expired listed source is unavailable even if its last frame is less than 600s old. Blend's broader upstream stale-price guard does not relax the adapter's 600s limit.
 
 At historical frame 1796676900 the raw legs are 108052141694021 and 100032436835950, giving bond_usd=108087190389962 and tusd_usd=100032436835950. One TUSD is valued as one USDC reference unit; it has no USDC backing/redemption claim. The timestamp remains 1796676900; publication time never replaces it.
 
@@ -174,14 +174,14 @@ These events are audit evidence. Inbound caller authorization and exact adapter 
 
 | Limit | Value / effect |
 |---|---|
-| Source frame / freshness | 300s / 600s max age; alert450s |
+| Source frame / freshness | 300s / 600s max age; alert 450s |
 | Poll / retry | 30s poll, 15/30/60s capped source-read backoff |
-| Submissions | At most12 counted send reservations per UTC hour, including retries |
+| Submissions | At most 12 counted send reservations per UTC hour, including retries |
 | Fee caps | ≤1 test XLM/attempt, ≤12/hour, ≤50/day, ≤100/deployment |
 | Envelope validity | ≤60s and no later than original source frame expiry |
 | In-flight | One per network/publisher, durable unique constraint |
 | Roles | Publisher distinct from guardian, bridge setup, pool admin and user roles |
-| History | At most12 original frames, within last3600s; no fabricated ticks |
+| History | At most 12 original frames, within last 3600s; no fabricated ticks |
 
 Budget is reserved in stroops including the full chain fee ceiling and any required restoration resources once. A fee above cap pauses preparation. This is a future fixture operating ceiling, not current fee evidence or permission to fund a role. Guardian pause/rotation preserves replay fences. On compromise with accepted false values, quarantine fixture and assess impact; if monotonic integrity cannot be restored, use a newly approved deployment binding without retroactive state edits. V6.c and [testing](testing.md#scenario-matrix) define future executable verification.
 

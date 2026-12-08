@@ -41,7 +41,7 @@ Next Server Component shells render structure/public configuration. Wallet modul
 
 | Field / action | Validation / invalidation |
 |---|---|
-| Source amount | Decimal text≤18 places; convert exactly to u256 raw. Positive, divisible by10^11, converted units≤10^12 and current vault cap. UI explains7 effective representable decimals. |
+| Source amount | Decimal text≤18 places; convert exactly to u256 raw. Positive, divisible by 10^11, converted units≤10^12 and current vault cap. UI explains7 effective representable decimals. |
 | Receipt/TUSD amount | Decimal text≤7 places; exact positive raw i128. Do not parse using floating point. |
 | Stellar beneficiary | Canonical CRC-checked G/C, nonzero decoded32 bytes; verify user's chosen destination separately. Exclude controller/receipt/gateway/gas-service destinations for lock. C-account requires explicit supported-account confirmation. |
 | EVM beneficiary | Canonical nonzero20 bytes, not vault; show network, address and signer-approved destination. |
@@ -50,7 +50,7 @@ Next Server Component shells render structure/public configuration. Wallet modul
 | Manifest or network/account changes | Invalidate every prepared transaction/quote/auth subtree and repeat reads. Preserve old submitted attempt under its original identity. |
 | Position action | Exact actor/from/spender/to, reserve address/type/amount and current upstream preflight; null estimate allows explicitly entered amount only after fresh successful simulation. |
 
-Queries are keyed by domain+manifest digest and account/pool/operation. Poll active hash/operation at5s initially, back off to30s and refresh on focus. Stop foreground polling on hidden tab, retaining durable attempt. as_of freshness is independent of update_version; compare whole payload. All user-facing errors map to specific validation or known upstream/contract result.
+Queries are keyed by domain+manifest digest and account/pool/operation. Poll active hash/operation at5s initially, back off to 30s and refresh on focus. Stop foreground polling on hidden tab, retaining durable attempt. as_of freshness is independent of update_version; compare whole payload. All user-facing errors map to specific validation or known upstream/contract result.
 
 ## State and local attempt contract
 
@@ -100,7 +100,7 @@ Signing invalidation returns an unsigned draft to validation. Submitted/Unknown 
 
 ### EVM
 
-1. Explicitly connect with eth_requestAccounts and compare eth_chainId to0xaa36a7. Track accountsChanged/chainChanged and remove listeners on unmount.
+1. Explicitly connect with eth_requestAccounts and compare eth_chainId to 0xaa36a7. Track accountsChanged/chainChanged and remove listeners on unmount.
 2. Read independent pinned manifest/config, on-chain READY, balance, allowance and current source head. If exact source allowance is insufficient, request approve(vault,rawAmount), then verify status=1 and decoded approval before enabling lock.
 3. Build exact pinned ABI call, target, sender, value and fresh deadline. Display source raw/receipt raw, beneficiary, chain, exact deposit/cap, network-fee ceiling and expiration.
 4. Re-read connected account/chain before eth_sendTransaction. Compare returned transaction target/input/value/from/chain to reviewed intent and store hash. A returned hash means submitted.
@@ -123,10 +123,10 @@ Pinned [wallet API source](https://github.com/stellar/freighter/tree/8cac3de02dd
 | Action | Direct interface | Required fresh proof | Completion |
 |---|---|---|---|
 | Lock | token.approve if needed, vault.lock | Exact source asset/allowance/READY/domain/fee/destination | Final Locked, then matching authenticated mint_v1 |
-| Supply receipt | Blend.submit request2 | Owned receipt balance, exact pool/reserve, actor auth | Successful pool state and actual token delta |
-| Borrow TUSD | submit request4 | Valid pair, status/liquidity and upstream health preflight | Exact TUSD transfer and liability shares |
-| Repay | submit request5 | Current accrued liability, sufficient gross TUSD amount and active-auction guards | Actual repay and zero/remaining shares readback |
-| Withdraw collateral | submit request3 | Current shares/rates/liquidity, exact upstream guards | Wallet receipt delta and remaining collateral shares |
+| Supply receipt | Blend.submit request 2 | Owned receipt balance, exact pool/reserve, actor auth | Successful pool state and actual token delta |
+| Borrow TUSD | submit request 4 | Valid pair, status/liquidity and upstream health preflight | Exact TUSD transfer and liability shares |
+| Repay | submit request 5 | Current accrued liability, sufficient gross TUSD amount and active-auction guards | Actual repay and zero/remaining shares readback |
+| Withdraw collateral | submit request 3 | Current shares/rates/liquidity, exact upstream guards | Wallet receipt delta and remaining collateral shares |
 | Redeem | controller.redeem | Wallet-held receipt, holder auth, recipient/fees/deadline | Local burn/redeem nonce then finalized exact EVM Released |
 | Cancel request | vault.requestCancel | Original depositor, source time≥createdAt+3600, no requested/refunded state | Local CancelRequested; terminal race remains pending |
 | Send ACK | controller.send_cancel_ack | Stored terminal Cancelled and ack_sent=false, payer exact auth/fee | Local ack_v1, then matching final CancelRefunded |

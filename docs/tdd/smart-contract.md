@@ -241,8 +241,8 @@ The fixture-only bootstrap is a proposed immutable Setup-authorized helper for t
 | Function | Returns | Auth | Effect | Errors |
 |---|---|---|---|---|
 | __constructor(plan:BootstrapPlan) | () | deployment transaction | Bind exact setup, hashes, salts and predicted local dependencies | InvalidConfiguration |
-| deploy_comet_factory() | Address | plan.setup | Atomic deploy pinned factory + init(comet_pool_hash), verify predicted address, consume stage1 | StageAlreadyComplete, UnexpectedAddress, upstream init failure |
-| deploy_emitter() | Address | plan.setup | After stage1 and configured CPAL presence, atomic deploy pinned emitter + initialize(blnd,backstop,cpal), consume stage3 | StageAlreadyComplete, StagePrerequisite, UnexpectedAddress, upstream init failure |
+| deploy_comet_factory() | Address | plan.setup | Atomic deploy pinned factory + init(comet_pool_hash), verify predicted address, consume stage 1 | StageAlreadyComplete, UnexpectedAddress, upstream init failure |
+| deploy_emitter() | Address | plan.setup | After stage 1 and configured CPAL presence, atomic deploy pinned emitter + initialize(blnd,backstop,cpal), consume stage 3 | StageAlreadyComplete, StagePrerequisite, UnexpectedAddress, upstream init failure |
 | plan() | BootstrapPlan | none | Immutable public plan |
 | comet_factory(), emitter() | Option<Address> each | none | Confirmed local stage result |
 
@@ -255,7 +255,7 @@ BootstrapPlan = {
 }
 ```
 
-All addresses are predicted from exact plan/network/factory salt rules before construction; expected backstop may be a forward reference. deploy_emitter requires committed stage1 and the configured CPAL token reporting decimals7 and total_supply=1000000000 before initialization; the operator additionally verifies factory registration and pinned bytes in F2. Each helper uses fixed configured arguments and compares actual created address. Deploy+init+result marker+stage_v1 event share one transaction. A failing nested call leaves no committed child or marker. Storage is durable instance plan plus completed stage/address values. stage_v1 topics=[symbol,stage:u32] data=Address, where stage is1 or3. Repeated completed stage rejects StageAlreadyComplete. Actual call/auth/resource traces remain IV-B06 validation.
+All addresses are predicted from exact plan/network/factory salt rules before construction; expected backstop may be a forward reference. deploy_emitter requires committed stage 1 and the configured CPAL token reporting decimals 7 and total_supply=1000000000 before initialization; the operator additionally verifies factory registration and pinned bytes in F2. Each helper uses fixed configured arguments and compares actual created address. Deploy+init+result marker+stage_v1 event share one transaction. A failing nested call leaves no committed child or marker. Storage is durable instance plan plus completed stage/address values. stage_v1 topics=[symbol,stage:u32] data=Address, where stage is 1 or3. Repeated completed stage rejects StageAlreadyComplete. Actual call/auth/resource traces remain IV-B06 validation.
 
 ## Wire and identity
 
@@ -269,7 +269,7 @@ Common prefix is ASCII MLAR (4), version u8=1, kind u8, domain Bytes32 (32), all
 | 4 CANCEL | lock nonce:u64, original units:u64, SHA-256 original LOCK:32 | 86 | Sepolia→Stellar |
 | 5 CANCEL_ACK | Same CANCEL suffix | 86 | Stellar→Sepolia |
 
-Domain = SHA-256(ASCII MultiLar collateral v1 || Sepolia chain ID BE-u64 || source token20 || vault20 || SHA-256(Stellar alias UTF8) || SHA-256(controller canonical StrKey UTF8)). Fingerprint = SHA-256(ASCII MultiLar ready config v1 || seven SHA-256 terms in order [Stellar passphrase, source alias, Stellar alias, Stellar Gateway, Stellar Gas Service, XLM SAC, receipt] || SCALE BE-u64 || MAX_UNITS BE-u64 || version u8). Domain, fingerprint, plan digest and transport hash have different definitions. D07 adds no epoch.
+Domain = SHA-256(ASCII MultiLar collateral v1 || Sepolia chain ID BE-u64 || source token (20 bytes) || vault (20 bytes) || SHA-256(Stellar alias UTF8) || SHA-256(controller canonical StrKey UTF8)). Fingerprint = SHA-256(ASCII MultiLar ready config v1 || seven SHA-256 terms in order [Stellar passphrase, source alias, Stellar alias, Stellar Gateway, Stellar Gas Service, XLM SAC, receipt] || SCALE BE-u64 || MAX_UNITS BE-u64 || version u8). Domain, fingerprint, plan digest and transport hash have different definitions. D07 adds no epoch.
 
 ## External interfaces and mocks
 

@@ -29,7 +29,7 @@ These six release identities are reused from the accepted source/artifact review
 
 ### Documentation verification
 
-On 2026-12-08 ICT, Context7 resolved PostgreSQL, NestJS and Next.js. PostgreSQL17 results covered domains and locking; requested Nest11 and Next16.5.1 returned current-doc fallback. The fallback is recorded rather than treated as version-specific proof. Pinned Nest11 application-context and Next16.5.1 use-client source were checked directly. Stellar Raven retrieved official RPC getEvents/getTransaction and archival guidance. [Pinned RPC handler](https://github.com/stellar/stellar-rpc/blob/9c991fdf3de01e312c73baf05e336b7b5d5d0f62/cmd/stellar-rpc/internal/methods/get_events.go) established count/byte-page exhaustion semantics. No source lookup is runtime validation.
+On 2026-12-08 ICT, Context7 resolved PostgreSQL, NestJS and Next.js. PostgreSQL 17 results covered domains and locking; requested NestJS 11 and Next.js 16.5.1 returned current-doc fallback. The fallback is recorded rather than treated as version-specific proof. Pinned NestJS 11 application-context and Next.js 16.5.1 use-client source were checked directly. Stellar Raven retrieved official RPC getEvents/getTransaction and archival guidance. [Pinned RPC handler](https://github.com/stellar/stellar-rpc/blob/9c991fdf3de01e312c73baf05e336b7b5d5d0f62/cmd/stellar-rpc/internal/methods/get_events.go) established count/byte-page exhaustion semantics. No source lookup is runtime validation.
 
 ## Roles
 
@@ -156,7 +156,7 @@ Resolve approved source revisions, exact target aliases and Gateway/Gas Service/
 
 ### C1–C3 — Bridge
 
-1. C1 deploy selected fixed-supply18-decimal TEST-USTRY; construct controller with setup/gateway/gas/XLM/source alias; deploy receipt bound to controller. Verify metadata, supply cap and no unintended mint powers.
+1. C1 deploy selected fixed-supply 18-decimal TEST-USTRY; construct controller with setup/gateway/gas/XLM/source alias; deploy receipt bound to controller. Verify metadata, supply cap and no unintended mint powers.
 2. C2 compute configuration fingerprint from known dependencies/receipt, deploy vault with expected fingerprint, compute original domain, then authorized controller.bind(vault,source_token,receipt,stellar_alias,fingerprint). Check both immutable routes, domain/fingerprint, receipt.controller and decimals; setup consumed.
 3. C3 pay exact team READY fee through controller.announce_ready, wait for verified outbound transport and finalized EVM Ready. Check ready=true and matching fingerprint. Only then permit source locks and disclose actual route.
 
@@ -166,7 +166,7 @@ Resolve approved source revisions, exact target aliases and Gateway/Gas Service/
 |---|---|---|
 | F0 | Install pinned six Wasms and fixture-owned reviewed bootstrap. Resolve issuer SACs, flags and trustlines. Allocate mocks as below. | Correct hashes, distinct roles, no auth-required/freeze/clawback operator capability |
 | F1 | Setup calls fixed bootstrap.deploy_comet_factory(); create CometFactory then init(comet_pool_hash) in one transaction. | Exact predicted factory and stored pool hash; stage consumed |
-| F2 | CometController calls new_c_pool(salt,controller,[TBLND,TUSD],[8000000,2000000],[2000000000000,100000000000],30000). | Exact predicted registered CPAL pool, initial supply1,000,000,000 raw |
+| F2 | CometController calls new_c_pool(salt,controller,[TBLND,TUSD],[8000000,2000000],[2000000000000,100000000000],30000). | Exact predicted registered CPAL pool, initial supply 1,000,000,000 raw |
 | F2 balance transfer | CometController transfers950,000,000 raw CPAL to BackstopLP. | BackstopLP95 CPAL and controller5 CPAL |
 | F3 | Setup calls bootstrap.deploy_emitter() to atomically deploy+initialize(TBLND,predictedBackstop,CPAL); deploy BlendFactory with PoolInitMeta{pool_hash,backstop,blnd_id}. | Exact precomputed emitter/factory references |
 | F4 | Deploy Backstop.__constructor(CPAL,Emitter,TBLND,TUSD,BlendFactory,empty Vec<(Address,i128)>). | Forward references converge to exact backstop; expected CPAL/BLND/TUSD/factory |
@@ -181,15 +181,15 @@ Neither legacy initializer authenticates its first caller. A fixed immutable Set
 | TUSD | 500000000 | Borrower interest/rounding buffer |
 | TUSD | 6000000000 | Maker, only for separately scheduled V4.c |
 
-Full selected allocation is12,650 TUSD and200,000 TBLND. Maker funding may be deferred until separate V4.c; healthy scope must not wait for it. Record actual issued allocation, reserved optional allocation and test issuer trust.
+Full selected allocation is 12,650 TUSD and200,000 TBLND. Maker funding may be deferred until separate V4.c; healthy scope must not wait for it. Record actual issued allocation, reserved optional allocation and test issuer trust.
 
 ### F5–F6 — Adapter, pool and active liquidity
 
 1. Requires C2 and F4. Deploy adapter with exact receipt/TUSD and source mapping, publisher/guardian; check initial paused. Guardian reviews source/signer and resume, publisher posts first fresh coherent original pair.
-2. PoolAdmin deploys pool from BlendFactory with name MultiLar USTRY Test Fixture, backstop_take_rate=1000000,max_positions=4,min_collateral=0. Verify factory registration, exact code/admin/backstop/oracle and initial status6.
-3. Queue then set receipt reserve first, TUSD second; pass initial index0 placeholder to queue and verify assigned receipt0/TUSD1. Setup mode applies committed reserve configuration without the active-state one-week wait. Upstream set_reserve is permissionless after valid commitment.
+2. PoolAdmin deploys pool from BlendFactory with name MultiLar USTRY Test Fixture, backstop_take_rate=1000000,max_positions=4,min_collateral=0. Verify factory registration, exact code/admin/backstop/oracle and initial status 6.
+3. Queue then set receipt reserve first, TUSD second; pass initial index0 placeholder to queue and verify assigned receipt 0/TUSD 1. Setup mode applies committed reserve configuration without the active-state one-week wait. Upstream set_reserve is permissionless after valid commitment.
 4. BackstopLP deposit(from,pool,950000000) CPAL raw. Verify threshold≥10000000 scaled and Q4W<5000000 scaled, no queued withdrawals.
-5. PoolAdmin set_status(0), verify active. Lender submit request0 for20000000000 TUSD raw, with its own auth and balance. Verify actual pool liquidity/positions and fresh oracle pair.
+5. PoolAdmin set_status(0), verify active. Lender submit request 0 for20000000000 TUSD raw, with its own auth and balance. Verify actual pool liquidity/positions and fresh oracle pair.
 6. D1 requires C3, F6 and ready browser/API/observer. Run V3.c healthy reference lifecycle and collect exact evidence. Queue/apply the one-week factor change only for separate V4.c after healthy exit.
 
 ### ReserveConfig

@@ -17,7 +17,7 @@ This revision defines verification before implementation. Every executable case 
 |---|---|---|
 | Design/static | Markdown/typed examples, pinned source | Requirement trace, complete definitions/examples and finding dispositions |
 | Wire/contract | Pinned Solidity/Soroban local test environments | Golden bytes, exact event/error/state/auth/rollback and integer boundaries |
-| Database | Isolated PostgreSQL17 | Constraints, migration/replay, locking, role permissions and recovery |
+| Database | Isolated PostgreSQL 17 | Constraints, migration/replay, locking, role permissions and recovery |
 | Backend/API | Node/Nest with controlled read fixtures | Deterministic projections, API schemas/errors and coherent snapshot math |
 | Frontend | Browser/extension fakes then verified installed wallets | Exact intent decoding, signing invalidation, pending/reload and error UX |
 | Fixture preflight | Authorized pinned runtime | Wasm/source/ID/auth/resource/fee/budget and initialized state |
@@ -42,10 +42,10 @@ The following scenario IDs refine existing V0–V7 rather than replace their acc
 | T05 / V2.a U10 | Transfer3 receipts to second holder, self/delegated self-transfer, expired allowance | Exact balances and allowance changes, unchanged supply/backing; expired delegate fails | Token+Blend, receipt/auth deltas |
 | T06 / V2.a | Positive burn/burn_from, negative and authenticated zero | Positive disabled, negative invalid, zero no-op without burn event; owned claims preserved | Contract, exact errors/state |
 | T07 / V1.c | Archive consumed LOCK/Cancelled record and existing balance | Restore original state; no missing-key mint or replacement; replay still rejects | Restore-aware local+authorized runtime |
-| T08 / V3.c U03 | submit request2 with1e9 receipt raw | Correct receipt transfer to pool and collateral shares, no allowance assumption | Component+testnet, auth/positions |
-| T09 / V3.c U04 | request4 borrow4e8 TUSD raw with real fresh D05 pair | Upstream guards determine result; exact loan token and d-share delta | Testnet, positions/oracle/receipt |
+| T08 / V3.c U03 | submit request 2 with1e9 receipt raw | Correct receipt transfer to pool and collateral shares, no allowance assumption | Component+testnet, auth/positions |
+| T09 / V3.c U04 | request 4 borrow4e8 TUSD raw with real fresh D05 pair | Upstream guards determine result; exact loan token and d-share delta | Testnet, positions/oracle/receipt |
 | T10 / V3.b | Stale/None/wrong source quote during borrow or indebted withdrawal | Exact upstream price/guard rejection, no synthetic substitution | Component+testnet negative lane |
-| T11 / V3.c U05 | Repay request401000000 against zero-accrual400000000 debt | Gross request must be funded; actual400000000 net and excess refund; zero d shares | Pinned action math+runtime token deltas |
+| T11 / V3.c U05 | Repay request 401000000 against zero-accrual400000000 debt | Gross request must be funded; actual400000000 net and excess refund; zero d shares | Pinned action math+runtime token deltas |
 | T12 / V3.c U06 | Full collateral withdrawal after actual zero debt | Actual wallet receipt and remaining b shares verified; active auction/insufficient liquidity checked independently | Component+testnet |
 | T13 / V1/V3.c U07 | Redeem1e9 raw held receipt to signed EVM destination | Atomic burn+intent+RELEASE; exact1e20 raw payout once after approved final release | Contract+testnet, both chains |
 | T14 / V5.a | Redeem from a pool-held balance or another holder | Holder auth/balance guard rejects; no arbitrary pool burn or payout | Contract/security |
@@ -56,7 +56,7 @@ The following scenario IDs refine existing V0–V7 rather than replace their acc
 | T19 / V5.c U13/U14 | Original transport underfunded, capped same-intent top-up, depleted sponsor | Original nonce/body preserved; actual extra fee only; pending if cap/funds insufficient | Future gas-service proof |
 | T20 / V5.c U15 | Approved execute with matching body versus unapproved/edited payload | Only pinned current approval can execute; successful business nonce remains one-time | Contract+actual receipt |
 | T21 / V4.c | Active-state reserve queue, before/after one-week unlock | Apply cannot bypass timelock; maker/liquidation not prerequisite to healthy demo | Fixture, queue/unlock/status proof |
-| T22 / V4.c | 100 receipts,50 TUSD debt, approved factor change,40% auction and100% fill at age200 | Fresh genuine quote and exact current guards; maker assumes actual bid/lot shares | Testnet, auction/auth/token evidence |
+| T22 / V4.c | 100 receipts,50 TUSD debt, approved factor change,40% auction and100% fill at age 200 | Fresh genuine quote and exact current guards; maker assumes actual bid/lot shares | Testnet, auction/auth/token evidence |
 | T23 / V4.c AUD03 | Maker repays/withdraws/redeems, borrower clears actual residual debt and exits | Both independent holders' payouts reconcile, zero scenario debt/collateral/receipt/backing or explicit residual finding | Full technical E2E |
 | T24 / V2.d | Direct upstream receipt borrow and flash/atomic routes | No unintended lasting receipt debt or backing violation; source's zero-factor guard verified on real entry points | Required negative fixture validation |
 | T25 / V6.a | Duplicate pages and destination-before-source with missing actor/digest | Exact natural-key dedupe; partial nullable row only with known units; later source fills consistent facts | DB/backend replay |
@@ -70,7 +70,7 @@ The following scenario IDs refine existing V0–V7 rather than replace their acc
 | T33 / V6.a | API config/detail/list/position/health plus malformed IDs/cursors/method | Complete documented JSON, exact decimal/null schema,400/404/405/409/429/503 contracts | Route tests per endpoint |
 | T34 / V6.b | Wallet account/chain/manifest changes, edited signed XDR/call/fee, rejection | Invalidate draft before send; known rejection no business operation; unsigned reviewed intent matches final envelope | Browser/extension tests |
 | T35 / V6.b | Unknown send with hash or hashless result, reload/reconnect/multiple tabs | Durable original attempt; exact hash/history lookup; no blind replacement | Browser+chain watcher tests |
-| T36 / V6.c | publish same-frame raw legs at source1796676900 | Stored raw and normalized108087190389962/100032436835950, exact original frame and metadata | Adapter/source fixture |
+| T36 / V6.c | publish same-frame raw legs at source 1796676900 | Stored raw and normalized108087190389962/100032436835950, exact original frame and metadata | Adapter/source fixture |
 | T37 / V6.c | Wrong publisher/network/pair, expired configured source, mismatched times, decreasing source ledger, stale/future/overflow | No frame mutation; precise auth/frame/math failure; no clamp or synthetic fallback | Oracle negative tests |
 | T38 / V6.c | Large valid price move, pause→stale→resume→fresh publish, paused rotation | Valid movement accepted; old latest stays stale after resume; no replay resurrection or liveness deadlock | Oracle state/security |
 | T39 / V6.c | Lease loss, unknown signed envelope, new owner, repeated sends | Quarantine until known outcome/expiry, one in-flight identity, all send slots/fees counted | DB/publisher crash/concurrency |

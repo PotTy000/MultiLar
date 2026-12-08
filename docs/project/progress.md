@@ -2,11 +2,11 @@
 
 > Owner-directed pre-implementation sequence (2026-12-08 ICT): retain the completed architecture-level Technical Design Gate; next complete detailed System Design in order Database → Backend → Frontend, with explicit smart-contract, messaging and external protocol interface dependencies reconciled at every step. Then produce and review the indexed Technical Decision Document (TDD) package as the implementation baseline, following the supplied TOSBI TDD repository's documentation style, not its product-specific rules. No GitHub issues or issue-based task board. Use repository Markdown and existing checkpoint/decision records. Implementation requires completed TDD acceptance and a separate explicit execution request; no code, migration execution, build, simulation, deployment or transaction in these preparatory stages. See [handoff workflow](pre-implementation-workflow.md).
 
-## Current checkpoint — exact interfaces complete; database revision in progress (2026-12-08 ICT)
+## Current checkpoint — database complete; backend/API/oracle revision in progress (2026-12-08 ICT)
 
-Baseline `816fe835010fdc9437600149b757f6ba7ea021e2`. TDD-R01 recorded 16 initial gaps. TDD-R02 revised architecture into bounded Mermaid views with planned code locations and exact operations, and specified constructors, public/internal entry points, types, storage, errors, events, validation and replay rules. The approved collateral control document links the detailed interface refinements. Pinned SDK 25.3.1 source clarified the plain-Address/MuxedAddress compatibility boundary; no new custody permission.
+TDD-R01–R03 complete. [Database](../tdd/database.md) now specifies each relation, exact bounded types and constraints, access operations, writer/reader/retention, event/checkpoint identities, isolated outbox/send reservations and replay-safe projection locking. Fixed the design ambiguity around whole-transaction fees shared by multiple operations and the SQL CHECK behavior for invalid overlay arrays. Exact bridge interfaces/architecture and approved control-plane refinements are persisted.
 
-Registry: R01/R02 DONE, R03 IN_PROGRESS, R06 READY, R04/R05/R07/R08 waiting. Next finish database schema/access contracts, backend/API/oracle and frontend; proceed with independent deployment/testing design. Official sources and connector read results are design evidence only; no runtime simulation/implementation.
+Next TDD-R04: complete per-endpoint examples and validation, strict API types/field provenance, backend dependency signatures and position math, oracle constructor/history/readback/error/state and failure contracts. R06 remains independently READY. Runtime remains deferred under D06. TDD acceptance pending.
 
 ## Historical checkpoint — TDD Acceptance Gate PASS (2026-12-08 ICT)
 

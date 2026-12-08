@@ -62,23 +62,76 @@ DeploymentPlan {
   schema:"1", designRevision:GitCommit,
   targets:{evm:{chain_id:U64,anchor_height:U64,anchor_hash:H32},
     stellar:{network_id:H32,passphrase:string,anchor_height:U32,anchor_hash:H32}},
-  sourceFeeds:OracleConfig source fields plus pinned code hashes/expiry,
+  sourceFeeds:SourceFeeds,
   roles:{role_name:{chain:evm|stellar,address:Address|SymbolicRole}},
   assets:{asset_name:{address:Address|SymbolicContract,decimals:U32,
     raw_cap:U256,issuer:Address|null,code:string|null}},
   artifacts:{artifact_name:{source_revision:string,wasm_sha256:H32|SymbolicHash,
     abi_sha256:H32|SymbolicHash,expected_deployer:Address|SymbolicRole,
     salt:H32|null,constructor:TypedArguments}},
-  bindings:{gateway_aliases,expected_route,expected_config,
-    reserve_configs:ReserveConfig[],oracle_limits,stage_dependencies},
+  bindings:{gateway_aliases:{source_alias:string,stellar_alias:string},
+    expected_route:RouteBindings,expected_config:ControllerConfigBindings,
+    reserve_configs:ReserveConfig[],oracle_limits:OracleLimits,
+    stage_dependencies:[{stage:string,requires:string[]}]},
   fees:{role_name:{stage_name:FeeBudget}},validation:{required_cases:string[]}
 }
-ManifestAttachment {
-  schema:"1",plan_digest:H32,domain:H32,
-  roles:ResolvedRoles,assets:ResolvedAssets,contracts:ResolvedContracts,
-  code_hashes:ResolvedHashes,abi_digests:ResolvedHashes,
-  chain_anchors:VerifiedAnchors,reserve_map:ResolvedReserves
+SourceFeeds {
+  network_id:H32,bond_feed:Address,bond_asset:Address,bond_quote_asset:Address,
+  usd_feed:Address,usd_asset:"USDC",base:"USD",decimals:"14",resolution:"300",
+  expiry:U64,bond_code_hash:H32|SymbolicHash,usd_code_hash:H32|SymbolicHash
 }
+OracleLimits = {decimals:"14",resolution:"300",max_age:"600",
+  history_records:"12",history_seconds:"3600",max_sends_per_hour:"12"}
+RouteBindings = {
+  source_token:Address|SymbolicContract,vault:Address|SymbolicContract,
+  controller:Address|SymbolicContract,receipt:Address|SymbolicContract,
+  evm_gateway:Address,evm_gas_service:Address,
+  stellar_gateway:Address,stellar_gas_service:Address,xlm_sac:Address
+}
+ControllerConfigBindings = {
+  scale:"100000000000",max_units:"1000000000000",wire_version:"1",
+  wire_config_digest:H32|SymbolicHash
+}
+PublicContracts = {
+  vault:EvmAddress,source_token:EvmAddress,evm_gateway:EvmAddress,
+  evm_gas_service:EvmAddress,controller:StellarContract,receipt:StellarContract,
+  stellar_gateway:StellarContract,stellar_gas_service:StellarContract,
+  xlm_sac:StellarContract,pool:StellarContract,oracle:StellarContract,tusd:StellarContract
+}
+FixtureContracts = {
+  bootstrap:StellarContract,comet_factory:StellarContract,comet_pool:StellarContract,
+  emitter:StellarContract,blend_factory:StellarContract,backstop:StellarContract,
+  tblnd:StellarContract
+}
+ResolvedRoles = {
+  bridge_setup_stellar:StellarAccount,bridge_deployer_evm:EvmAddress,
+  setup:StellarAccount,issuer_blnd:StellarAccount,issuer_usd:StellarAccount,
+  comet_controller:StellarAccount,backstop_lp:StellarAccount,pool_admin:StellarAccount,
+  lender:StellarAccount,borrower:StellarAccount,maker:StellarAccount,
+  oracle_publisher:StellarAccount,oracle_guardian:StellarAccount,
+  recovery_sponsor_stellar:StellarAccount,recovery_sponsor_evm:EvmAddress,
+  keeper:StellarAccount|null
+}
+ResolvedReserves = [{index:U32,asset:StellarContract,decimals:"7",
+  initial_config:ReserveConfig,liquidation_c_factor:U32|null}]
+ManifestAttachment {
+  schema:"1",env:string,design_revision:GitCommit,plan_digest:H32,domain:H32,
+  evm_chain_id:"11155111",stellar_passphrase:string,
+  evm_anchor:{height:U64,hash:H32},stellar_anchor:{height:U32,hash:H32},
+  aliases:{source_alias:string,stellar_alias:string},
+  roles:ResolvedRoles,contracts:PublicContracts & FixtureContracts,
+  assets:{source:{address:EvmAddress,decimals:"18",raw_cap:U256},
+    receipt:{address:StellarContract,decimals:"7",raw_cap:"1000000000000"},
+    tusd:{address:StellarContract,decimals:"7",issuer:StellarAccount,code:"MLTUSD"},
+    tblnd:{address:StellarContract,decimals:"7",issuer:StellarAccount,code:"MLBLND"},
+    cpal:{address:StellarContract,decimals:"7"}},
+  code_hashes:{contract_name:H32},abi_digests:{contract_name:H32},
+  source_feeds:SourceFeedsResolved,oracle_limits:OracleLimits,
+  reserve_map:ResolvedReserves,wire_config_digest:H32,
+  fees:{role_name:{stage_name:FeeBudget}}
+}
+SourceFeedsResolved = SourceFeeds with concrete H32 code hashes
+
 StageRecord {
   plan_digest:H32,stage:string,attempt:U32,request_digest:H32,role:Address,
   fee_ceiling:U256,tx_hash:H32|null,outcome:prepared|unknown|failed|confirmed,
@@ -86,6 +139,8 @@ StageRecord {
   proof_refs:string[]
 }
 ```
+
+SymbolicRole/Contract/Hash are labelled unresolved plan references, never valid runtime identity values. The materialized attachment permits only concrete canonical types. contract_name is a key from PublicContracts or FixtureContracts and every configured contract requires code/ABI hash entries; role_name and stage_name come from the exact role/stage tables. ResolvedBindings in stage outputs is a subset of those named contract/role/hash fields with typed values, never arbitrary executable data. Public config selects exactly PublicContracts and its documented ABI subset. Observer deployment.manifest stores the materialized ManifestAttachment; env/domain/anchors/hash must equal the duplicated relational columns. Unknown or missing fields fail manifest validation. code_hashes are EVM Keccak-256 runtime-bytecode hashes or Soroban SHA-256 Wasm hashes according to the contract's bound chain. abi_digests are SHA-256 of exact versioned ABI JSON file bytes for EVM or exact exported contract-spec XDR bytes for Soroban; ship those artifacts with the digest and consume identical bytes. Source/feed metadata hashes retain their named algorithms. No artifact digest replaces wire identity.
 
 Hash RFC8785 canonical plan JSON excluding external signatures and runtime stage outputs. All chain quantities are decimal strings. Choose each upstream base salt independently before hashing; never derive salts from plan digest or shared deployment identifier. Immutable ManifestAttachment resolves actual addresses/hashes once and has its own SHA-256 excluding its digest/signatures. API/browser release pins expected attachment digest independently. Domain and READY fingerprint retain the exact binary formulas in smart-contract.md.
 

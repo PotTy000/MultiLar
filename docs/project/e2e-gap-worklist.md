@@ -1,5 +1,8 @@
 # E2E design gap resolution — active continuation inventory
 
+> Active continuation is TDD-R01–TDD-R08 below. The completed architecture gate and its original ledger retain their scope. Earlier stop-after-architecture-PASS instructions do not terminate the reopened TDD revision.
+
+
 > Technical Design Gate PASS at design level after AUD01–AUD06 and final consistency review (2026-12-08 ICT). Reviewed main 732b1597772f8a4a457a6b180ff185bff21e7173. No runtime evidence added; full implementation and technical E2E validation require separate authorization. D02 final product publication remains release-only; G14.b optional; B06 deferred. No unresolved design contradiction identified in the reviewed scope. G13.b/RD14.b and parent rollups reassessed; task counts unchanged.
 
 ## Current stage boundary
@@ -8,8 +11,25 @@ Design-only owner clarification: B06 runtime validation is deferred. The selecte
 2026-12-08 ICT. Reviewed design checkpoint 0a0806c986182f04d8e497fd324e30cfab4b7458. Technical Design Gate PASS in RESEARCH_AND_DESIGN_ONLY. B06 runtime validation deferred.
 [D05 public source and selected mock design](../design/e2e-credit-fixture.md#d05-observed-prices-and-selected-fixture--2026-12-08-ict), [auction](../design/e2e-credit-fixture.md#d05-auction-and-reserve-feasibility) and [writer operations](../design/e2e-operations.md#d05-isolated-oracle-relayer-operations) complete at design level. Earlier native Testnet and signed-provider checks remain historical evidence. B06 selected-fixture execution verification is deferred; RD12.b design specification is actionable. Release-only D02 and optional bonus substantiation remain independent.
 
+## TDD revision tasks
+
+Owner clarification, 2026-12-08 ICT. The following eight tasks extend this single registry. The earlier 59 architecture tasks retain their scoped statuses and evidence. TDD acceptance is pending revision; current ACTIVE task is TDD-R01. No prior TDD closure or architecture stop instruction cancels these new tasks.
+
+| ID | Scope | Status | Hard dependencies | Acceptance evidence / next action |
+|---|---|---|---|---|
+| TDD-R01 | TOSBI format/depth gap inventory | READY | Approved baseline | Read every current TDD file; map gaps to the [format/rubric](pre-implementation-workflow.md). Record concrete locations, required correction and affected flow, using a review section in the TDD. Retain valid content. |
+| TDD-R02 | Flows, architecture and exact interfaces | WAITING_DEPENDENCY | TDD-R01 | Readable component/call/lifecycle Mermaid, complete owned interface definitions and pinned upstream mappings. Trace healthy, liquidation/residual exit, cancellation and recovery; document assumptions and delegated rationale. |
+| TDD-R03 | Database design revision | WAITING_DEPENDENCY | TDD-R02 | Exact schema, typed records, writer/reader/retention, ERD, event mapping, transactions, replay, gap/reset and restoration. |
+| TDD-R04 | Backend, API and oracle design revision | WAITING_DEPENDENCY | TDD-R03 | Component algorithms and input/output/dependency contracts, complete per-route examples/errors, field provenance and isolated publisher rules with compatible producers/consumers. |
+| TDD-R05 | Frontend design revision | WAITING_DEPENDENCY | TDD-R04 | Routes/components/state and exact interface mapping, wallet/fee/auth review, lifecycle confirmation and failure/recovery UX. |
+| TDD-R06 | Deployment, testing and handoff revision | WAITING_DEPENDENCY | TDD-R02 | Ordered setup with roles/config/limits and future evidence; concrete scenario-to-interface matrix, expected outcomes and implementation package references. |
+| TDD-R07 | Cross-component consistency review and fixes | WAITING_DEPENDENCY | TDD-R03, TDD-R04, TDD-R05, TDD-R06 | Trace every required flow end to end, producer/consumer types/auth/units/errors/events, format checklist and finding dispositions. Resolve all critical design gaps. |
+| TDD-R08 | Revised TDD acceptance assessment | WAITING_DEPENDENCY | TDD-R07 | Assess [acceptance rubric](pre-implementation-workflow.md#acceptance-rubric-and-evidence) on immutable reviewed content; record pass/fail with reasons, remaining runtime obligations, commit/readback and exact next checkpoint. |
+
+Revision ledger at bootstrap: 1 READY (TDD-R01), 7 WAITING_DEPENDENCY, 0 IN_PROGRESS/DONE/BLOCKED_OWNER/BLOCKED_EXTERNAL/DEFERRED_VALIDATION. Update this ledger from the live task table during execution. Architecture ledger remains 57 DONE, 1 DEFERRED_VALIDATION (G14.b), 1 BLOCKED_OWNER (RD13.b/D02 release-only); total registry 67 tasks. D02, G14.b and B06 runtime obligations are outside the revision design acceptance. Promote hard-dependent tasks automatically and continue independent ready work; the revision ledger is not a second registry.
+
 ## Canonical task status registry
-This file is the sole authoritative task-status register for both RD and G IDs. The verification document retains historical evidence and acceptance criteria, not competing live statuses. Progress is a resume pointer; blockers describe constraints, not task completion. READY means at least one feasible independent subset; DONE means only the stated scope is complete. Update this registry first, then linked evidence and the single progress checkpoint.
+This file is the sole authoritative task-status register for RD, G and TDD-R IDs. The verification document retains historical evidence and acceptance criteria, not competing live statuses. Progress is a resume pointer; blockers describe constraints, not task completion. READY means at least one feasible independent subset; DONE means only the stated scope is complete. Update this registry first, then linked evidence and the single progress checkpoint.
 
 | ID | Scope | Status | Evidence / next action |
 |---|---|---|---|
@@ -100,4 +120,4 @@ G01–G14 are delegated engineering tasks within approved ADRs. Do not request A
 
 ## Closure and termination
 For every task record precise source links/commit, alternatives, decision or conditional result, changed design sections, compatibility impact, acceptance cases and evidence level. Merely listing questions, proposing a future test or creating a file is not closure. Mark DONE only when required design deliverable exists and reviewed. For blocked tasks name the exact missing input, attempted authorized research/checks, reason alternatives cannot proceed, dependent subtasks and remaining independent work. Runtime verification is deferred with explicit rationale and acceptance test; unresolved design incompatibilities remain open.
-Follow the sole [controller dispatch and termination algorithm](autonomous-rd.md#dispatch-anti-loop-and-termination-algorithm). Before returning a terminal result, rescan RD01–RD14 AND G01–G14, including all child tasks, risk register, blockers, acceptance matrix and newly found gaps. Persist a termination ledger with counts and IDs of READY/IN_PROGRESS/WAITING_DEPENDENCY/BLOCKED_OWNER/BLOCKED_EXTERNAL/DEFERRED_VALIDATION/DONE, reason and evidence for each remaining blocked task, and actual runtime limit if applicable. If any feasible task remains, continue in the same run. A successful commit, completed baseline blueprint, RD11 or B06 alone is not a stop condition. Never claim a limit that was not encountered. No additional product implementation, deployment, signing or publication is authorized.
+Follow the sole [controller dispatch and termination algorithm](autonomous-rd.md#dispatch-anti-loop-and-termination-algorithm). Before returning a terminal result, rescan RD01–RD14, G01–G14 and TDD-R01–TDD-R08, including all child tasks, risk register, blockers, acceptance matrix and newly found gaps. Persist a termination ledger with counts and IDs of READY/IN_PROGRESS/WAITING_DEPENDENCY/BLOCKED_OWNER/BLOCKED_EXTERNAL/DEFERRED_VALIDATION/DONE, reason and evidence for each remaining blocked task, and actual runtime limit if applicable. If any feasible task remains, continue in the same run. A successful commit, completed baseline blueprint, RD11 or B06 alone is not a stop condition. Never claim a limit that was not encountered. No additional product implementation, deployment, signing or publication is authorized.

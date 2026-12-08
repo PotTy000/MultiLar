@@ -2,13 +2,11 @@
 
 > Owner-directed pre-implementation sequence (2026-12-08 ICT): retain the completed architecture-level Technical Design Gate; next complete detailed System Design in order Database → Backend → Frontend, with explicit smart-contract, messaging and external protocol interface dependencies reconciled at every step. Then produce and review the indexed Technical Decision Document (TDD) package as the implementation baseline, following the supplied TOSBI TDD repository's documentation style, not its product-specific rules. No GitHub issues or issue-based task board. Use repository Markdown and existing checkpoint/decision records. Implementation requires completed TDD acceptance and a separate explicit execution request; no code, migration execution, build, simulation, deployment or transaction in these preparatory stages. See [handoff workflow](pre-implementation-workflow.md).
 
-## Current checkpoint — TDD-R01 complete; TDD-R02 in progress (2026-12-08 ICT)
+## Current checkpoint — exact interfaces complete; database revision in progress (2026-12-08 ICT)
 
-Baseline `816fe835010fdc9437600149b757f6ba7ea021e2`. Inspected all twelve TDD documents and preserved approved architecture/decisions. [Revision inventory](../tdd/decisions-and-risks.md#revision-findings-inventory--tdd-r01) records 16 concrete format/technical findings, including 8 critical interface/data gaps. Registry is authoritative: R01 DONE, R02 IN_PROGRESS, R03–R08 waiting on their stated dependencies.
+Baseline `816fe835010fdc9437600149b757f6ba7ea021e2`. TDD-R01 recorded 16 initial gaps. TDD-R02 revised architecture into bounded Mermaid views with planned code locations and exact operations, and specified constructors, public/internal entry points, types, storage, errors, events, validation and replay rules. The approved collateral control document links the detailed interface refinements. Pinned SDK 25.3.1 source clarified the plain-Address/MuxedAddress compatibility boundary; no new custody permission.
 
-Stellar Raven executed official getEvents/getTransaction/state archival documentation reads. Context7 retrieved PostgreSQL 17 docs, with current-doc fallback for NestJS 11 and Next.js 16.5.1; pinned official sources are being used for exact compatibility. Source-reviewed Axelar executable/gas, Blend contract/health and SEP-40/41. No runtime calls or simulations.
-
-Next: finish exact owned interfaces and readable architecture sequences under TDD-R02, then schema → backend/API/oracle → frontend and independent deployment/testing design, review and acceptance. D06 design only. No product implementation authorized.
+Registry: R01/R02 DONE, R03 IN_PROGRESS, R06 READY, R04/R05/R07/R08 waiting. Next finish database schema/access contracts, backend/API/oracle and frontend; proceed with independent deployment/testing design. Official sources and connector read results are design evidence only; no runtime simulation/implementation.
 
 ## Historical checkpoint — TDD Acceptance Gate PASS (2026-12-08 ICT)
 

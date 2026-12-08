@@ -1,268 +1,286 @@
-# Architecture and lifecycles
+# Architecture
 
-[Approved E2E architecture](../design/e2e-architecture.md) and [post-audit review](../design/e2e-verification.md#post-audit-final-design-gate-review--2026-12-08-ict) establish the trust boundaries. This document maps them to detailed app components.
+MultiLar keeps backing custody in the Sepolia vault and transferable receipt rights on Stellar Testnet. The controller alone converts authenticated bridge messages into minting or holder-authorized redemption. Users interact directly with the unmodified Blend fixture for credit. The observer and API provide evidence and read models. The isolated D05 publisher provides trusted Testnet prices for valueless mocks.
 
-| Actor or component | Direct calls and effects |
-|---|---|
-| Sepolia depositor | Authorizes exact TEST-USTRY approval and vault lock; alone requests cancellation when eligible. Axelar transports the immutable payload to authenticated Stellar controller. |
-| Bound Stellar controller and receipt | Accept authenticated untouched LOCK/CANCEL, commit terminal state and mint if LOCK wins. Ordinary receipt transfer changes holder. Redeem burns wallet-held receipt with holder auth and sends Stellar→EVM RELEASE. |
-| Bound Sepolia vault | READY permits new locks. Only authenticated RELEASE or ACK with exact state and peers debits backing. Release uses redeem destination; refund uses original lock depositor. |
-| Borrower, lender and Blend | Wallet submits direct request vector to unmodified pool, which owns supply, borrower debt, rates, health, reserve policy and liquidation. Comet/backstop protect the selected test fixture per upstream logic. |
-| Oracle publisher | Reads Mainnet Reflector and publishes a coherent pair to isolated Testnet SEP-40 adapter under D05/D09. Blend reads that adapter. Guardian can pause/rotate in scope. |
-| Observer, PostgreSQL, Nest HTTP | Chain evidence → read-only observer → durable evidence/projection → public read API. No authority for balances, loan actions, mint, burn, release or signing. |
-| Next.js and user wallets | API state is advisory. Browser checks pinned manifest and live state, prepares exact unsigned input, wallet authorizes. Observer independently confirms later. |
+This document describes the proposed product. Existing Phase 0/prototype evidence retains its original scope. Planned paths below are implementation locations, not claims that code exists.
 
-Healthy V3.c: bind verified C0–C3 and F0–F6. Lock 100 mock TEST-USTRY, mint 1,000,000,000 raw mlUSTRY, supply to Blend, borrow 400,000,000 raw TUSD, repay actual liability, withdraw the resulting receipt, redeem from wallet and verify finalized exact EVM release. Confirm valid D05 prices only where protocol action requires them. Collateral and debt never share a unit. Unchanged existing dependencies/isolated fixture and no partner/listing assumption.
+## Components
 
-V4.c standalone: after healthy exit, position with 100 receipts and 50 TUSD owes debt; follow the approved active-state reserve-change timelock and valid real-price frame. Unmodified Blend owns the unhealthy result and auction. Maker assumes scoped position shares, repays debt, withdraws receipt, redeems; original borrower exits actual residual debt/collateral in AUD03 after auction. Both payouts reconcile against finalized custody independently. This separate validation has its own maker allocation and timelock. See [exact fixture](../design/e2e-credit-fixture.md#selected-fixture-specification-rd12b) and [AUD03 residual exit](../design/e2e-credit-fixture.md#aud03--residual-borrower-exit-after-partial-liquidation).
+| Component | Where | Role |
+|---|---|---|
+| TEST-USTRY | Planned product/evm mock source contract | Fixed 18-decimal valueless token; exact quantity backing |
+| CollateralVault | Existing prototype product/evm/src/CollateralVault.sol, revised ABI planned | Hold backing, immutable route, READY gate, lock/cancel, approved release/refund |
+| Controller | Planned product/stellar/controller | One-shot bind, approve exact inbound peer/message, retain Minted/Cancelled, burn for redeem, send READY/ACK/RELEASE |
+| Receipt | Planned product/stellar/receipt | 7-decimal mlUSTRY balances/allowances/supply and restricted controller mint/redeem burn |
+| Axelar Gateway/Gas Service | External pinned services on both target networks | Message approval/transport and native fee deposits; independent business replay remains in MultiLar |
+| Blend v2 | External unmodified pinned contract in isolated fixture | Supply/credit, rates, collateral/liability factors, positions, auctions |
+| Comet/backstop/emitter/factories | Unmodified pinned fixture dependencies | Upstream deployment, backstop capital and activation; no MultiLar custody authority |
+| TUSD/TBLND/CPAL | Valueless fixture assets | Debt unit, backstop inputs and LP accounting, with distinct issuers/roles |
+| Reflector sources | Stellar Mainnet read-only references | Public USTRY/USDC and USDC/USD observations under exact configured identities |
+| SEP-40 adapter | Planned product/stellar/oracle | Authorized D05 atomic pair publication, original timestamps, 600s validity; guardian pause/rotation |
+| Oracle publisher | Planned apps/oracle-publisher | Mainnet reads and Testnet-only signed publication under durable fenced outbox |
+| Observer | Planned apps/observer | Read finalized/closed-ledger evidence, ingest/checkpoint/project/reconcile |
+| HTTP read API | Planned apps/api | Config, operations, positions and health GET routes; DB SELECT and bounded read-only RPC |
+| Observer / publisher databases | PostgreSQL, separate databases and roles | Evidence/projections versus isolated publication bookkeeping |
+| Browser | Planned apps/web, Next.js | Read UI, exact unsigned builders, wallet review/sign/confirmation and recovery |
+| Shared codecs | Planned packages/protocol | Pure wire, schema and integer serialization definitions, without keys/RPC sender |
+| Operators | Separately authorized wallet/CLI | Setup, guardian, keeper, maker, TTL and bounded recovery roles |
 
-Recovery: prove actual finalized original intent, classify gap/outage/fees/auth separately, restore if applicable, offer a valid user-authorized same-intent action. CANCEL after threshold is permission to request destination cancellation. ACK attests terminal never-minted state; only final EVM refund completes return. Independent operators may sponsor an exact bounded transport cost. Neither database nor timeout is evidence of payout.
+## Who calls whom
 
-Source token 18 decimals, receipts and TUSD 7, price pair 14, native fees test Wei/stroops. Bridge domain and immutable route bind original operation identity. Supply and backing satisfy L=S+M+R+Q at the causally aligned cut; pool shares and auction legs use upstream math, separate from custody. Prices enforce provenance and validity under D09, with no MultiLar lending thresholds.
-
-## Architecture diagrams
-
-These diagrams are normative illustrations of the existing design, not evidence of deployment. Arrows denote calls or evidence flow as labelled; a read arrow conveys no signing authority. Setup C0–C3 and F0–F6 are prerequisites to the healthy user journey.
-
-### Overall system architecture
+### Browser, evidence and custody
 
 ```mermaid
 flowchart TB
-  U["User / independent wallets"]
-  UI["Next.js browser"]
-  API["NestJS read API"]
-  OBS["NestJS observer"]
-  DB[("PostgreSQL observer DB")]
-  subgraph E["Ethereum Sepolia"]
-    V["Collateral vault"]
-    T["TEST-USTRY"]
-    EG["Axelar Gateway / Gas Service"]
-  end
-  AX["Axelar GMP transport"]
-  subgraph S["Stellar Testnet"]
-    SG["Axelar Gateway / Gas Service"]
-    C["Controller"]
-    R["mlUSTRY receipt"]
-    B["Unmodified Blend V2"]
-    K["Comet / Backstop"]
-    USD["TUSD"]
-    O["SEP-40 adapter"]
-  end
-  subgraph P["Isolated oracle writer"]
-    W["Publisher process + scoped key"]
-    OD[("Separate oracle DB")]
-  end
-  M["Stellar Mainnet Reflector"]
-  U --> UI
+  UI["Browser and user wallets"]
+  API["Read API"]
+  OBS["Observer"]
+  DB[("Observer PostgreSQL")]
+  V["Sepolia vault and source token"]
+  C["Stellar controller and receipt"]
+  B["Unmodified Blend fixture"]
   UI -->|"GET /v1"| API
-  UI -->|"wallet-authorized EVM call"| V
-  UI -->|"wallet-authorized Stellar call"| C
-  UI -->|"wallet-authorized loan call"| B
-  V -->|"lock / release / refund"| T
-  V <-->|"approved payload / outbound gas"| EG
-  EG <-->|"message transport"| AX
-  AX <-->|"message transport"| SG
-  SG <-->|"approved payload / outbound gas"| C
-  C -->|"mint / explicit redemption burn"| R
-  B -->|"hold / transfer collateral"| R
-  B -->|"loan / repayment"| USD
-  B --> K
-  B -->|"SEP-40 reads"| O
-  W -->|"read exact source frames"| M
-  W -->|"authorized publish on Testnet"| O
-  W --> OD
-  OBS -->|"read finalized evidence"| E
-  OBS -->|"read closed-ledger evidence"| S
-  OBS -->|"write observations / projection"| DB
-  API -->|"SELECT only"| DB
-  API -->|"bounded read-only views"| S
-  UI -->|"independent RPC preflight"| E
-  UI -->|"independent RPC preflight"| S
+  API -->|"SELECT"| DB
+  UI -->|"approve / lock / requestCancel"| V
+  UI -->|"redeem / send_cancel_ack"| C
+  UI -->|"submit"| B
+  B -->|"receipt transfer"| C
+  OBS -->|"finalized RPC reads"| V
+  OBS -->|"closed-ledger RPC reads"| C
+  OBS -->|"position reads"| B
+  OBS -->|"evidence and projection"| DB
+  API -->|"bounded position reads"| B
 ```
 
-### Who calls whom — authority boundaries
+The controller/receipt box contains two contracts. Blend transfers receipt through its token interface and cannot invoke privileged controller mint or release. Wallets also perform independent direct RPC preflight. RPC read responses never authorize asset movement.
+
+### Bridge message path
 
 ```mermaid
-flowchart LR
-  E["EVM signer"] -->|"approve"| T["TEST-USTRY"]
-  E -->|"lock / requestCancel"| V["Vault"]
-  S["Stellar holder signer"] -->|"redeem"| C["Controller"]
-  S -->|"transfer"| R["Receipt"]
-  L["Borrower / lender signer"] -->|"submit requests"| B["Blend pool"]
-  MK["Maker signer"] -->|"auction fill / repay / withdraw"| B
-  PA["PoolAdmin signer"] -->|"reserve policy / activation"| B
-  P["OraclePublisher signer"] -->|"publish"| O["SEP-40 adapter"]
-  G["OracleGuardian signer"] -->|"pause / rotate / reviewed resume"| O
-  F["Separate fee payer"] -->|"announce_ready / send_cancel_ack"| C
-  V <-->|"exact authenticated GMP"| C
-  C -->|"controller-only mint / redeem burn"| R
-  B -->|"token custody / transfer"| R
-  B -->|"lastprice / decimals"| O
-  A["Public API / observer"] -.->|"read-only"| V
-  A -.->|"read-only"| C
-  A -.->|"read-only"| B
-  A -.->|"read-only"| O
+flowchart TB
+  V["Vault"]
+  E["Sepolia Gateway and Gas Service"]
+  A["Axelar transport and approval"]
+  S["Stellar Gateway and Gas Service"]
+  C["Controller"]
+  V -->|"LOCK / CANCEL; exact native fee"| E
+  E --> A
+  A -->|"approved source peer and payload"| S
+  S -->|"execute"| C
+  C -->|"READY / ACK / RELEASE; exact gas"| S
+  S --> A
+  A -->|"approved controller peer and payload"| E
+  E -->|"execute"| V
 ```
 
-The vault/controller edge abbreviates the Axelar Gateway-mediated path in the overall diagram; it is never a direct cross-chain invocation. PoolAdmin and maker actions belong to the isolated fixture, not ordinary user privileges. Fee payment grants no custody rights.
+### Oracle boundary
 
-### Lock and mint lifecycle
+```mermaid
+flowchart TB
+  R["Mainnet Reflector"]
+  P["Isolated publisher"]
+  D[("Publisher PostgreSQL")]
+  O["Testnet SEP-40 adapter"]
+  B["Unmodified Blend"]
+  G["Separate oracle guardian"]
+  P -->|"read original source pair"| R
+  P -->|"fenced outbox"| D
+  P -->|"publish"| O
+  G -->|"pause / set_publisher / resume"| O
+  B -->|"decimals / lastprice"| O
+```
+
+Source and publication metadata, signing boundaries and authority are detailed in [oracle.md](oracle.md). Publisher and guardian have no collateral role.
+
+## Lifecycle
+
+Each sequence has at most five participants. Handoffs use the original immutable operation identity. The [worked operations](frontend.md#worked-user-operations) specify complete user inputs and outcomes; [contract operations](smart-contract.md#state-changing-operations) define validations and effects.
+
+### Bootstrap and activation
+
+C0 plan → C1 mock/controller/receipt → C2 vault/bind → C3 READY. F0–F4 upstream setup may progress independently after C0. F5/F6 depend on bound receipt and upstream setup. Healthy D1 depends on C3 and F6. Exact calls and postconditions are in [deployment.md](deployment.md#deploy-from-scratch).
+
+```mermaid
+sequenceDiagram
+  actor S as BridgeSetup
+  participant C as Controller
+  participant R as Receipt
+  participant A as Axelar
+  participant V as Vault
+  S->>C: bind(vault,source_token,receipt,stellar_alias,digest)
+  C->>R: controller() and decimals()
+  C->>C: Verify domain/fingerprint; consume setup
+  S->>C: announce_ready(payer,fee,cap,deadline)
+  C->>A: Atomic READY and gas
+  A->>V: Approved execute READY
+  V->>V: Match config; ready false to true
+```
+
+### Source lock
 
 ```mermaid
 sequenceDiagram
   actor U as Depositor
-  participant UI as Browser / EVM wallet
+  participant W as Browser and wallet
   participant T as TEST-USTRY
-  participant V as Sepolia vault
-  participant A as Axelar gateways / transport
-  participant C as Stellar controller
+  participant V as Vault
+  participant A as Axelar
+  U->>W: Select amount and Stellar beneficiary
+  W->>V: ready(), domainId(), route
+  W->>T: balanceOf and allowance
+  opt Allowance below exact source raw
+    W->>T: approve(vault,rawAmount)
+    W->>W: Verify successful approval receipt
+  end
+  W->>V: Signed lock(amount,kind,recipient,feeMaxWei,validUntil)
+  V->>T: transferFrom depositor
+  V->>A: Atomic LOCK and gas deposit
+  V-->>W: nonce and Locked, confirmed from final receipt
+```
+
+### Destination mint
+
+```mermaid
+sequenceDiagram
+  participant A as Stellar Axelar
+  participant C as Controller
   participant R as Receipt
   participant O as Observer
-  U->>UI: Confirm amount and Stellar beneficiary
-  UI->>V: Read verified READY / route
-  UI->>T: Read balance and allowance
-  opt Insufficient allowance
-    UI->>T: Wallet-authorized exact approve
-    T-->>UI: Verified approval receipt
+  participant D as Observer DB
+  A->>C: execute(source,original_message_id,peer,LOCK)
+  C->>A: Generated validate_message
+  alt Valid untouched nonce
+    C->>C: Persist Minted
+    C->>R: mint(holder,units)
+    C-->>O: Successful mint_v1 and payload evidence
+  else Cancelled, replay or invalid
+    C-->>A: Atomic rejection
   end
-  UI->>V: Signed lock with exact fee and deadline
-  V->>T: Transfer exact source raw amount
-  V->>A: Atomic outbound LOCK and gas
-  V-->>UI: Transaction hash / Locked
-  A->>C: Approved LOCK for exact peer and bytes
-  alt Nonce untouched and valid
-    C->>R: Controller-authorized mint
-    C-->>A: Atomic Minted / mint_v1
-  else Cancelled or already consumed or invalid
-    C-->>A: Reject without mint
-  end
-  O->>V: Read finalized lock evidence
-  O->>C: Read closed-ledger terminal evidence
-  Note over O: Correlate original payload and causal coverage; no signing
+  O->>D: Correlate final source and destination
 ```
 
-### Supply and borrow lifecycle (V3.c)
+Observer evidence is pulled through RPC. The event arrow identifies evidence consumption and is not a contract push to the observer. A holder's current receipt balance and transfer rights remain independent of source request status.
+
+### Supply and borrow — V3.c
 
 ```mermaid
 sequenceDiagram
-  actor U as Borrower
-  participant UI as Browser / Stellar wallet
-  participant API as Read API
+  actor U as Borrower wallet
   participant B as Blend
-  participant R as mlUSTRY
+  participant R as Receipt
   participant O as SEP-40 adapter
   participant T as TUSD
-  UI->>API: GET config / positions / health
-  API-->>UI: Advisory snapshot and coverage
-  UI->>B: Independent live preflight
-  U->>UI: Review exact 100 receipt collateral and 40 TUSD loan
-  UI->>B: Signed submit SupplyCollateral request 2
-  B->>R: Authorized transfer into pool
-  UI->>B: Fresh preflight and signed Borrow request 4
-  B->>O: decimals / lastprice for required assets
-  alt Upstream health and liquidity checks pass
-    B->>T: Transfer borrowed TUSD to borrower
-  else Upstream rejects
-    B-->>UI: Atomic failure; no MultiLar override
+  U->>B: Fresh preflight and signed submit request 2
+  B->>R: transfer borrower to pool
+  U->>B: Fresh preflight and signed submit request 4
+  B->>O: decimals and lastprice required assets
+  alt Upstream guards pass
+    B->>T: Transfer loan to borrower
+  else Invalid price, health, status or liquidity
+    B-->>U: Atomic upstream rejection
   end
-  Note over UI,B: Confirm successful metadata and actual position / token deltas
 ```
 
-### Repay, withdraw and redeem lifecycle (V3.c)
+Required healthy example is 100 mock units → 1,000,000,000 raw mlUSTRY collateral → 400,000,000 raw TUSD credit. Blend determines actual eligibility. No queued reserve change or funded maker is prerequisite to this healthy demo.
+
+### Repay and withdraw — V3.c
 
 ```mermaid
 sequenceDiagram
-  actor U as Borrower / holder
-  participant UI as Browser / Stellar wallet
+  actor U as Borrower wallet
   participant B as Blend
   participant T as TUSD
   participant R as Receipt
-  participant C as Controller
-  participant A as Axelar gateways / transport
-  participant V as Sepolia vault
-  participant E as TEST-USTRY
-  UI->>B: Read current liability and guards
-  U->>UI: Approve actual repayment and withdrawal
-  UI->>B: Signed repay request 5
+  U->>B: Read current liabilities/rates/auction
+  U->>B: Fresh preflight and signed submit request 5
   B->>T: Transfer actual repayment
-  UI->>B: Verify zero debt / auction state; signed withdraw collateral 3
-  B->>R: Return actual receipt units to wallet
-  UI->>R: Verify owned receipt balance
-  U->>UI: Confirm EVM beneficiary and exact fee
-  UI->>C: Holder-authorized redeem
-  C->>R: Atomic controlled burn
-  C->>A: Atomic RELEASE and gas
-  A->>V: Approved RELEASE
-  V->>E: Transfer exact raw backing to signed beneficiary
-  Note over C,V: Final release and matched origin required for reconciliation
+  U->>B: Confirm zero debt; signed submit request 3
+  B->>R: Transfer actual underlying receipt to holder
+  U->>R: Confirm wallet balance delta
 ```
 
-### Liquidation lifecycle (V4.c / AUD03, separate validation)
+Debt-free or repayment paths still require action-specific upstream guards, including auction state. API estimates never promise unrestricted withdrawal.
+
+### Holder redemption and source release
 
 ```mermaid
 sequenceDiagram
-  actor PA as Fixture PoolAdmin
-  actor K as Authorized auction operator
+  actor H as Receipt holder wallet
+  participant C as Controller
+  participant R as Receipt
+  participant A as Axelar
+  participant V as Vault
+  H->>C: redeem(holder,units,evm_recipient,fee,cap,deadline)
+  C->>R: burn_for_redeem with holder auth
+  C->>C: Store immutable redeem nonce and payload
+  C->>A: Atomic RELEASE and gas
+  A->>V: Approved execute RELEASE
+  V->>V: Consume nonce, exact source payout
+  Note over C,V: Match original burn and finalized Released before reconciliation
+```
+
+### Liquidation and two independent exits — V4.c / AUD03
+
+This separate technical-validation lane starts after healthy exit. The pool admin queues the approved c_factor change 6,000,000→4,500,000 in active state and respects the upstream one-week unlock. Current external prices remain genuine. Maker is independent and funded separately.
+
+```mermaid
+sequenceDiagram
+  actor P as PoolAdmin or permitted applier
   actor M as Maker
   actor U as Borrower
   participant B as Blend
-  participant O as SEP-40 adapter
-  participant C as Controller
-  participant A as Axelar
-  participant V as Vault
-  Note over U,B: Separate lane after V3.c; 100 receipts and 50 TUSD debt
-  PA->>B: Queue selected collateral factor change
-  Note over PA,B: Native one-week timelock; verify loan and unlock
-  K->>B: Apply committed reserve update after unlock
-  B->>O: Fresh genuine external price reads as required
-  K->>B: new_auction type 0, selected 40 percent
-  alt Valid unhealthy position and auction guards
-    M->>B: Fresh preflight; fill 100 percent of partial auction, repay, withdraw
-    B-->>M: Actual owned receipt and zero maker liability
-    M->>C: Redeem maker-owned units
-    C->>A: RELEASE
-    A->>V: Final maker payout
-    U->>B: Verify inactive auction; repay actual residual debt
-    U->>B: Withdraw actual residual receipt
-    U->>C: Redeem independently owned units
-    C->>A: RELEASE
-    A->>V: Final borrower payout
-    Note over B,V: Reconcile both exits, shares, debt and backing
-  else Guards, budget or timing fail
-    B-->>K: Pending / reject; no synthetic price or bypass
-  end
+  participant R as Receipt
+  P->>B: queue_set_reserve then set_reserve after unlock
+  P->>B: new_auction(0,borrower,[TUSD],[mlUSTRY],40)
+  M->>B: Preflight then fill current auction 100 percent
+  M->>B: Repay actual assumed debt and withdraw actual lot
+  B->>R: Transfer maker-owned receipt
+  U->>B: Verify auction ended; repay residual liability
+  U->>B: Withdraw actual residual collateral
+  B->>R: Transfer borrower-owned receipt
 ```
 
-The maker target age and allowed window, exact request vector and raw share/rounding acceptance remain defined in the fixture and testing documents; the diagram is not a substitute for those rules.
+Each holder independently follows the holder-redemption sequence with its own EVM beneficiary. Reference split at no accrual is 240161830 raw maker receipt and 759838170 raw borrower receipt. Actual shares/rates/rounding and source releases determine outcome. [Exact auction and residual-exit design](../design/e2e-credit-fixture.md#aud03--residual-borrower-exit-after-partial-liquidation).
 
-### Cancellation and same-intent recovery
+### Cancellation race and ACK
 
 ```mermaid
 sequenceDiagram
   actor U as Original depositor
-  actor P as Independent ACK payer
   participant V as Vault
   participant A as Axelar
   participant C as Controller
-  participant R as Receipt
-  Note over U,V: Final LOCK exists; wait at least 3600 source seconds
-  U->>V: Signed requestCancel with bounded fee
-  V->>A: CANCEL with original nonce, units, digest
-  A->>C: Approved CANCEL competes with original LOCK
-  alt LOCK wins
-    C->>R: Mint once (original LOCK)
-    C-->>A: CANCEL rejected; no refund ACK
-    Note over U,R: Actual holder can use ordinary redemption
-  else CANCEL wins
-    C->>C: Persist terminal Cancelled tombstone
-    Note over C: Later LOCK must fail
-    P->>C: send_cancel_ack with own exact fee
-    C->>A: Atomic ACK from immutable tombstone
-    A->>V: Approved matching ACK
+  actor P as Separate ACK fee payer
+  U->>V: requestCancel after createdAt plus 3600s
+  V->>A: Original nonce, units and LOCK digest
+  A->>C: Approved CANCEL races with LOCK
+  alt Minted first
+    C-->>A: Reject CANCEL
+    Note over U,C: Current holder retains ordinary redemption path
+  else Cancelled first
+    C->>C: Persist terminal Cancelled
+    P->>C: send_cancel_ack(original_nonce,payer,fee,cap,deadline)
+    C->>A: ACK from stored tombstone
+    A->>V: Approved ACK
     V->>V: Refund original depositor once
   end
-  Note over V,C: Delay / outage / fee shortage: recover original intent only
-  Note over V,C: No timeout payout; unknown outcome requires evidence before retry
 ```
 
+A message delay, unknown outcome, fee shortfall, archive restore or stale observer produces diagnostic state. Recovery proves the original payload and current terminal facts before an authorized exact top-up or execution. No alternate payout or replacement nonce is inferred.
 
+## Units and encoding
+
+| Value | Representation | Conversion and ownership |
+|---|---|---|
+| TEST-USTRY | u256, 18 decimals | raw source = raw receipt×10^11 |
+| mlUSTRY / TUSD | positive i128 on token API, 7 decimals | Wallet underlying differs from Blend b/d position shares |
+| Wire quantity / nonce | u64 | Quantity ≤10^12, positive nonce, big-endian |
+| Oracle | positive checked i128, 14 decimals | Original 300s timestamps, max age 600s |
+| EVM fee / Stellar fee | Wei / stroops | Native fees and Axelar deposits separated from collateral |
+| HTTP integers | Canonical decimal strings | Decode with BigInt/checked arbitrary integers, never Number for money |
+| H32 / address | Lowercase 64 hex without prefix for JSON hash; 0x EVM address; canonical G/C StrKey | CRC/network/manifest checks before preparation |
+| Time | Unix seconds on chain, RFC3339 UTC in API | Preserve original source frame and chain close time |
+
+Bridge ID is domain:kind:nonce. Transaction hash, message ID, business digest, event identity, plan digest and READY fingerprint each have distinct meanings defined in [smart-contract.md](smart-contract.md#wire-and-identity).
+
+At causally aligned chain cuts, L=S+M+R+Q in receipt raw units. L is accounted source backing/SCALE; S is receipt total supply; M is source-locked but untouched on destination; R is burned and awaiting source release; Q is terminal cancelled and awaiting refund. Mint moves M→S; redeem moves S→R; release reduces R/L; cancellation moves M→Q; refund reduces Q/L. Donations, token transfers and Blend position transfers never increase L or S. [Reconciliation](backend.md#reconciliation-and-accounting) records unavailable cuts without asset compensation.

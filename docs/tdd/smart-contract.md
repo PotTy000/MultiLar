@@ -225,8 +225,34 @@ The following Soroban ContractError u32 codes are the exact proposed product err
 | 23 | InvalidFrame | Source time, frame, precision/identity validation |
 | 24 | NonMonotonicFrame | Duplicate/older time or decreasing source ledger |
 | 25 | NotPaused | Publisher rotation while live |
+| 26 | StageAlreadyComplete | Repeated fixed bootstrap stage |
+| 27 | StagePrerequisite | Missing prerequisite for bootstrap emitter |
+| 28 | UnexpectedAddress | Created child differs from fixed predicted address |
 
 EVM custom errors have these exact proposed signatures: InvalidConfiguration(), InvalidAmount(), MissingGasPayment(), InexactTransfer(), UnexpectedSource(), ReleaseAlreadyProcessed(uint64), InvalidReleaseRecipient(), InvalidStellarRecipient(), NotReady(), ReadyAlreadyProcessed(), FeeExceeded(), Expired(), NonceExhausted(), LockNotFound(uint64), Unauthorized(), CancelTooEarly(uint64), CancelAlreadyRequested(uint64), RefundAlreadyProcessed(uint64), DigestMismatch(), InvalidWire(). Existing seven prototype error signatures retain their meaning. Token allowance/balance and gateway failures propagate their pinned upstream errors. Reentrancy rejection preserves full rollback. For all decoders reject unknown kind/version/domain and trailing bytes before any asset effect.
+
+## Fixture bootstrap interface
+
+The fixture-only bootstrap is a proposed immutable Setup-authorized helper for the two unguarded upstream initializers. It has no arbitrary dispatcher, token-transfer, bridge or pool-policy authority.
+
+| Function | Returns | Auth | Effect | Errors |
+|---|---|---|---|---|
+| __constructor(plan:BootstrapPlan) | () | deployment transaction | Bind exact setup, hashes, salts and predicted local dependencies | InvalidConfiguration |
+| deploy_comet_factory() | Address | plan.setup | Atomic deploy pinned factory + init(comet_pool_hash), verify predicted address, consume stage1 | StageAlreadyComplete, UnexpectedAddress, upstream init failure |
+| deploy_emitter() | Address | plan.setup | After stage1 and configured CPAL presence, atomic deploy pinned emitter + initialize(blnd,backstop,cpal), consume stage3 | StageAlreadyComplete, StagePrerequisite, UnexpectedAddress, upstream init failure |
+| plan() | BootstrapPlan | none | Immutable public plan |
+| comet_factory(), emitter() | Option<Address> each | none | Confirmed local stage result |
+
+```text
+BootstrapPlan = {
+  setup:Address,comet_factory_hash:BytesN<32>,comet_pool_hash:BytesN<32>,
+  emitter_hash:BytesN<32>,comet_factory_salt:BytesN<32>,emitter_salt:BytesN<32>,
+  expected_comet_factory:Address,expected_emitter:Address,
+  blnd:Address,backstop:Address,cpal:Address
+}
+```
+
+All addresses are predicted from exact plan/network/factory salt rules before construction; expected backstop may be a forward reference. deploy_emitter requires committed stage1 and the configured CPAL token reporting decimals7 and total_supply=1000000000 before initialization; the operator additionally verifies factory registration and pinned bytes in F2. Each helper uses fixed configured arguments and compares actual created address. Deploy+init+result marker+stage_v1 event share one transaction. A failing nested call leaves no committed child or marker. Storage is durable instance plan plus completed stage/address values. stage_v1 topics=[symbol,stage:u32] data=Address, where stage is1 or3. Repeated completed stage rejects StageAlreadyComplete. Actual call/auth/resource traces remain IV-B06 validation.
 
 ## Wire and identity
 

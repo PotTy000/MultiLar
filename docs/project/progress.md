@@ -2,11 +2,13 @@
 
 > Owner-directed pre-implementation sequence (2026-12-08 ICT): retain the completed architecture-level Technical Design Gate; next complete detailed System Design in order Database → Backend → Frontend, with explicit smart-contract, messaging and external protocol interface dependencies reconciled at every step. Then produce and review the indexed Technical Decision Document (TDD) package as the implementation baseline, following the supplied TOSBI TDD repository's documentation style, not its product-specific rules. No GitHub issues or issue-based task board. Use repository Markdown and existing checkpoint/decision records. Implementation requires completed TDD acceptance and a separate explicit execution request; no code, migration execution, build, simulation, deployment or transaction in these preparatory stages. See [handoff workflow](pre-implementation-workflow.md).
 
-## Current checkpoint — frontend complete; deployment/testing revision in progress (2026-12-08 ICT)
+## Current checkpoint — detailed design complete; consistency review in progress (2026-12-08 ICT)
 
-TDD-R01–R05 complete. Frontend now specifies screen fields, per-action direct interfaces and fresh evidence, G-account wallet return shapes from pinned source, draft/submitted/hashless-unknown persistence, signed-envelope verification and 15 worked user/fixture/recovery examples. Pinned Blend repayment source confirms full gross transfer/refund behavior, now called out for funding checks. Required flows retain approved custody and loan-policy boundaries.
+TDD-R01–R06 complete. Deployment now specifies exact planned roles, manifest/journal types, environment boundaries, six retained upstream Wasm hashes, ordered C/F stages and ReserveConfig values, fee attribution/caps and unknown-stage recovery. Testing has 44 concrete scenarios and IV-B06 role/timing/failure consequences. Implementation plan maps I0–I8 to accepted spec inputs and observable completion.
 
-Next TDD-R06: complete exact configuration/roles and ordered setup/recovery, scenario matrix with concrete expected results, and implementation handoff. Then R07 independent consistency review and corrections, R08 acceptance against immutable revision. No runtime evidence added; TDD acceptance pending.
+Review exposed an owned fixture-bootstrap interface gap, now resolved in smart-contract.md with immutable plan, two fixed deploy/init entry points, result views, errors and atomic rollback. Healthy V3.c remains independent of maker funding and the V4.c one-week timelock.
+
+Next TDD-R07: challenge producer/consumer definitions and every required flow, fix schema/API/diagram mismatches, update full finding dispositions and format checklist. R08 waits on that review. TDD acceptance pending; no runtime activity added.
 
 ## Historical checkpoint — TDD Acceptance Gate PASS (2026-12-08 ICT)
 

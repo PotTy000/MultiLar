@@ -1,5 +1,10 @@
 # MultiLar Technical Design Document
 
+## Current revision status — revision pending
+
+Owner feedback reopened TDD format, depth and compatibility review on 2026-12-08 ICT. The earlier v1.0 acceptance and diagram supplement below describe prior work. Current TDD acceptance is pending; resume [TDD-R01–TDD-R08](../project/e2e-gap-worklist.md#tdd-revision-tasks) under the [TOSBI-style format and acceptance specification](../project/pre-implementation-workflow.md). The approved architecture and product decisions remain inputs. This status update configures the revision; substantive document revisions are still pending. [Progress](../project/progress.md) supplies the current resume point.
+
+
 Revision 1.0 · 2026-12-08 ICT · Design baseline `95124f788532f28efc2807e2f9c51b2d26f139bd`. See [current checkpoint](../project/progress.md) for the immutable reviewed package commit and gate status. This document set specifies the D06 design boundary. Runtime validation and implementation require separate execution authority.
 
 | Document | Integration authority |
@@ -24,6 +29,8 @@ Domain = immutable 32-byte bridge identity. Operation = domain/kind/business non
 
 ## Static cross-component acceptance
 
+Historical v1.0 review. These rows must be reassessed under the active revision rubric before new acceptance.
+
 | Criterion | Review evidence and disposition |
 |---|---|
 | SD1 complete | Manifest and event identity from canonical ABI mapped to required PostgreSQL types, compound domain keys, exact integer validations and replay-safe evidence/work transactions. Partial records preserve missing values without lifting custody. |
@@ -34,7 +41,7 @@ Domain = immutable 32-byte bridge identity. Operation = domain/kind/business non
 | Deploy/test/risk trace | C0–C3, F0–F6, D1, V0–V7 and IV-B06 link to pinned design sources, owner/role gates and concrete future evidence. V3.c is the required healthy demo, V4.c/AUD03 and failure/recovery are full technical E2E. D02/G14.b remain separate. |
 | Source and review | Reviewed against current approved architecture, pinned upstream ABI and official version/support documents. Context7 version availability and remaining runtime evidence are identified in deployment/testing. Relevant paths and anchors are checked at package review. |
 
-Static acceptance covers the design. Passing acceptance authorizes no migrations, implementations, builds, simulations, live deployments, transactions or publication. An explicit owner implementation request resumes I0.
+Static acceptance covers the design. Passing acceptance authorizes no migrations, implementations, builds, simulations, live deployments, transactions or publication. After the reopened TDD review passes, a separate explicit owner implementation request may resume I0.
 
 ## Visual architecture supplement (2026-12-08 ICT)
 

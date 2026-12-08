@@ -2,7 +2,17 @@
 
 > Owner-directed pre-implementation sequence (2026-12-08 ICT): retain the completed architecture-level Technical Design Gate; next complete detailed System Design in order Database → Backend → Frontend, with explicit smart-contract, messaging and external protocol interface dependencies reconciled at every step. Then produce and review the indexed Technical Decision Document (TDD) package as the implementation baseline, following the supplied TOSBI TDD repository's documentation style, not its product-specific rules. No GitHub issues or issue-based task board. Use repository Markdown and existing checkpoint/decision records. Implementation requires completed TDD acceptance and a separate explicit execution request; no code, migration execution, build, simulation, deployment or transaction in these preparatory stages. See [handoff workflow](pre-implementation-workflow.md).
 
-## Current checkpoint — TDD Acceptance Gate PASS (2026-12-08 ICT)
+## Current checkpoint — TDD revision ready (2026-12-08 ICT)
+
+Owner requested a TOSBI-format substantive revision after rejecting the earlier TDD depth and presentation. Baseline main `c03d75f94e718a7e9c09b369522a24a4854ff2b7`. This update prepares Work instructions, task dependencies and acceptance criteria only. The requested substantive TDD rewrite and acceptance review remain to be executed.
+
+Resume TDD-R01 from [the sole registry](e2e-gap-worklist.md#tdd-revision-tasks): read all TDD documents and record format/depth/interface gaps against [the workflow](pre-implementation-workflow.md), then automatically continue every dependency-ready revision task through TDD-R08. Registry revision ledger is 1 READY and 7 WAITING_DEPENDENCY, 0 DONE. Architecture remains 57 DONE, G14.b DEFERRED_VALIDATION and RD13.b BLOCKED_OWNER for release only. Preserve approved decisions, valid source evidence and the completed architecture scope. TDD acceptance is pending revision; the PASS record below is historical.
+
+The workflow embeds the TOSBI format specification so a new Work run does not depend on access to the private ZIP/chat. It requires component/call/lifecycle diagrams, exact proposed interfaces, schema/access contracts, per-route complete JSON, stepwise algorithms, errors, deployment/testing and end-to-end review. Routine interface choices are delegated; external ABI must match pinned upstream source. D06 design-only, D05/D07–D09 and material authority boundaries apply. No implementation or runtime execution is authorized. The next execution checkpoint is TDD-R01, superseding the former I0 pointer for this revision.
+
+The new instructions must be read back at the resulting commit; report its immutable SHA with the update. Completion of this configuration update is not TDD revision completion.
+
+## Historical checkpoint — TDD Acceptance Gate PASS (2026-12-08 ICT)
 
 Mode: RESEARCH_AND_DESIGN_ONLY. Started at main `95124f788532f28efc2807e2f9c51b2d26f139bd`. Architecture Design Gate remains PASS. Reviewed the [complete v1.0 TDD package](../tdd/README.md#static-cross-component-acceptance), workflow and technical-decision records at `59d8236d74b67ae737e89cb99a595f829ef6b71c` on main. All 12 TDD files and the changed control documents were read back byte-for-byte. Static review checked 51 package-relative links and anchors; the compare contains only documentation paths. Binding decisions/backlog, the architecture registry and custody/fixture/acceptance references were reread unchanged. No unresolved critical design contradiction or new owner question.
 

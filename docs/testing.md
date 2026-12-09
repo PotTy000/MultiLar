@@ -1,6 +1,23 @@
 # Testing
 
-For each test, record the code revision, deployment configuration, chain anchors, inputs, signers, fee limits, approval IDs and resulting state. Keep simulation results separate from finalized transaction results.
+This document defines planned acceptance tests. No new runtime results are claimed.
+
+**Workflow**
+
+1. Read the linked specification and define a failing test for the expected behavior.
+2. Implement the smallest change that passes the test.
+3. Run the affected tests and full regression suite before merging.
+4. Record code revision, deployment configuration, chain anchors, inputs, signers, fee limits, approval IDs and resulting state. Keep simulation and finalized transaction evidence separate.
+
+| Layer | Tool / environment |
+|---|---|
+| Ethereum contracts | Foundry (`forge test`): unit, integration, fuzz and invariant tests |
+| Stellar contracts | Soroban SDK (`cargo test`): unit, integration and exact authorization tests |
+| Backend | NestJS, PostgreSQL: indexing, projections and read API |
+| Frontend | Browser: wallet validation and pending submission recovery |
+| End to end | Authorized Sepolia and Stellar Testnet deployment, actual Reflector source data |
+
+Mocked authorization or delivery is not proof of live integration.
 
 ## Bridge and collateral
 
@@ -37,6 +54,8 @@ For each test, record the code revision, deployment configuration, chain anchors
 | Test | What to try | Expected result |
 |---|---|---|
 | Indexer recovery and reconciliation | Replay cursors, read full and empty pages, expire a cursor, switch providers and reset the network. Include duplicates, destination-first events, missing amounts, conflicting records, multiple warnings and a stale chain head. Compare matching and mismatched chain heights, including direct donations to the vault. | The indexer resumes atomically without losing events. Arrival order does not change the result. Unknown fields stay null. A reset never reuses the old route. Report discrepancies without changing asset balances. |
+| Database and API | Verify the five tables and their API consumers. Replay a duplicate event; match source/destination and cancellation evidence; record distinct message retries, top-ups and refunds; advance a checkpoint across an empty range; read a coherent and then stale Blend position. Check pagination and domain isolation. | Events retain original evidence; operations link only uniquely matched events; messages preserve original identity and distinct fee facts; checkpoints retain verified headers and advance atomically; positions remain read-only snapshots. The API returns matching data without creating a sixth table. |
+| Reconciliation without a report table | Recalculate backing at a compatible finalized cut, then repeat with a missing predecessor or conflicting header. | Compare L=S+M+R+Q from verified evidence. Mark uncertain results incomplete; keep audit evidence in existing logs. Do not modify on-chain balances. |
 | Wallet signing and retries | Switch account or chain, alter transaction, authorization or fee fields, and reload after a submission with no returned hash. Update to a compatible deployment attachment. | Reject altered or stale signing requests. The wallet still finds the original pending transaction after reload or a compatible update. An unrelated nonce or HTTP 404 never authorizes a retry. |
 | Price publication | Try the pinned USTRY/USDC sample, an expired observation, a mismatched source ledger and hash, the wrong denomination, a large valid price change and a nonpositive or out-of-range price. Check both reserve reads and their timestamp. Overlap publisher sessions, rotate the key and restart with an uncertain pending transaction. | Relay the raw USTRY/USDC result unchanged. Verify the S-USTRY quote equals the source sample and the USDC quote is 1 USDC at 14 decimals, both with the original timestamp. Reject invalid or duplicate updates. A revoked or incorrect publisher and an unauthorized guardian cannot update the contract. Restarting preserves the original observation time. Verify pause and recovery after failures. |
 

@@ -6,25 +6,57 @@ This document describes the proposed product. Existing Phase 0/prototype evidenc
 
 ## Components
 
+The inventory distinguishes product-owned runtime components from external dependencies and test-only fixtures. Paths below are planned unless explicitly identified as existing prototypes. Ownership of a test fixture does not grant MultiLar authority over an external lending protocol.
+
+### MultiLar product components
+
 | Component | Where | Role |
-|---|---|---|
-| TEST-USTRY | Planned product/evm mock source contract | Fixed 18-decimal valueless token; exact quantity backing |
-| CollateralVault | Existing prototype product/evm/src/CollateralVault.sol, revised ABI planned | Hold backing, immutable route, READY gate, lock/cancel, approved release/refund |
-| Controller | Planned product/stellar/controller | One-shot bind, approve exact inbound peer/message, retain Minted/Cancelled, burn for redeem, send READY/ACK/RELEASE |
-| Receipt | Planned product/stellar/receipt | 7-decimal mlUSTRY balances/allowances/supply and restricted controller mint/redeem burn |
-| Axelar Gateway/Gas Service | External pinned services on both target networks | Message approval/transport and native fee deposits; independent business replay remains in MultiLar |
-| Blend v2 | External unmodified pinned contract in isolated fixture | Supply/credit, rates, collateral/liability factors, positions, auctions |
-| Comet/backstop/emitter/factories | Unmodified pinned fixture dependencies | Upstream deployment, backstop capital and activation; no MultiLar custody authority |
-| TUSD/TBLND/CPAL | Valueless fixture assets | Debt unit, backstop inputs and LP accounting, with distinct issuers/roles |
-| Reflector sources | Stellar Mainnet read-only references | Public USTRY/USDC and USDC/USD observations under exact configured identities |
-| SEP-40 adapter | Planned product/stellar/oracle | Authorized D05 atomic pair publication, original timestamps, 600s validity; guardian pause/rotation |
-| Oracle publisher | Planned apps/oracle-publisher | Mainnet reads and Testnet-only signed publication under durable fenced outbox |
-| Observer | Planned apps/observer | Read finalized/closed-ledger evidence, ingest/checkpoint/project/reconcile |
-| HTTP read API | Planned apps/api | Config, operations, positions and health GET routes; DB SELECT and bounded read-only RPC |
-| Observer / publisher databases | PostgreSQL, separate databases and roles | Evidence/projections versus isolated publication bookkeeping |
-| Browser | Planned apps/web, Next.js | Read UI, exact unsigned builders, wallet review/sign/confirmation and recovery |
-| Shared codecs | Planned packages/protocol | Pure wire, schema and integer serialization definitions, without keys/RPC sender |
-| Operators | Separately authorized wallet/CLI | Setup, guardian, keeper, maker, TTL and bounded recovery roles |
+| --- | --- | --- |
+| Web application | `apps/web` (Next.js) | Presents collateral, credit and redemption workflows; prepares exact transactions, requests wallet authorization, broadcasts signed Stellar transactions and tracks evidence. |
+| HTTP read API | `apps/api` (NestJS) | Exposes config, operations, positions and health; reads observer projections and bounded chain getters; no transaction relay or signer. |
+| Observer | `apps/observer` (NestJS standalone) | Reads finalized EVM and closed-ledger Stellar evidence, correlates original Axelar messages, projects operations and reconciles backing; no chain signer. |
+| Observer database | PostgreSQL, observer database | Persists evidence, frontiers, work and projections; API SELECT only; not authoritative for asset movement. |
+| Oracle publisher | `apps/oracle-publisher` (isolated NestJS standalone) | Reads configured Mainnet Reflector observations and signs narrowly authorized Testnet price publications; no custody or Mainnet signing. |
+| Publisher database | PostgreSQL, separate publisher database | Stores price evidence, fenced outbox, leases and publication attempts; inaccessible to read API/observer roles. |
+| CollateralVault | `product/evm/src/CollateralVault.sol` (existing Solidity prototype; revised ABI planned) | Holds source collateral; enforces READY, lock/cancellation, authenticated release/refund and replay protection. |
+| MultiLar Controller | `product/stellar/controller` (Soroban, Rust) | Binds immutable route; consumes gateway-approved inbound messages, checks peer/domain and terminal state; invokes receipt mint or holder-authorized burn; sends READY/ACK/RELEASE. |
+| Receipt token (mlUSTRY) | `product/stellar/receipt` (Soroban, Rust) | Maintains seven-decimal balances, allowance and supply; transfers ownership; only bound controller may mint or invoke redemption burn under required holder authorization. |
+| SEP-40 oracle adapter | `product/stellar/oracle` (Soroban, Rust) | Stores authorized D05 observations, checks timestamp/precision and arithmetic, exposes valid fresh prices to Blend; no lending policy or collateral authority. |
+
+Shared protocol codecs (`packages/protocol`) are internal libraries, not a separate deployed service. See [backend.md](backend.md) and [frontend.md](frontend.md) for module decomposition. Deployment, guardian, keeper, maker, TTL and recovery roles use separately authorized operator tools; they are actors, not a unified backend or privileged product service.
+
+### External runtime dependencies
+
+| Component | Where | Role |
+| --- | --- | --- |
+| EVM wallet | User-selected compatible client wallet | Authorizes and submits EVM transactions under user account control. |
+| Freighter | Stellar client wallet | Authorizes reviewed Stellar XDR; returns signed envelope to the web application. |
+| EVM RPC | Allowlisted Sepolia endpoint(s) | Chain preflight, transaction submission through wallet and finalized evidence reads. |
+| Stellar RPC | Allowlisted Testnet and separate Mainnet read endpoints | Testnet preflight, submission and closed-ledger reads; Mainnet source reads only for D05. |
+| Axelar EVM Gateway | Ethereum Sepolia | Outbound callContract and destination message approval/consumption. |
+| Axelar EVM Gas Service | Ethereum Sepolia | Native gas deposits/top-ups and service-controlled refund handling. |
+| Axelar Stellar Gateway | Stellar Testnet | Outbound call_contract and destination validate_message approval consumption. |
+| Axelar Stellar Gas Service | Stellar Testnet | Authorized pay_gas/add_gas under exact fee and spender boundaries. |
+| Axelar network / delivery executors | External messaging infrastructure | Transport and destination approval/delivery; separately submitted executable calls, no authority to bypass application business checks. |
+| Blend v2 pool | Stellar Testnet, pinned unmodified isolated fixture | Owns supply, debt, interest, collateral factors, repayments, withdrawals and liquidation; MultiLar does not operate a lending engine. |
+| Reflector feeds | Stellar Mainnet, exact configured pair | Read-only USTRY/USDC and USDC/USD observations; D05 publisher is trusted rather than an independently verified Mainnet proof. |
+| Native fee assets / XLM SAC | Sepolia native ETH and Stellar Testnet XLM/SAC | Network fees and separate Axelar gas payments, never source collateral accounting. |
+
+### Testnet-only fixture components
+
+| Component | Where | Role |
+| --- | --- | --- |
+| TEST-USTRY | Planned `product/evm` mock source token | Fixed-supply 18-decimal valueless collateral; no issuer backing claim. |
+| TUSD | Stellar Testnet SAC, code MLTUSD | Valueless borrowing and liquidity asset, distinct issuer. |
+| TBLND | Stellar Testnet SAC, code MLBLND | Valueless Comet/backstop input, distinct issuer. |
+| Comet pool / CPAL | Stellar Testnet, pinned unmodified Comet pool | Pool contract and its LP token interface; generates fixture backstop LP shares. |
+| Comet factory | Stellar Testnet, pinned unmodified Wasm | Creates the bound Comet pool. |
+| Blend factory | Stellar Testnet, pinned unmodified Wasm | Creates the bound Blend pool. |
+| Blend backstop | Stellar Testnet, pinned unmodified Wasm | Holds designated CPAL backstop deposits; upstream activation and backstop rules. |
+| Blend emitter | Stellar Testnet, pinned unmodified Wasm | Upstream emission mechanism with exact bound fixture identities. |
+| Fixture bootstrap | Stellar Testnet, proposed immutable Setup-authorized helper | Atomically deploys and initializes the two legacy unguarded children (Comet factory and emitter); fixed stages, no arbitrary dispatcher, bridge or pool-policy authority. |
+
+The six upstream Wasms, setup-only dependencies, issuer identities and symbolic deployment bindings are specified in [deployment.md](deployment.md). The bootstrap interface is specified in [smart-contract.md](smart-contract.md#fixture-bootstrap-interface). The Blend pool is already listed under runtime dependencies because it serves the credit flow; its isolated Testnet instance is a fixture, not a production partnership or MultiLar-owned lending protocol.
 
 ## Who calls whom
 
@@ -34,16 +66,16 @@ This document describes the proposed product. Existing Phase 0/prototype evidenc
 flowchart TB
   U["User"]
   subgraph client["MultiLar client"]
-    UI["Browser / Next.js"]
+    UI["MultiLar Web Application / Next.js"]
     EW["EVM wallet"]
     SW["Freighter"]
   end
   subgraph services["MultiLar off-chain services"]
-    API["HTTP read API"]
+    API["HTTP Read API"]
     OBS["Observer"]
-    DB[("Observer PostgreSQL")]
+    DB[("Observer Database")]
     PUB["Isolated oracle publisher"]
-    PDB[("Publisher PostgreSQL")]
+    PDB[("Publisher Database")]
   end
   subgraph evm["Ethereum Sepolia"]
     T["TEST-USTRY"]
@@ -53,10 +85,10 @@ flowchart TB
   end
   subgraph stellar["Stellar Testnet"]
     C["MultiLar Controller"]
-    R["mlUSTRY Receipt"]
+    R["Receipt Token (mlUSTRY)"]
     SG["Axelar Gateway"]
     SF["Axelar Gas Service"]
-    O["SEP-40 adapter"]
+    O["SEP-40 Oracle Adapter"]
     B["Blend v2 fixture"]
     D["TUSD"]
   end
@@ -99,7 +131,7 @@ flowchart TB
   GUARD -->|"pause / set_publisher / resume"| O
 ```
 
-Arrows to chain contracts denote transaction targets or RPC reads, not direct browser execution of contract code. The EVM wallet submits the reviewed EVM transaction; Freighter returns signed XDR to the browser, which broadcasts through allowlisted Stellar RPC. The read API never relays user transactions. Axelar delivery denotes a separately submitted destination executable call with gateway approval, not a gateway directly invoking the application. The detailed deployment-only fixture dependencies and operator actions are specified in [deployment.md](deployment.md). Shared codecs are local libraries, not network services.
+Arrows to chain contracts denote transaction targets or RPC reads, not direct browser execution of contract code. The EVM wallet submits the reviewed EVM transaction; Freighter returns signed XDR to the browser, which broadcasts through allowlisted Stellar RPC. The read API never relays user transactions. Axelar delivery denotes a separately submitted destination executable call with gateway approval, not a gateway directly invoking the application. This overview shows the runtime credit/collateral path; it intentionally omits setup-only fixture components, native fee asset nodes and detailed RPC topology. Those dependencies are listed above and specified in [deployment.md](deployment.md). Shared codecs are local libraries, not network services.
 
 ### Bridge message path
 

@@ -1,4 +1,4 @@
-# Oracle adapter and price publisher
+# Oracle
 
 An authorized Testnet publisher submits the two reserve prices together. Testnet contract inputs do not constitute an independent proof of Mainnet provenance. The publisher can report prices for this test deployment. It has no authority over bridge assets, pool assets or votes. The adapter supplies valid observations even during large market moves. Blend owns health and risk limits.
 
@@ -27,7 +27,7 @@ Both feeds use 14 decimals and a 300-second interval. Require positive values an
 | `lastprice(asset:Asset)->Option<PriceData>` | None for missing/unknown/paused/future/age >600, else exact leg and source time. |
 | `price(asset:Asset,timestamp:u64)->Option<PriceData>`, `prices(asset:Asset,records:u32)->Option<Vec<PriceData>>` | Exact retained timestamp and most recent observed records newest first. Records 1–12 inclusive; return available records, no interpolation or filling gaps. None for unknown, paused, empty/out-of-range. |
 
-Config, publisher, guardian and pause flag in instance. Latest accepted frame and history of up to 12 actual frames in persistent storage, newest first. Retain monotonic fields even when history prunes. Apply [archival](contracts.md#receipt-token-and-archival) with independent writer pause for unresolved restore. Frame event topics (frame_v1,time:u64) and data SCVec(source_ledger,source_hash,bond_usdc,usdc_usd,bond_usd) in Frame types. Governance events (oracle_pause)/bool, (publisher_set)/Address. Codes 1 InvalidConfig, 2 Paused, 3 InvalidFrame, 4 NonMonotonic, 5 StaleOrFuture, 6 InvalidPrice, 7 NotPaused. Auth/host error propagates.
+Config, publisher, guardian and pause flag in instance. Latest accepted frame and history of up to 12 actual frames in persistent storage, newest first. Retain monotonic fields even when history prunes. Apply [archival](smart-contract.md#receipt-token-and-archival) with independent writer pause for unresolved restore. Frame event topics (frame_v1,time:u64) and data SCVec(source_ledger,source_hash,bond_usdc,usdc_usd,bond_usd) in Frame types. Governance events (oracle_pause)/bool, (publisher_set)/Address. Codes 1 InvalidConfig, 2 Paused, 3 InvalidFrame, 4 NonMonotonic, 5 StaleOrFuture, 6 InvalidPrice, 7 NotPaused. Auth/host error propagates.
 
 ## Publisher and operations
 

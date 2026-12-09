@@ -1,4 +1,4 @@
-# Acceptance tests
+# Testing
 
 For each test, record the code revision, deployment manifest, chain anchors, inputs, signers, fee limits, approval IDs and resulting state. Keep simulation results separate from finalized transaction results.
 
@@ -28,7 +28,7 @@ For each test, record the code revision, deployment manifest, chain anchors, inp
 |---|---|---|
 | Auction limits | Use a separate test deployment to vary maker funds, auction age, rounding inputs and the available lot. Include a competing fill. | Respect Blend's auction limits, age rules and rounding. A competing fill or undersized lot fails acceptance. Report any remaining shares or debt. A controlled test does not verify the external oracle integration. |
 | Partial liquidation and both withdrawals | After the borrowing demo, apply the timelocked factor change, use a matching live price pair, create the auction with the 40% target and have the maker fill 100% of the available lot within the allowed bounds. | Confirm the fill belongs to the auction under test. The maker clears its debt, the borrower withdraws the remaining collateral, and each holder redeems separately. Their combined asset balances reconcile. An expired price at execution, expired ledger bounds, a different auction, insufficient output or residual debt leaves the test incomplete. |
-| Cancellation and refund | Run mint-first and cancel-first cases. Restore the archived cancellation record, submit an incorrect or duplicate ACK and retry a failed payout. | Only a lock that never minted a receipt can be refunded, and the original depositor receives it. A failed payout rolls back approval consumption and the state changes. A timeout never authorizes a refund or marks the operation complete. |
+| Cancellation and refund | Try cancellation at 3,599 and 3,600 seconds from source lock and from a different signer. Run mint-first and cancel-first cases. Restore the archived cancellation record, submit an incorrect or duplicate ACK and retry a failed payout. | The original depositor can request cancellation at 3,600 seconds; reject the earlier or unauthorized requests. Only a lock that never minted a receipt can be refunded, and the original depositor receives it. A failed payout rolls back approval consumption and the state changes. A timeout never authorizes a refund or marks the operation complete. |
 | Message delivery and fees | Preserve the original Stellar message ID and suffix. Try withheld approval, a delayed message, a different fee payer, insufficient fees, recovery budget limits and restoration. | Retry only the verified original operation or keep it pending. Never create a second operation for a delayed message. Record inclusion fees, GMP charges, standalone restoration costs, caps and refunds separately. The payload and beneficiary stay the same. |
 
 ## Application and oracle
@@ -39,14 +39,13 @@ For each test, record the code revision, deployment manifest, chain anchors, inp
 | Wallet signing and retries | Switch account or chain, alter transaction, authorization or fee fields, and reload after a submission with no returned hash. Update to a compatible deployment attachment. | Reject altered or stale signing requests. The wallet still finds the original pending transaction after reload or a compatible update. An unrelated nonce or HTTP 404 never authorizes a retry. |
 | Price publication | Try prices from different ledgers, an expired observation, the wrong denomination, a large valid price change and an overflowing calculation. Overlap publisher sessions, rotate the key and restart with an uncertain pending transaction. | Publish the pair atomically. Accept valid changes and reject invalid or duplicate updates. A revoked or incorrect publisher and an unauthorized guardian cannot update the contract. Restarting preserves the original observation time. Verify pause and recovery after failures. |
 
-## Release and development order
+## Traceability
 
-A release requires a reproducible build, verified asset and role links, test results suitable for sharing and compliance with the applicable licenses. Public submission requires separate approval. End-to-end tests use finalized transactions, verify actual funding and signed limits, and reconcile each user's withdrawal or refund. [Original acceptance criteria](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/e2e-verification.md#expanded-acceptance-design)
+| Area | Source of expected behavior |
+|---|---|
+| Lock, READY, redemption, cancellation, retries and archived state | [Bridge message rules](bridge-delivery.md) and [custody contracts](smart-contract.md) |
+| Healthy demo, auction settlement and both exits | [Blend integration](smart-contract.md#blend-pool-interfaces-and-ownership) and [deployment prerequisites](deployment.md#deployment-order) |
+| Price validity, publication and recovery | [Oracle](oracle.md) |
+| Query consistency, wallet signing and pending recovery | [Database](database.md), [API](api.md) and [frontend](frontend.md) |
 
-| Work | Depends on | Deliverables |
-|---|---|---|
-| Bridge and contracts | Deployment scope, message format and custody rules | Codecs, token, vault, controller, receipt, storage and event definitions |
-| Pool and oracle | Receipt and controller interfaces, pinned Blend and Comet releases | Price adapter and publisher, setup scripts and test pool |
-| Indexer and API | Contract events, message format, Blend positions and oracle data | SQL migrations, ingestion on both chains, operation status and read API |
-| Wallet app | Contract methods and read API | Request parsing, transaction preparation, wallet signing, status and retry handling |
-| Integration | Completed components, deployment manifest, authorized operators and test funds | Repeatable deployment and results for all acceptance tests |
+Record static specification checks separately from future runtime results. See the [prior acceptance design](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/e2e-verification.md#expanded-acceptance-design) for supporting protocol cases.

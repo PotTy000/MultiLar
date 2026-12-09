@@ -1,16 +1,34 @@
-# MultiLar technical design
+# MultiLar Technical Design Document
 
-MultiLar locks a test asset on Ethereum Sepolia and issues a transferable receipt on Stellar Testnet. The holder can redeem the receipt for the corresponding amount of the original asset or use it as collateral to borrow test TUSD. Blend V2 manages the loan, interest and liquidation.
+MultiLar lets a borrower lock TEST-USTRY on Ethereum Sepolia, receive mlUSTRY on Stellar Testnet and pledge it to borrow TUSD from Blend. After repayment and collateral withdrawal, a holder can redeem mlUSTRY for the corresponding TEST-USTRY.
 
-| Document | What's inside |
+## How to use it
+
+Start with the architecture for the loan lifecycle and custody boundaries. Use the contract, bridge and oracle chapters for on-chain interfaces. Use the database, API and frontend chapters to follow evidence from a finalized chain event to a wallet action. Deployment defines the test environment, and testing defines what must be demonstrated.
+
+## Contents
+
+| Document | What it specifies |
 |---|---|
-| [Architecture](design/architecture.md) | Components, user flows, permissions and collateral accounting |
-| [Cross-chain messages](design/transport.md) | Message format, route verification, fees and retries |
-| [Collateral contracts](design/contracts.md) | Contract methods, events, storage, custody and data restoration |
-| [Oracle](design/oracle.md) | Reflector prices, the SEP-40 adapter and the Testnet publisher |
-| [Blend test pool](design/credit.md) | Pool setup, borrowing, repayment and liquidation |
-| [Application](design/application.md) | Indexer, PostgreSQL, read API and wallet actions |
-| [Deployment](design/deployment.md) | Code locations, dependencies, configuration and deployment steps |
-| [Acceptance tests](design/acceptance.md) | Test cases, expected results and development order |
+| [Architecture](docs/architecture.md) | Components, callers, user flows and collateral accounting |
+| [Smart contracts](docs/smart-contract.md) | Sepolia vault, Stellar controller, receipt and Blend integration |
+| [Database](docs/database.md) | PostgreSQL tables, finality, event matching and projections |
+| [Read API](docs/api.md) | HTTP routes, response types and errors |
+| [Frontend](docs/frontend.md) | Pages, wallet selection, signing and recovery after reload |
+| [Oracle](docs/oracle.md) | Reflector reads, publisher authorization and SEP-40 adapter |
+| [Bridge delivery](docs/bridge-delivery.md) | Axelar message bytes, approval, replay and recovery |
+| [Deployment](docs/deployment.md) | Source paths, dependencies, manifest, ordering and fee controls |
+| [Testing](docs/testing.md) | Acceptance cases and expected outcomes |
+| [Decisions and risks](docs/decisions-and-risks.md) | Product boundaries, rationale and remaining risks |
+| [Sprints](docs/sprints.md) | Development packages in dependency order |
 
-The required demo follows a loan from deposit through repayment and release of the original collateral. Liquidation and recovery have separate tests. [Project decisions](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/project/decision-backlog.md)
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| TEST-USTRY | Mock collateral token held by the Sepolia vault |
+| mlUSTRY | Transferable Stellar receipt backed by the mock collateral |
+| TUSD | Test stablecoin borrowed from Blend |
+| Domain | Bridge route identity derived from the configured network, contracts and alias |
+| Redemption | Burn of a holder's receipts on Stellar followed by release to the authorized address on Sepolia |
+| Finality | Verified chain evidence that a transaction or contract effect has committed |

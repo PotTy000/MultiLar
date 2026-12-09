@@ -1,4 +1,4 @@
-# Cross-chain transport
+# Bridge delivery
 
 ## Route identity and units
 
@@ -22,7 +22,7 @@ All records prefix offsets 0–3 ASCII MLAR, offset 4 version byte 1, offset 5 k
 | 4 CANCEL | Vault → Controller | 38 original LOCK nonce u64, 46 original units u64, 54 SHA-256 of entire original LOCK [32] | 86 |
 | 5 CANCEL_ACK | Controller → Vault | Identical 48-byte suffix to CANCEL | 86 |
 
-LOCK address kind 0 = Ed25519 account and 1 = contract. Encode raw Ed25519 public key or raw contract ID, then create that exact SCAddress variant on receipt. Reject zero address, invalid kind, wrong bounds, route, version, lengths or trailing bytes. The Stellar controller also rejects its own infrastructure addresses in [contracts](contracts.md#stellar-controller). RELEASE excludes zero and vault. Require every non-READY nonce in 1..u64::MAX, and READY nonce exactly 1. LOCK/RELEASE use separate checked source counters, starting at 1, and exhaustion rejects without wrapping. CANCEL and ACK share original LOCK nonce and digest. Gateway and business replay keys are independent. Reject malformed messages before changing contract state. [LOCK/RELEASE vectors](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/phase1-wire-v1.md#golden-vectors) · [READY/CANCEL/ACK vectors](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/e2e-verification.md#wire-reference-vectors)
+LOCK address kind 0 = Ed25519 account and 1 = contract. Encode raw Ed25519 public key or raw contract ID, then create that exact SCAddress variant on receipt. Reject zero address, invalid kind, wrong bounds, route, version, lengths or trailing bytes. The Stellar controller also rejects its own infrastructure addresses in [contracts](smart-contract.md#stellar-controller). RELEASE excludes zero and vault. Require every non-READY nonce in 1..u64::MAX, and READY nonce exactly 1. LOCK/RELEASE use separate checked source counters, starting at 1, and exhaustion rejects without wrapping. CANCEL and ACK share original LOCK nonce and digest. Gateway and business replay keys are independent. Reject malformed messages before changing contract state. [LOCK/RELEASE vectors](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/phase1-wire-v1.md#golden-vectors) · [READY/CANCEL/ACK vectors](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/e2e-verification.md#wire-reference-vectors)
 
 ## Reference messages
 

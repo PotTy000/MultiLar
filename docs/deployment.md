@@ -50,9 +50,9 @@ Source pins for Comet ef4cbfad0a35202ad267c14d163d2f362995a8d3, Emitter 1c1dabab
 | Accounts | Deployment, funding, governance, publisher and recovery roles, with their authorized addresses and scopes. |
 | Fees | Network, restoration and Axelar fees, with limits per action and payer. |
 
-Store the deployment configuration as JSON. Keep credentials separate. Verify the configured network and contract bindings before enabling transactions.
+Store the deployment configuration as JSON outside PostgreSQL, including the active configuration per environment and retained immutable compatible attachments. Keep credentials separate. Verify the configured network and contract bindings before enabling transactions.
 
-The existing API and database use `manifest_digest` and `manifest_hash` respectively to identify the verified configuration. Preserve the existing [configuration field definitions and encoding](https://github.com/PotTy000/MultiLar/blob/a8dc0c974ea492a3f2ea26c0a9c1de9a8a1ce8e3/docs/deployment.md#manifest-and-journal) for implementation compatibility. The setup plan digest is only a deployment reference; the bridge domain is defined by [Bridge delivery](bridge-delivery.md#route-identity-and-units). Keep earlier verified configurations when adding compatible bindings; a network reset or wrong route requires new identities and a new domain. Recheck chain anchors and configuration identity in the frontend and indexer.
+The existing API and database use `manifest_digest` and `recorded_manifest_hash` respectively to identify the verified configuration. Preserve the existing [configuration field definitions and encoding](https://github.com/PotTy000/MultiLar/blob/a8dc0c974ea492a3f2ea26c0a9c1de9a8a1ce8e3/docs/deployment.md#manifest-and-journal) for implementation compatibility. The setup plan digest is only a deployment reference; the bridge domain is defined by [Bridge delivery](bridge-delivery.md#route-identity-and-units). Keep earlier verified configurations when adding compatible bindings; a network reset or wrong route requires new identities and a new domain. Recheck chain anchors and configuration identity in the frontend and indexer.
 
 ### Deployment log
 

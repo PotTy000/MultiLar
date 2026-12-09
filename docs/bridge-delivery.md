@@ -2,9 +2,17 @@
 
 ## Route identity and units
 
-The route binds USTRY and its vault on Ethereum Sepolia (EIP-155 chain 11155111) to the S-USTRY contract and its controller on Stellar Testnet. Configure Gateway, Gas Service, XLM SAC and exact Axelar aliases through [deployment](deployment.md). An EVM address is 20 raw bytes with canonical lowercase 0x spelling for app metadata. A Stellar peer is a canonical uppercase 56-character contract StrKey, checksum verified. Signed gateway peer fields retain their original spelling for approval queries. Stellar Testnet network ID is SHA-256 of UTF-8 `Test SDF Network ; September 2015`.
+The route connects the USTRY vault on Ethereum Sepolia to the S-USTRY controller on Stellar Testnet using Axelar GMP.
 
-The amount factor is 100000000000 USTRY raw units per S-USTRY raw unit. Positive wire amount is u64, capped at 1000000000000 per amount and aggregate in vault accounting. Reject nonmultiples of the factor before debit and check multiplication on release/refund. No float, price or rounding enters custody conversion.
+| Configuration | Requirement |
+|---|---|
+| Ethereum | EIP-155 chain 11155111; addresses are 20 raw bytes, lowercase 0x in app metadata |
+| Stellar | Testnet network ID = SHA-256 of UTF-8 `Test SDF Network ; September 2015`; peers are checksum-verified uppercase 56-character contract StrKeys |
+| Axelar | Configured Gateway, Gas Service, XLM SAC and exact aliases from [Deployment](deployment.md) |
+
+Preserve the original signed gateway peer strings for approval queries.
+
+One S-USTRY raw unit represents 100000000000 USTRY raw units. Use positive u64 message amounts, capped at 1000000000000 per amount and aggregate backing. Reject nonmultiples before locking and check multiplication on payout. No floating-point arithmetic or rounding.
 
 `domain = SHA256(ASCII("MultiLar collateral v1") || BE64(11155111) || source_token[20] || vault[20] || SHA256(UTF8(stellar_alias)) || SHA256(UTF8(controller_strkey)))`.
 
@@ -22,7 +30,14 @@ All records prefix offsets 0 to 3 ASCII MLAR, offset 4 version byte 1, offset 5 
 | 4 CANCEL | Vault to Controller | 38 original LOCK nonce u64, 46 original units u64, 54 SHA-256 of entire original LOCK [32] | 86 |
 | 5 CANCEL_ACK | Controller to Vault | Identical 48-byte suffix to CANCEL | 86 |
 
-LOCK address kind 0 = Ed25519 account and 1 = contract. Encode raw Ed25519 public key or raw contract ID, then create that exact SCAddress variant on receipt. Reject zero address, invalid kind, wrong bounds, route, version, lengths or trailing bytes. The Stellar controller also rejects its own infrastructure addresses in [contracts](smart-contract.md#stellar-controller). RELEASE excludes zero and vault. Require every non-READY nonce in 1..u64::MAX, and READY nonce exactly 1. LOCK/RELEASE use separate checked source counters, starting at 1, and exhaustion rejects without wrapping. CANCEL and ACK share original LOCK nonce and digest. Gateway and business replay keys are independent. Reject malformed messages before changing contract state. [LOCK/RELEASE vectors](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/phase1-wire-v1.md#golden-vectors), [READY/CANCEL/ACK vectors](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/e2e-verification.md#wire-reference-vectors)
+**Validation**
+
+- LOCK: destination kind 0 = Ed25519 account, 1 = contract. Decode the exact SCAddress variant; reject zero and the infrastructure addresses listed in [Smart contracts](smart-contract.md#stellar-controller).
+- RELEASE: reject zero and vault recipients.
+- Nonces: non-READY nonces are positive u64. LOCK and RELEASE have independent checked counters starting at 1; reject overflow. READY nonce is 1. CANCEL and ACK retain the original LOCK nonce and digest.
+- Reject invalid route, version, kind, amount, length and trailing bytes before state changes. Gateway and business replay keys are independent.
+
+Reference encodings: [LOCK/RELEASE](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/phase1-wire-v1.md#golden-vectors), [READY/CANCEL/ACK](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/e2e-verification.md#wire-reference-vectors).
 
 ## Reference messages
 
@@ -47,18 +62,35 @@ CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW
 
 ## Authorization and replay
 
-1. Submit outbound via the exact manifest Gateway address and case-sensitive alias. Destination is the configured canonical Stellar StrKey or lowercase EVM 0x address. Store source tx hash and actual gateway event position.
-2. EVM uses Axelar's inherited `execute(bytes32 commandId,string sourceChain,string sourceAddress,bytes payload)`. Stellar uses derived `execute(source_chain:String,message_id:String,source_address:String,payload:Bytes)`. Each SDK consumes approval for exact original arguments and Keccak-256 payload. EVM business handler compares source alias and exact Stellar peer, Stellar compares source alias and source peer decoded from exact ASCII "0x" prefix plus 40 hexadecimal digits to 20 bytes. Hex case may vary in the incoming Axelar approval string; pass the exact string for approval and normalize only in comparison.
-3. Domain/nonce/kind/quantity/recipient and business state are checked even for a new approved transport ID. The transfer or state change and approval consumption succeed in the same transaction. A revert rolls both back. An out-of-order distinct nonce is allowed except where a specific prerequisite (terminal state, ACK, readiness) requires earlier evidence.
-4. Destination approval is advisory for apps until verified against the exact Gateway and original bytes. Stellar queries `is_message_approved(source_chain,message_id,source_address,contract_address,payload_hash)` and `is_message_executed(source_chain,message_id)`. EVM queries `isContractCallApproved(commandId,sourceChain,sourceAddress,vault,payloadHash)`. EVM command processing does not prove the business handler ran. Confirm successful receipt/metadata and matched business state. A false approval alone leaves ambiguous outcome.
+1. Send through the configured Gateway using the exact alias and canonical destination address. Record source transaction hash and gateway event position.
+2. Execute through the SDK entry points below. Approval must match the original arguments and Keccak-256 payload hash.
+3. Check domain, nonce, kind, amount, recipient and business state independently of transport ID. Consume approval and apply business effects atomically; revert both on failure. Distinct nonces may arrive out of order unless a prerequisite is missing.
+4. Confirm delivery using successful destination receipt/metadata and matched business state. Approval or EVM command processing alone does not prove delivery; a false approval alone is inconclusive.
+
+| Chain | Execution | Approval query |
+|---|---|---|
+| Ethereum | `execute(bytes32 commandId,string sourceChain,string sourceAddress,bytes payload)` | `isContractCallApproved(commandId,sourceChain,sourceAddress,vault,payloadHash)` |
+| Stellar | `execute(source_chain:String,message_id:String,source_address:String,payload:Bytes)` | `is_message_approved(source_chain,message_id,source_address,contract_address,payload_hash)`, `is_message_executed(source_chain,message_id)` |
+
+Check the configured source alias on both chains. EVM compares the exact Stellar peer; Stellar decodes the EVM peer from ASCII 0x plus 40 hex digits and compares 20 raw bytes. Incoming hex case may vary: normalize only for comparison, not approval.
 
 [Axelar EVM executable](https://github.com/axelarnetwork/axelar-gmp-sdk-solidity/blob/30196ca7cb9479fd5f79f0668523bd2a488093ed/contracts/executable/AxelarExecutable.sol), [Stellar executable](https://github.com/axelarnetwork/axelar-amplifier-stellar/blob/6bcf034cd2cacc1899d2231c9b9cd362f4c6e2eb/contracts/stellar-axelar-gateway/src/executable.rs), [Stellar Gateway queries](https://github.com/axelarnetwork/axelar-amplifier-stellar/blob/6bcf034cd2cacc1899d2231c9b9cd362f4c6e2eb/contracts/stellar-axelar-gateway/src/messaging_interface.rs)
 
 ### Upstream event correlation
 
-EVM outbound uses pinned `ContractCall(address indexed sender,string destinationChain,string destinationContractAddress,bytes32 indexed payloadHash,bytes payload)`. Stellar outbound uses `ContractCalledEvent{caller:Address,destination_chain:String,destination_address:String,payload_hash:BytesN<32>,payload:Bytes}` decoded from pinned Axelar IntoEvent ABI, whose data holds payload. Stellar destination uses MessageApprovedEvent/MessageExecutedEvent with exact Message and validated successful controller invocation. EVM consensus destination uses `ContractCallApproved(bytes32 indexed commandId,string sourceChain,string sourceAddress,address indexed contractAddress,bytes32 indexed payloadHash,bytes32 sourceTxHash,uint256 sourceEventIndex)` and successful matched app invocation. Bind raw emitted source tx/index against exact original Stellar event, Axelar candidate ID/transport and manually verified route mapping when necessary. Never compute a consensus command ID using an Amplifier-only ID derivation. Preserve exact approval string, emitter and full payload. Emitters and ABI must match the selected deployed Gateway/proxy implementation. If a transaction contains multiple calls and the indexer cannot match the events, it leaves the operation incomplete.
+| Chain | Outbound event | Destination evidence |
+|---|---|---|
+| Ethereum | `ContractCall(address indexed sender,string destinationChain,string destinationContractAddress,bytes32 indexed payloadHash,bytes payload)` | `ContractCallApproved(bytes32 indexed commandId,string sourceChain,string sourceAddress,address indexed contractAddress,bytes32 indexed payloadHash,bytes32 sourceTxHash,uint256 sourceEventIndex)` and successful matched app invocation |
+| Stellar | `ContractCalledEvent{caller:Address,destination_chain:String,destination_address:String,payload_hash:BytesN<32>,payload:Bytes}` (pinned IntoEvent ABI; data contains payload) | MessageApprovedEvent/MessageExecutedEvent with exact Message and successful matched controller invocation |
 
-Fee observations use pinned EVM NativeGasPaidForContractCall, NativeGasAdded and Refunded, or Stellar GasPaidEvent, GasAddedEvent and GasRefundedEvent. Match initial deposit by same source transaction/route/payload, top-up/refund by original structured transport identity. Exact spend uses chain evidence; an unavailable or ambiguous amount stays unknown.
+Bind source transaction/index to the original Stellar event and Axelar candidate ID, using verified route mapping when needed. Do not derive a consensus command ID using an Amplifier-only derivation. Preserve exact approval strings, emitter and full payload; verify Gateway/proxy implementation and ABI. Leave ambiguous multi-call matches incomplete.
+
+| Chain | Fee events |
+|---|---|
+| Ethereum | NativeGasPaidForContractCall, NativeGasAdded, Refunded |
+| Stellar | GasPaidEvent, GasAddedEvent, GasRefundedEvent |
+
+Match initial payment by source transaction, route and payload. Match top-ups/refunds by original transport identity. Record actual spend only from unambiguous chain evidence.
 
 [Sepolia official configuration](https://github.com/axelarnetwork/axelar-contract-deployments/blob/main/axelar-chains-config/info/testnet.json), [EVM consensus approval ABI](https://github.com/axelarnetwork/axelar-cgp-solidity/blob/main/contracts/interfaces/IAxelarGateway.sol), [Stellar Gateway events](https://github.com/axelarnetwork/axelar-amplifier-stellar/blob/6bcf034cd2cacc1899d2231c9b9cd362f4c6e2eb/contracts/stellar-axelar-gateway/src/event.rs), [Stellar gas events](https://github.com/axelarnetwork/axelar-amplifier-stellar/blob/6bcf034cd2cacc1899d2231c9b9cd362f4c6e2eb/contracts/stellar-axelar-gas-service/src/event.rs)
 
@@ -73,8 +105,18 @@ Fee observations use pinned EVM NativeGasPaidForContractCall, NativeGasAdded and
 
 For Stellar enforce a positive exact fee at or below the signed cap and a current ledger at or before the signed last ledger. An EVM quote is at most 120 seconds old. A Stellar quote is at most 24 ledgers old. Check asset, exact payload/route, live fee ceiling and expiry when preparing. Refund identities, spend and actual inclusion/resources remain separately observable. A quote or approval is not payment evidence.
 
-1. Verify finalized original source event, payload, Keccak and business SHA-256, manifest and successful source receipt. Identify EVM source by tx hash and exact log index. Stellar ContractCalled carries payload and peer metadata, without the Axelar message ID. Obtain the candidate original from Axelar transport metadata and bind it to the exact finalized source transaction/event and route. Preserve exact Stellar message ID including prefix and suffix. Cursor or event ordinal alone cannot reconstruct it.
-2. Check destination status and pending outcome. When still approved, use same-intent permissionless execution and fresh fee/restoration data. When verified underfunded and not yet delivered, select same-intent top-up. Resolve unknown previous outcomes before continuing. A known failed source call with no committed business operation may permit signed retry, but no new nonce is minted for a delayed successful source call.
-3. Users pay ordinary actions and user-attributable recovery. Sponsor may pay an evidenced MultiLar-attributable recovery leg. Unknown or disputed cause remains pending with optional independently user-funded recovery. Enforce test recovery ceilings of two submitted attempts per leg, 0.005 test ETH and 5 test XLM per intent, 0.05 test ETH and 50 test XLM per deployment. Track separate cap by native unit. The sponsor operator owns a private durable fee-only budget journal. Reserve both deployment/token and intent/token totals and per-leg attempt count atomically under a lock on the scoped budget; a per-request dedupe key never substitutes for aggregate caps. Count all live reservations and finalized spend. Reserve amount before submission keyed by domain/business intent/leg/method/evidence digest, with bounded outer fees plus deposit, releasing reservation only after actual cost or verified failure. ACK funding does not change the terminal cancellation. If the recovery budget runs out, show the operation as pending. A fee shortfall never authorizes a transfer.
+1. **Identify the original message.** Verify finalized source receipt, route, full payload, Keccak and business SHA-256, and deployment configuration. EVM uses transaction hash and gateway log index. Stellar ContractCalled does not include the Axelar message ID: obtain the candidate from Axelar metadata and match the original transaction/event and route. Preserve the complete ID, including prefix and suffix; cursor or ordinal alone is insufficient.
+2. **Check delivery.** If still approved, execute the same intent with fresh fees/restoration data. If confirmed underfunded and undelivered, top up the original message. Resolve unknown outcomes first. Retry a source transaction only after verified failure with no committed business operation; never allocate another nonce for a delayed successful call.
+3. **Assign fees.** Users pay ordinary actions and user-attributable recovery. The sponsor may pay evidenced MultiLar-attributable recovery; disputed or unknown cause stays pending, with optional independently user-funded recovery.
+
+| Sponsor limit | Value |
+|---|---|
+| Attempts per leg | 2 |
+| Per intent | 0.005 test ETH / 5 test XLM |
+| Per deployment | 0.05 test ETH / 50 test XLM |
+
+The sponsor keeps a private durable fee-only budget record. Reserve per-leg attempts and both intent and deployment totals atomically under a scoped lock, separately by native unit. Count pending reservations and finalized spend. Reserve bounded outer fees and deposits before submission using domain, business intent, leg, method and evidence digest. Release reservations only on actual cost or verified failure. Dedupe alone does not enforce aggregate caps.
+
+ACK funding cannot change cancellation outcome. If funds run out, leave the operation pending. Fees never grant collateral transfer rights.
 
 [Fee ABI on EVM](https://github.com/axelarnetwork/axelar-gmp-sdk-solidity/blob/30196ca7cb9479fd5f79f0668523bd2a488093ed/contracts/interfaces/IAxelarGasService.sol), [Fee ABI on Stellar](https://github.com/axelarnetwork/axelar-amplifier-stellar/blob/6bcf034cd2cacc1899d2231c9b9cd362f4c6e2eb/contracts/stellar-axelar-gas-service/src/interface.rs), [Route and recovery evidence](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/e2e-collateral-control.md)

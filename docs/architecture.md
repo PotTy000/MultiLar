@@ -1,131 +1,119 @@
 # Architecture
 
-MultiLar lets a user lock USTRY on Sepolia and borrow USDC on Stellar Testnet. The Sepolia vault holds the original token. MultiLar issues S-USTRY on Stellar, and the borrower supplies it to Blend as collateral. Reflector's Stellar Mainnet USTRY/USDC feed provides the price reference for the Sepolia test token. S-USTRY can be redeemed for the USTRY held in the vault. The Blend pool uses USDC on Stellar Testnet.
+MultiLar locks USTRY on Ethereum Sepolia and issues S-USTRY on Stellar Testnet. Users supply S-USTRY to Blend to borrow USDC. The original USTRY stays in the vault until redemption or cancellation. Blend owns lending and liquidation rules. The backend only reads and indexes blockchain data.
 
 ## Components
 
-| Component | Where | Role |
+| Component | Technology / Network | Role |
 |---|---|---|
-| USTRY | Sepolia | Mock collateral token that users lock in the vault. |
-| Collateral Vault | Sepolia | Holds USTRY, submits lock and cancellation messages, and releases collateral after an authenticated redemption or cancellation. |
-| Receipt Controller | Stellar Testnet | Checks incoming lock and cancellation messages, authorizes receipt minting and burning, and submits redemption messages. |
-| S-USTRY | Stellar Testnet | Records balances of transferable receipts backed by USTRY. |
-| Axelar Gateway | Axelar contracts on Sepolia and Stellar Testnet | Records outbound messages and verifies exact approvals for inbound execution. |
-| Axelar Gas Service | Axelar contracts on Sepolia and Stellar Testnet | Accepts initial delivery fees and top-ups for cross-chain messages. |
-| Blend Pool | Blend contract on Stellar Testnet | Holds supplied assets, lends USDC against S-USTRY, and manages repayment, interest and liquidation. |
-| Blend Backstop | Blend contract on Stellar Testnet | Holds backstop deposits and supplies the backstop data Blend checks when activating the test pool. |
-| Reflector Pulse | External feeds on Stellar Mainnet | Supplies the USTRY/USDC price used for S-USTRY on Testnet. |
-| Price Publisher | Off-chain | Checks Reflector observations and signs price updates for the Stellar Testnet oracle adapter. |
-| SEP-40 Oracle Adapter | Stellar Testnet | Accepts USTRY/USDC updates and gives Blend the S-USTRY price and a unit price for USDC. |
-| Indexer | Off-chain | Reads finalized records from both chains and matches the evidence for deposits, redemptions and refunds. |
-| PostgreSQL | Off-chain | Stores chain evidence, indexing checkpoints, operation status and position snapshots. |
-| Read API | Off-chain (NestJS, Node.js) | Serves indexed operation and position data to the frontend. |
-| Web App | Browser (Next.js, React) | Prepares transaction requests for the user's wallets and displays deposit, loan and redemption status. |
+| Collateral Vault | Solidity, Ethereum Sepolia | Holds USTRY and releases it after an authenticated redemption or cancellation. |
+| Receipt Controller | Soroban, Stellar Testnet | Receives cross-chain messages and controls minting and burning of S-USTRY. |
+| Axelar | Ethereum Sepolia and Stellar Testnet | Authenticates and delivers cross-chain messages; Gas Service handles delivery fees. |
+| Blend | Stellar Testnet | Supplies lending liquidity through an isolated test pool, manages collateral, interest, repayment and liquidation. |
+| Oracle | Reflector, price publisher, SEP-40 adapter | Relays the Mainnet USTRY/USDC price to Stellar Testnet for Blend. |
+| Backend | NestJS, Node.js | Indexes finalized chain events and exposes a read-only API. |
+| Database | PostgreSQL | Stores operation status, position snapshots, chain evidence and checkpoints. |
+| Frontend | Next.js, React | Displays lending and bridge operations and prepares transactions for user wallets. |
 
 ## Who calls whom
-
-### Custody and messaging
 
 ```mermaid
 flowchart TB
   User["User wallets"]
-  Executor["Axelar executor or recovery caller"]
+  App["MultiLar Frontend"]
+  API["Backend: Read API"]
+  Indexer["Backend: Indexer"]
+  DB[("PostgreSQL")]
+  Publisher["Price publisher"]
+  Reflector["Reflector Mainnet"]
   subgraph Sepolia["Ethereum Sepolia"]
-    Token["USTRY ERC-20"]
-    Vault["CollateralVault"]
-    VG["Axelar EVM Gateway and Gas Service"]
-    Vault -->|"Exact ERC-20 transfer"| Token
-    Vault -->|"LOCK or CANCEL plus fee"| VG
+    Vault["Collateral Vault"]
+    USTRY["USTRY"]
+    EVM["Axelar Gateway / Gas Service"]
+    Vault -->|"Hold or release"| USTRY
+    Vault -->|"LOCK / CANCEL"| EVM
+    EVM -->|"Approved READY / RELEASE / ACK"| Vault
   end
   subgraph Stellar["Stellar Testnet"]
-    SG["Axelar Stellar Gateway and Gas Service"]
-    Controller["Receipt controller"]
-    Receipt["S-USTRY receipt"]
-    Controller -->|"Controller-authorized mint or burn"| Receipt
-    Controller -->|"READY, RELEASE or ACK plus fee"| SG
+    Controller["Receipt Controller"]
+    Receipt["S-USTRY"]
+    Pool["Blend Pool / Backstop"]
+    USDC["USDC"]
+    Adapter["SEP-40 Oracle Adapter"]
+    Gateway["Axelar Gateway / Gas Service"]
+    Gateway -->|"Approved LOCK / CANCEL"| Controller
+    Controller -->|"READY / RELEASE / ACK"| Gateway
+    Controller -->|"Mint / burn"| Receipt
+    Pool -->|"Collateral"| Receipt
+    Pool -->|"Loans / repayment"| USDC
+    Pool -->|"Read prices"| Adapter
   end
-  User -->|"Approve vault allowance"| Token
-  User -->|"Lock or request cancellation"| Vault
-  User -->|"Holder redeem or payer ACK"| Controller
-  Executor -->|"Execute approved Stellar message"| Vault
-  Executor -->|"Execute approved Sepolia message"| Controller
-  Controller -->|"Consume exact approval"| SG
-  Vault -->|"Consume exact approval"| VG
+  User -->|"Connect / sign"| App
+  App -->|"Wallet transactions"| Vault
+  App -->|"Wallet transactions"| Controller
+  App -->|"Wallet transactions"| Pool
+  App -->|"Read operations and positions"| API
+  API -->|"Read"| DB
+  Indexer -->|"Read finalized events"| Vault
+  Indexer -->|"Read gateway events"| EVM
+  Indexer -->|"Read gateway events"| Gateway
+  Indexer -->|"Read finalized events"| Controller
+  Indexer -->|"Read positions"| Pool
+  Indexer -->|"Read price status"| Adapter
+  Indexer -->|"Store evidence"| DB
+  Publisher -->|"Read USTRY/USDC"| Reflector
+  Publisher -->|"Publish original price and time"| Adapter
+  EVM <-->|"Axelar delivery"| Gateway
 ```
 
-Axelar observes outbound gateway events and establishes approval on the other chain. Approval validates the source alias, source peer, destination and full payload. The vault and controller check their own state before applying an approved message. Gas services fund delivery. A fee payer or keeper never gains payout authority. Custody authenticity depends on Axelar consensus approval on Sepolia, the Stellar Amplifier verifier/Gateway and the respective deployed governance/upgrade authorities. A compromised approval for the configured peer and exact domain can pass the bridge trust boundary, subject to endpoint business checks. Gas Service failure affects funding or delivery. If a gateway upgrade changes the verified deployment, the app pauses transaction preparation. The contracts are still callable directly.
-
-### Credit, pricing and observation
-
-```mermaid
-flowchart TB
-  subgraph Offchain["Off-chain processes"]
-    Wallet["Browser and wallet"]
-    Publisher["Scoped Testnet publisher"]
-    Observer["Read-only worker"]
-    API["Read-only HTTP API"]
-    DB[("PostgreSQL")]
-    Wallet -->|"Evidence and positions"| API
-    API -->|"Select"| DB
-    Observer -->|"Events and derived balances"| DB
-  end
-  Mainnet["Reflector Pulse on Stellar Mainnet"]
-  Sepolia["Vault and EVM Gateway"]
-  subgraph Stellar["Stellar Testnet"]
-    Adapter["SEP-40 adapter"]
-    Pool["Blend V2 pool"]
-    Backstop["Backstop"]
-    Assets["S-USTRY and USDC"]
-    Bridge["Controller and Stellar Gateway"]
-    Pool -->|"Fresh reserve prices"| Adapter
-    Pool -->|"Underlying transfers"| Assets
-    Pool -->|"Pool status and backstop"| Backstop
-  end
-  Publisher -->|"Read USTRY/USDC"| Mainnet
-  Publisher -->|"Signed price frame"| Adapter
-  Wallet -->|"User-authorized Blend submit"| Pool
-  Observer -->|"Closed-ledger events"| Bridge
-  Observer -->|"Finalized log and receipt evidence"| Sepolia
-  Observer -->|"Reserve and position reads"| Pool
-  Observer -->|"Latest price and pause status"| Adapter
-```
-
-A setup operator binds the bridge once. The pool admin configures reserves. The oracle publisher signs price updates and the guardian can pause publication or rotate the key while paused. A sponsor can pay eligible delivery fees, and an executor can submit an already approved message. The [contract chapter](smart-contract.md) and [bridge chapter](bridge-delivery.md) define exactly what each of these actors may authorize.
+Axelar approval and the destination contract's state checks are required before applying a cross-chain message. The publisher is trusted only for Testnet price updates. The backend, fee payer and keeper cannot authorize collateral release. See [Bridge delivery](bridge-delivery.md), [Oracle](oracle.md) and [Frontend](frontend.md).
 
 ## Loan lifecycle
 
-1. **Lock the collateral.** The borrower connects a Sepolia wallet and chooses a verified Stellar recipient. Once READY is confirmed on both chains, the borrower approves the exact vault allowance and signs the lock and its delivery fee. The vault records the lock and publishes LOCK.
-2. **Receive S-USTRY.** A delivery transaction consumes the Axelar approval on Stellar. The controller verifies the source, route and nonce. It records the deposit as minted and issues S-USTRY to the recipient in the same transaction. The borrower can proceed once those receipts are available in their wallet.
-3. **Borrow USDC.** The same borrower signs the ordered collateral-supply and borrow requests against Blend with their Stellar wallet. Blend holds the collateral, records shares and sends USDC. It checks applicable prices, liquidity and lending rules. The lender separately funds Blend by supplying USDC and can withdraw under pool rules.
-4. **Repay and withdraw.** The borrower repays the current USDC liability including accrued interest. They then withdraw the available collateral through a separate pool action once state and guards allow it.
-5. **Redeem.** The holder signs a redemption of available wallet receipts to a verified Sepolia address. The controller burns them, persists the instruction and publishes RELEASE atomically. The vault verifies the approved original message and releases the exact backing. The app reports completion from matched finalized evidence.
+```mermaid
+sequenceDiagram
+  actor U as User
+  participant V as Sepolia Vault
+  participant A as Axelar
+  participant C as Stellar Controller
+  participant B as Blend
+  participant O as Oracle Adapter
+  Note over U,V: Bridge READY confirmed; approve USTRY allowance
+  U->>V: Lock USTRY
+  V->>A: LOCK
+  A->>C: Execute approved LOCK
+  C-->>U: Mint S-USTRY
+  U->>B: Supply S-USTRY and borrow
+  B->>O: Read prices
+  B-->>U: USDC
+  U->>B: Repay USDC and interest
+  U->>B: Withdraw collateral
+  B-->>U: S-USTRY
+  U->>C: Redeem S-USTRY
+  Note over U,C: Burn receipts and send RELEASE atomically
+  C->>A: RELEASE
+  A->>V: Execute approved RELEASE
+  V-->>U: Release USTRY
+```
 
-Receipt rights follow the current holder. A recipient can redeem the S-USTRY they receive. Blend must return pledged receipts to the wallet before the holder can burn them.
+The user signs transactions on the corresponding chain through the frontend. The recipient of S-USTRY owns the redemption right. The frontend shows each cross-chain result only after matching finalized evidence.
 
-### Cancellation before mint
+- **Cancellation:** The original depositor can request cancellation after the deadline. LOCK and CANCEL are mutually exclusive terminal outcomes on Stellar. A successful cancellation requires an authenticated ACK before the vault refunds the depositor.
+- **Liquidation:** Blend controls the auction. The liquidation buyer repays the allocated debt, withdraws and redeems the acquired collateral. The borrower independently repays and redeems any remainder. This is a separate test, not a requirement for the healthy demo.
 
-The original depositor may request cancellation once the source deadline is met. The first successfully executed terminal action on Stellar decides the branch. If LOCK wins, the holder can redeem the minted receipts. If CANCEL wins, an authorized payer sends the stored cancellation acknowledgment, and the vault refunds the original depositor after verifying it. A delivery failure leaves the operation pending until the original message is recovered or its terminal branch is verified. The [bridge](bridge-delivery.md) defines the messages and the [contract](smart-contract.md#sepolia-token-and-vault) defines the deadline.
-
-### Liquidation and both exits
-
-In the separate liquidation test, a keeper opens the eligible auction through Blend once upstream conditions are satisfied. The liquidation buyer uses their own wallet and funds to assume the allocated auction debt and collateral. They repay their assumed debt, withdraw available S-USTRY and redeem it. The borrower separately repays the remaining debt and withdraws and redeems the remaining collateral. The two exits reconcile independently. See [Blend liquidation](smart-contract.md#split-liquidation-and-exits).
+See [Smart contracts](smart-contract.md) for contract functions and [Bridge delivery](bridge-delivery.md) for message recovery.
 
 ## Units and encoding
 
-USTRY uses 18 decimals on Sepolia. S-USTRY and USDC use 7 decimals on Stellar Testnet. The [bridge wire](bridge-delivery.md#route-identity-and-units) defines the exact raw-unit conversion, bounds and byte formats. The [oracle](oracle.md#contract-abi) defines the price scale and the [API](api.md) defines its JSON representation of quantities.
+| Value | Decimals |
+|---|---:|
+| USTRY | 18 |
+| S-USTRY | 7 |
+| USDC | 7 |
+| USTRY/USDC price | 14 |
+
+Use integer amounts. Exact conversions and message encoding are defined in [Bridge delivery](bridge-delivery.md#route-identity-and-units); HTTP quantities in [API](api.md).
 
 ## Conservation
 
-Normalize all terms to receipt raw units. Compare finalized balances at chain heights that include the source transaction for every destination event counted. In receipt units, vault backing L equals receipt supply S plus locks awaiting mint or cancellation M, burns awaiting release R, and cancellations awaiting refund Q.
-
-| Effect | Normalized change |
-|---|---|
-| Lock | +L, +M |
-| Mint | -M, +S |
-| Transfer/Blend pledge or loan | No change |
-| Holder redemption commits | -S, +R |
-| Source release | -R, -L |
-| Stellar cancel wins | -M, +Q |
-| Source refund | -Q, -L |
-
-Direct vault donations are excluded from accounted backing. If the two chains are observed at mismatched heights, the balance comparison is incomplete. Receipts do not track their originating deposit.
+Vault backing equals receipt supply plus pending mints, pending releases and pending refunds, measured at compatible finalized chain heights. Direct donations are excluded from accounted backing. The [database reconciliation rules](database.md#operation-status-and-balance-reconciliation) define the comparison.

@@ -19,8 +19,8 @@ MultiLar lets a user lock USTRY on Sepolia and borrow USDC on Stellar Testnet. T
 | SEP-40 Oracle Adapter | Stellar Testnet | Accepts USTRY/USDC updates and gives Blend the S-USTRY price and a unit price for USDC. |
 | Indexer | Off-chain | Reads finalized records from both chains and matches the evidence for deposits, redemptions and refunds. |
 | PostgreSQL | Off-chain | Stores chain evidence, indexing checkpoints, operation status and position snapshots. |
-| Read API | Off-chain | Serves indexed operation and position data to the frontend. |
-| Web App | Browser | Prepares transaction requests for the user's wallets and displays deposit, loan and redemption status. |
+| Read API | Off-chain (NestJS, Node.js) | Serves indexed operation and position data to the frontend. |
+| Web App | Browser (Next.js, React) | Prepares transaction requests for the user's wallets and displays deposit, loan and redemption status. |
 
 ## Who calls whom
 

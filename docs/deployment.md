@@ -6,9 +6,26 @@ The target is Ethereum Sepolia and Stellar Testnet, with one mock collateral ass
 
 ## Dependencies
 
-Solidity 0.8.28, Foundry 1.5.1, OpenZeppelin c64a1edb67b6e3f4a15cca8909c9482ad33a02b0 and Axelar EVM 30196ca7cb9479fd5f79f0668523bd2a488093ed per the [prototype's dependency pins](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/product/evm/bootstrap.sh). Rust 1.93.0, wasm32v1-none, Soroban SDK 25.3.1 and Axelar Stellar 6bcf034cd2cacc1899d2231c9b9cd362f4c6e2eb. Node 22 LTS (22.12 or later), TypeScript 5.9, React 19, Vite 7, PostgreSQL 17, pg 8, ethers 6.15.0, Stellar SDK 14.4.2 and Varial SDK 7.0.0. Pin exact compatible patched releases, lockfile, ABI and build/digest at implementation release. Serve the static React/Vite build and the Node read API behind TLS. No SSR, framework runtime or user-auth service is required. Compose connects proxy/API/worker/DB without public DB sockets. The publisher runs separately with signer-specific secrets. [Vite 7 engines](https://github.com/vitejs/vite/blob/v7.3.5/packages/vite/package.json), [Node 22 HTTP](https://nodejs.org/docs/latest-v22.x/api/http.html)
+| Component | Technology |
+|---|---|
+| Ethereum Smart Contracts | Solidity, Foundry, OpenZeppelin |
+| Stellar Smart Contracts | Rust, Soroban SDK |
+| Cross-chain Messaging | Axelar |
+| Oracle | Reflector |
+| Lending Protocol | Blend |
+| Backend | NestJS, Node.js, TypeScript |
+| Frontend | Next.js, React, TypeScript |
+| Database | PostgreSQL |
+| Blockchain SDKs | ethers.js, Stellar SDK, Varial SDK |
+| Infrastructure | Docker, Docker Compose |
 
-### Official fixture artifacts
+## Infrastructure
+
+Docker Compose connects the Next.js frontend, NestJS read API, indexer, PostgreSQL and reverse proxy. Serve the frontend and API behind TLS. Keep PostgreSQL on a private network. Wallet operations run in the browser; the API remains read-only. Run the oracle publisher separately with dedicated signing credentials.
+
+Record exact compatible dependency releases, lockfiles and build digests in implementation manifests. Retain the [prototype dependency pins](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/product/evm/bootstrap.sh) and [previous dependency baseline](https://github.com/PotTy000/MultiLar/blob/a9a15f2e142c6b93ea958b60bccb41e983ae0141/docs/deployment.md#dependencies) as compatibility references.
+
+## Official fixture artifacts
 
 | Label | Pinned release | SHA-256 of Wasm bytes |
 |---|---|---|

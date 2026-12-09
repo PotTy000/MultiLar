@@ -110,11 +110,11 @@ The indexer matches records by transaction event position. Controller event topi
 
 | Symbol | Data |
 |---|---|
-| mint_v1 | (holder:Address,units:u64) |
-| redeem_v1 | (holder:Address,evm_recipient:BytesN<20>,units:u64) |
-| cancel_v1 | (digest:BytesN<32>,units:u64) |
-| ack_v1 | (digest:BytesN<32>,units:u64,payer:Address) |
-| ready_v1 | (config_digest:BytesN<32>,payer:Address) with nonce 1 |
+| mint | (holder:Address,units:u64) |
+| redeem | (holder:Address,evm_recipient:BytesN<20>,units:u64) |
+| cancel | (digest:BytesN<32>,units:u64) |
+| ack | (digest:BytesN<32>,units:u64,payer:Address) |
+| ready | (config_digest:BytesN<32>,payer:Address) with nonce 1 |
 
 **Errors**
 

@@ -36,11 +36,11 @@ Match source event and gateway event first within one successful transaction. Re
 
 | Leg | Source proof | Destination proof |
 |---|---|---|
-| LOCK | EVM Locked plus exact vault outbound ContractCall, same tx and canonical log position. Sender/depositor from event, recipient from wire. | Stellar approved/consumed original ID with exact source alias/peer/bytes/hash, controller mint_v1 in successful same call and corroborating receipt mint. Stored Minted digest can corroborate the link. |
-| CANCEL | Original LOCK plus CancelRequested(digest,units), original nonce and same-call Gateway bytes. | Approved original CANCEL and cancel_v1 same exec, matching persistent terminal Cancelled digest/units. |
-| ACK | ACK reconstruction from terminal Cancelled and ack_v1, source Gateway outbound same tx with matching digest/units. | EVM exact approved command and successful CancelRefunded from vault same invocation/command, original depositor and exact units plus custody delta. |
-| RELEASE | Controller redeem_v1, actual receipt burn and outbound original RELEASE, same successful tx. Holder from event, recipient/units from wire. | EVM exact approved command with Released in successful vault invocation, matching nonce/recipient/units and custody delta. |
-| READY | Controller ready_v1 and source original payload/fingerprint. | Exact approved command, matching Ready, bound vault guard true. Both evidence records remain in the deployment log. |
+| LOCK | EVM Locked plus exact vault outbound ContractCall, same tx and canonical log position. Sender/depositor from event, recipient from wire. | Stellar approved/consumed original ID with exact source alias/peer/bytes/hash, controller mint in successful same call and corroborating receipt mint. Stored Minted digest can corroborate the link. |
+| CANCEL | Original LOCK plus CancelRequested(digest,units), original nonce and same-call Gateway bytes. | Approved original CANCEL and cancel same exec, matching persistent terminal Cancelled digest/units. |
+| ACK | ACK reconstruction from terminal Cancelled and ack, source Gateway outbound same tx with matching digest/units. | EVM exact approved command and successful CancelRefunded from vault same invocation/command, original depositor and exact units plus custody delta. |
+| RELEASE | Controller redeem, actual receipt burn and outbound original RELEASE, same successful tx. Holder from event, recipient/units from wire. | EVM exact approved command with Released in successful vault invocation, matching nonce/recipient/units and custody delta. |
+| READY | Controller ready and source original payload/fingerprint. | Exact approved command, matching Ready, bound vault guard true. Both evidence records remain in the deployment log. |
 
 [Gateway join rules](bridge-delivery.md#authorization-and-replay) determine approval evidence. Join only verified event identities, route and raw bytes. When membership or unique match is unproven use delivery/destination-only or overlay history/conflict. Keep the original event without linking it to a pending operation until the match is verified.
 

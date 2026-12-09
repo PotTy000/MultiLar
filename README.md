@@ -17,7 +17,7 @@ Start with the architecture for the loan lifecycle and custody boundaries. Use t
 | [Frontend](docs/frontend.md) | Pages, wallet selection, signing and recovery after reload |
 | [Oracle](docs/oracle.md) | Reflector reads, publisher authorization and SEP-40 adapter |
 | [Bridge delivery](docs/bridge-delivery.md) | Axelar message bytes, approval, replay and recovery |
-| [Deployment](docs/deployment.md) | Source paths, dependencies, manifest, ordering and fee controls |
+| [Deployment](docs/deployment.md) | Dependencies, manifest, deployment order and fee controls |
 | [Testing](docs/testing.md) | Acceptance cases and expected outcomes |
 | [Decisions and risks](docs/decisions-and-risks.md) | Product boundaries, rationale and remaining risks |
 | [Sprints](docs/sprints.md) | Development packages in dependency order |

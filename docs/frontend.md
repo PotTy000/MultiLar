@@ -4,7 +4,7 @@ The browser reads indexed status using the [read API](api.md) and prepares trans
 
 Use USTRY, S-USTRY and USDC on the deposit, position and redemption screens as applicable. Resolve wallet and pool asset addresses from the manifest.
 
-Source modules are listed in [deployment](deployment.md#code-and-dependencies). The contract chapter owns the [vault ABI](smart-contract.md#sepolia-token-and-vault), [controller ABI](smart-contract.md#stellar-controller) and [Blend ABI](smart-contract.md#blend-pool-interfaces-and-ownership). The browser uses those same contracts for every wallet request.
+The contract chapter owns the [vault ABI](smart-contract.md#sepolia-token-and-vault), [controller ABI](smart-contract.md#stellar-controller) and [Blend ABI](smart-contract.md#blend-pool-interfaces-and-ownership). The browser uses those same contracts for every wallet request.
 
 ## Pages
 

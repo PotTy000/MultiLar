@@ -2,7 +2,7 @@
 
 The indexer reads finalized chain data, records immutable evidence and derives application views. PostgreSQL stores those views and replay checkpoints. The API reads the views through a SELECT-only role. Chain contracts are authoritative for asset balances, permissions and finality. This chapter specifies the indexer's data ownership, schema and reduction rules. The [API chapter](api.md) defines the presentation types.
 
-The observer source and migrations live under `product/app/observer/`. Module locations and dependencies are specified in [deployment](deployment.md#code-and-dependencies). The oracle publisher has a separate private [outbox](oracle.md#publisher-and-operations).
+The [deployment chapter](deployment.md#dependencies) lists the indexer's dependencies. The oracle publisher has a separate private [outbox](oracle.md#publisher-and-operations).
 
 ## Indexing finalized events
 

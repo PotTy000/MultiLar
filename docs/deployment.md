@@ -4,21 +4,9 @@
 
 The target is Ethereum Sepolia and Stellar Testnet, with one mock collateral asset and an isolated Blend pool. Reflector reads use Stellar Mainnet. The publisher sends transactions only to its configured Testnet adapter. All stages below describe a future authorized deployment.
 
-## Code and dependencies
+## Dependencies
 
-These paths refer to the implementation repository.
-
-| Path | Contents |
-|---|---|
-| `product/evm/src/{UstryToken,CollateralVault,CollateralWire}.sol` | USTRY token, collateral vault and Solidity codec. |
-| `product/stellar/wire/src/lib.rs`, `product/stellar/controller/src/lib.rs`, `product/stellar/receipt/src/lib.rs` | Rust wire, derived Gateway executable and restricted token. |
-| `product/stellar/oracle/src/lib.rs`, `product/stellar/fixture-bootstrap/src/lib.rs` | SEP-40 adapter and scoped atomic bootstrap. |
-| `product/app/shared/src/{manifest,wire,interfaces}.ts` | Read deployment configuration, verify hashes and share types between the app and indexer. |
-| `product/app/observer/src/{worker,evm,stellar,projection,api}.ts`, `product/app/observer/migrations/` | Separate worker and HTTP processes, index/read ownership and SQL migrations. |
-| `product/app/web/src/{main,routes,actions}.tsx`, `product/app/web/src/wallets/{evm,stellar}.ts` | Static UI, operation intent state, signer adapter. |
-| `product/app/oracle-relayer/src/{main,source,outbox,publisher}.ts`, `scripts/testnet/` | Isolated Testnet publisher and authorized setup/fee observation tooling. |
-
-Solidity 0.8.28, Foundry 1.5.1, OpenZeppelin c64a1edb67b6e3f4a15cca8909c9482ad33a02b0 and Axelar EVM 30196ca7cb9479fd5f79f0668523bd2a488093ed per [source pins](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/product/evm/bootstrap.sh). Rust 1.93.0, wasm32v1-none, Soroban SDK 25.3.1 and Axelar Stellar 6bcf034cd2cacc1899d2231c9b9cd362f4c6e2eb. Node 22 LTS (22.12 or later), TypeScript 5.9, React 19, Vite 7, PostgreSQL 17, pg 8, ethers 6.15.0, Stellar SDK 14.4.2 and Varial SDK 7.0.0. Pin exact compatible patched releases, lockfile, ABI and build/digest at implementation release. Serve the static React/Vite build and the Node read API behind TLS. No SSR, framework runtime or user-auth service is required. Compose connects proxy/API/worker/DB without public DB sockets. The publisher runs separately with signer-specific secrets. [Vite 7 engines](https://github.com/vitejs/vite/blob/v7.3.5/packages/vite/package.json), [Node 22 HTTP](https://nodejs.org/docs/latest-v22.x/api/http.html)
+Solidity 0.8.28, Foundry 1.5.1, OpenZeppelin c64a1edb67b6e3f4a15cca8909c9482ad33a02b0 and Axelar EVM 30196ca7cb9479fd5f79f0668523bd2a488093ed per the [prototype's dependency pins](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/product/evm/bootstrap.sh). Rust 1.93.0, wasm32v1-none, Soroban SDK 25.3.1 and Axelar Stellar 6bcf034cd2cacc1899d2231c9b9cd362f4c6e2eb. Node 22 LTS (22.12 or later), TypeScript 5.9, React 19, Vite 7, PostgreSQL 17, pg 8, ethers 6.15.0, Stellar SDK 14.4.2 and Varial SDK 7.0.0. Pin exact compatible patched releases, lockfile, ABI and build/digest at implementation release. Serve the static React/Vite build and the Node read API behind TLS. No SSR, framework runtime or user-auth service is required. Compose connects proxy/API/worker/DB without public DB sockets. The publisher runs separately with signer-specific secrets. [Vite 7 engines](https://github.com/vitejs/vite/blob/v7.3.5/packages/vite/package.json), [Node 22 HTTP](https://nodejs.org/docs/latest-v22.x/api/http.html)
 
 ### Official fixture artifacts
 

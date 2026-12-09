@@ -2,6 +2,8 @@
 
 The browser reads indexed status using the [read API](api.md) and prepares transaction requests against the active deployment. It verifies the exact chain, signer and current contract state before it asks a wallet to sign. Sepolia actions use the connected EVM signer. Stellar actions use the connected Stellar signer. The app does not receive custody keys or authorize a user action on behalf of a wallet.
 
+Use USTRY, S-USTRY and USDC on the deposit, position and redemption screens as applicable. Resolve wallet and pool asset addresses from the manifest.
+
 Source modules are listed in [deployment](deployment.md#code-and-dependencies). The contract chapter owns the [vault ABI](smart-contract.md#sepolia-token-and-vault), [controller ABI](smart-contract.md#stellar-controller) and [Blend ABI](smart-contract.md#blend-pool-interfaces-and-ownership). The browser uses those same contracts for every wallet request.
 
 ## Pages
@@ -18,7 +20,7 @@ Source modules are listed in [deployment](deployment.md#code-and-dependencies). 
 
 | User action | Live checks before preparation | State shown after submission |
 |---|---|---|
-| Lock collateral | Validate Sepolia identity and signer, route READY, vault allowance and token balance, Stellar destination and exact representable amount. Preflight the exact payable call and fee bounds. | Show source confirmation and receipt mint as separate milestones. A finalized lock with pending delivery is shown as locked, awaiting receipt. |
+| Lock collateral | Validate Sepolia identity and signer, route READY, vault allowance and token balance, Stellar destination and exact representable amount. Preflight the exact payable call and fee bounds. | Show source confirmation and receipt mint as separate milestones. A finalized lock with pending delivery is shown as USTRY locked, awaiting S-USTRY. |
 | Supply and borrow | Verify the connected Stellar borrower's available S-USTRY, active reserve and pool, fresh USTRY/USDC observation and available reserve quotes, available USDC and exact ordered Blend call. | Show the verified wallet and position changes after successful Stellar finality. Pending receipt delivery gives no new spendable balance. |
 | Repay | Read exact current liability and wallet funds for the gross transfer and fees. Prepare the action only if Blend preflight succeeds. | Show the confirmed repayment and remaining debt. Render collateral withdrawal as a separate action. |
 | Withdraw | Check the coherent position, actual pool cash, current auction evidence and the matching Blend withdrawal request. Revalidate each separately from repayment. | Show the receipt entering the wallet only after finalized evidence. |

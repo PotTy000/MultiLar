@@ -1,6 +1,6 @@
 # Oracle
 
-An authorized Testnet publisher reads the USTRY/USDC price on Stellar Mainnet and sends the same value and original observation time to the Testnet adapter. The adapter prices S-USTRY in USDC and gives Blend a unit price for the Testnet USDC reserve. The publisher is trusted to report the Mainnet observation and has authority only over this deployment's price updates. Blend applies its own lending and liquidation rules.
+An authorized Testnet publisher reads the USTRY/USDC price on Stellar Mainnet and sends the same value and original observation time to the Testnet adapter. The Mainnet feed references Mainnet USTRY and USDC. The adapter applies that quote to S-USTRY and returns a unit quote for the distinct USDC contract configured in the Testnet pool. The publisher is trusted to report the Mainnet observation and has authority only over this deployment's price updates. Blend applies its own lending and liquidation rules.
 
 ## Verify the Reflector feed
 

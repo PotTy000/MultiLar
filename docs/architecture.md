@@ -1,6 +1,6 @@
 # Architecture
 
-MultiLar lets a user lock USTRY on Sepolia and borrow USDC on Stellar Testnet. The Sepolia vault holds the original token. MultiLar issues S-USTRY on Stellar, and the borrower supplies it to Blend as collateral. The Sepolia test token uses Etherfuse USTRY as its price reference. S-USTRY can be redeemed for the USTRY held in the vault. The Blend pool uses USDC on Stellar Testnet.
+MultiLar lets a user lock USTRY on Sepolia and borrow USDC on Stellar Testnet. The Sepolia vault holds the original token. MultiLar issues S-USTRY on Stellar, and the borrower supplies it to Blend as collateral. Reflector's Stellar Mainnet USTRY/USDC feed provides the price reference for the Sepolia test token. S-USTRY can be redeemed for the USTRY held in the vault. The Blend pool uses USDC on Stellar Testnet.
 
 ## Components
 
@@ -9,7 +9,7 @@ MultiLar lets a user lock USTRY on Sepolia and borrow USDC on Stellar Testnet. T
 | USTRY | Sepolia | Mock collateral token that users lock in the vault. |
 | Collateral Vault | Sepolia | Holds USTRY, submits lock and cancellation messages, and releases collateral after an authenticated redemption or cancellation. |
 | Receipt Controller | Stellar Testnet | Checks incoming lock and cancellation messages, authorizes receipt minting and burning, and submits redemption messages. |
-| S-USTRY Receipt Token | Stellar Testnet | Records balances of transferable receipts backed by USTRY. |
+| S-USTRY | Stellar Testnet | Records balances of transferable receipts backed by USTRY. |
 | Axelar Gateway | Axelar contracts on Sepolia and Stellar Testnet | Records outbound messages and verifies exact approvals for inbound execution. |
 | Axelar Gas Service | Axelar contracts on Sepolia and Stellar Testnet | Accepts initial delivery fees and top-ups for cross-chain messages. |
 | Blend Pool | Blend contract on Stellar Testnet | Holds supplied assets, lends USDC against S-USTRY, and manages repayment, interest and liquidation. |
@@ -112,7 +112,7 @@ In the separate liquidation test, a keeper opens the eligible auction through Bl
 
 ## Units and encoding
 
-The Sepolia ERC-20 has 18 decimals. S-USTRY and USDC use 7. The [bridge wire](bridge-delivery.md#route-identity-and-units) defines the exact raw-unit conversion, bounds and byte formats. The [oracle](oracle.md#contract-abi) defines the price scale and the [API](api.md) defines its JSON representation of quantities.
+USTRY uses 18 decimals on Sepolia. S-USTRY and USDC use 7 decimals on Stellar Testnet. The [bridge wire](bridge-delivery.md#route-identity-and-units) defines the exact raw-unit conversion, bounds and byte formats. The [oracle](oracle.md#contract-abi) defines the price scale and the [API](api.md) defines its JSON representation of quantities.
 
 ## Conservation
 

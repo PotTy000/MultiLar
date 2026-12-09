@@ -27,7 +27,7 @@ Start with the architecture for the loan lifecycle and custody boundaries. Use t
 | Term | Meaning |
 |---|---|
 | USTRY | Sepolia test collateral held by the vault |
-| S-USTRY | Transferable Stellar receipt backed by the mock collateral |
+| S-USTRY | Transferable token on Stellar Testnet. Each S-USTRY represents one Sepolia USTRY. |
 | USDC | Testnet stablecoin borrowed from Blend. Its issuer and contract are fixed in the deployment manifest. |
 | Domain | Bridge route identity derived from the configured network, contracts and alias |
 | Redemption | Burn of a holder's receipts on Stellar followed by release to the authorized address on Sepolia |

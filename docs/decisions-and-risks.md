@@ -4,7 +4,7 @@
 
 | Decision | Rationale and design consequence |
 |---|---|
-| Use one securities mock on Sepolia | The route demonstrates a tokenized securities use case with USTRY. Stocks, ETFs and bonds define the product category. Base and other assets remain research scope. See [asset scope and route decisions](https://github.com/PotTy000/MultiLar/tree/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/decisions). |
+| Use one securities mock on Sepolia | The route uses the Sepolia USTRY test token as collateral and Reflector's Stellar Mainnet USTRY/USDC feed as the price reference. Stocks, ETFs and bonds define the product category. Base and other assets remain research scope. See [asset scope and route decisions](https://github.com/PotTy000/MultiLar/tree/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/decisions). |
 | Issue a transferable asset-specific receipt | S-USTRY isolates custody from lending and carries the right to redeem backing. Holder-authorized redemption preserves that claim. Ordinary positive burns are disabled. The [receipt ABI](smart-contract.md#receipt-token-and-archival) records the selected SEP-41 subset. |
 | Use Axelar and a one-time setup binding | Fixed peers, authenticated READY, exact message matching and replay keys protect the route. Cancellation requires a terminal no-mint acknowledgment. See [Bridge delivery](bridge-delivery.md). |
 | Derive deployment identity from actual chain and contract bindings | Persist the [route domain](bridge-delivery.md#route-identity-and-units) and verified chain anchors with evidence. The plan digest identifies setup records only. A chain reset requires a new deployment and a new domain. |

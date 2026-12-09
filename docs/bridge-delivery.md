@@ -2,9 +2,9 @@
 
 ## Route identity and units
 
-A route binds one source token and vault on EIP-155 chain 11155111 to one controller and receipt on Stellar Testnet. Configure Gateway, Gas Service, XLM SAC and exact Axelar aliases through [deployment](deployment.md). An EVM address is 20 raw bytes with canonical lowercase 0x spelling for app metadata. A Stellar peer is a canonical uppercase 56-character contract StrKey, checksum verified. Signed gateway peer fields retain their original spelling for approval queries. Stellar Testnet network ID is SHA-256 of UTF-8 `Test SDF Network ; September 2015`.
+The route binds USTRY and its vault on Ethereum Sepolia (EIP-155 chain 11155111) to the S-USTRY contract and its controller on Stellar Testnet. Configure Gateway, Gas Service, XLM SAC and exact Axelar aliases through [deployment](deployment.md). An EVM address is 20 raw bytes with canonical lowercase 0x spelling for app metadata. A Stellar peer is a canonical uppercase 56-character contract StrKey, checksum verified. Signed gateway peer fields retain their original spelling for approval queries. Stellar Testnet network ID is SHA-256 of UTF-8 `Test SDF Network ; September 2015`.
 
-The amount factor is 100000000000 source raw units per receipt raw unit. Positive wire amount is u64, capped at 1000000000000 per amount and aggregate in vault accounting. Reject nonmultiples of the factor before debit and check multiplication on release/refund. No float, price or rounding enters custody conversion.
+The amount factor is 100000000000 USTRY raw units per S-USTRY raw unit. Positive wire amount is u64, capped at 1000000000000 per amount and aggregate in vault accounting. Reject nonmultiples of the factor before debit and check multiplication on release/refund. No float, price or rounding enters custody conversion.
 
 `domain = SHA256(ASCII("MultiLar collateral v1") || BE64(11155111) || source_token[20] || vault[20] || SHA256(UTF8(stellar_alias)) || SHA256(UTF8(controller_strkey)))`.
 

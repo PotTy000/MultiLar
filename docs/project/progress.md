@@ -2,7 +2,15 @@
 
 > Owner-directed pre-implementation sequence (2026-12-08 ICT): retain the completed architecture-level Technical Design Gate; next complete detailed System Design in order Database → Backend → Frontend, with explicit smart-contract, messaging and external protocol interface dependencies reconciled at every step. Then produce and review the indexed Technical Decision Document (TDD) package as the implementation baseline, following the supplied TOSBI TDD repository's documentation style, not its product-specific rules. No GitHub issues or issue-based task board. Use repository Markdown and existing checkpoint/decision records. Implementation requires completed TDD acceptance and a separate explicit execution request; no code, migration execution, build, simulation, deployment or transaction in these preparatory stages. See [handoff workflow](pre-implementation-workflow.md).
 
-## Current checkpoint — revised TDD Acceptance Gate PASS (2026-12-08 ICT)
+## Current checkpoint — Superpowers architecture revision (2026-12-09 ICT)
+
+Owner authorized a design-only TDD revision using the installed Superpowers skills, with retrospective owner review of routine decisions. Baseline main `75d074e4f52db5b12b23e3a8f56a7e761d084ecf`. The earlier acceptance below applies to its reviewed revision only; current TDD acceptance is pending reassessment. Architecture-level product decisions remain unchanged. Do not recreate a separate business-flow.md.
+
+Architecture documentation changed at `dcbc8bd7c0b9423325adf64ce2d2ba712e1c917f`. Directly inspected the supplied TOSBI archive's docs/architecture.md; retained its four-section organization. Compared MultiLar frontend, smart-contract, backend and oracle call definitions. Separated browser/wallet, token/vault, controller/receipt and gateway/gas-service targets; added grouped system overview and corrected observer pull semantics. Read-back matched submitted content. Static checks covered section count, distinct targets, token approval, observer pull, retained accounting and balanced fences. No Mermaid rendering, independent subagent Builder Check or full package reassessment was performed. No runtime evidence added.
+
+Reopen the affected TDD-R02, TDD-R07 and TDD-R08 review scope; prior evidence remains historical or valid within its original scope. Next: review remaining lifecycle sequences against exact interfaces, then reconcile dependent documents and perform Builder Check (explicitly label self-review if subagent capability is unavailable), full acceptance reassessment and owner review. Do not proceed to implementation planning or code. No new material product decision.
+
+## Historical checkpoint — revised TDD Acceptance Gate PASS (2026-12-08 ICT)
 
 Started from main `816fe835010fdc9437600149b757f6ba7ea021e2`; reviewed the revised content at `48828116c2e4939c2ffb15690203be0a9f708e54`. [Revised TDD assessment](../tdd/decisions-and-risks.md#revised-acceptance-assessment) records criterion-level PASS at design scope. All twelve TDD files were read back at that immutable content revision; the complete diff contains documentation paths only. Final acceptance/status records are committed after the reviewed content and read back at their resulting commit.
 

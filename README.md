@@ -2,9 +2,7 @@
 
 MultiLar lets a borrower lock USTRY on Ethereum Sepolia, receive S-USTRY on Stellar Testnet and pledge it to borrow USDC from Blend. After repayment and collateral withdrawal, a holder can redeem S-USTRY for the corresponding USTRY.
 
-## How to use it
-
-Start with the architecture for the loan lifecycle and custody boundaries. Use the contract, bridge and oracle chapters for on-chain interfaces. Use the database, API and frontend chapters to follow evidence from a finalized chain event to a wallet action. Deployment defines the test environment, and testing defines what must be demonstrated.
+This document defines the testnet design; implementation and runtime acceptance are separate.
 
 ## Contents
 
@@ -12,12 +10,12 @@ Start with the architecture for the loan lifecycle and custody boundaries. Use t
 |---|---|
 | [Architecture](docs/architecture.md) | Components, callers, user flows and collateral accounting |
 | [Smart contracts](docs/smart-contract.md) | Sepolia vault, Stellar controller, receipt and Blend integration |
-| [Database](docs/database.md) | PostgreSQL tables, finality, event matching and projections |
-| [Read API](docs/api.md) | HTTP routes, response types and errors |
+| [Database](docs/database.md) | Five PostgreSQL tables, indexing and reconciliation |
+| [Read API](docs/api.md) | Five read-only endpoints and response types |
 | [Frontend](docs/frontend.md) | Pages, wallet selection, signing and recovery after reload |
 | [Oracle](docs/oracle.md) | Reflector reads, publisher authorization and SEP-40 adapter |
 | [Bridge delivery](docs/bridge-delivery.md) | Axelar message bytes, approval, replay and recovery |
-| [Deployment](docs/deployment.md) | Dependencies, configuration, deployment order and fee controls |
+| [Deployment](docs/deployment.md) | Dependencies, configuration, deployment order and verified configuration |
 | [Testing](docs/testing.md) | Acceptance cases and expected outcomes |
 
 ## Glossary

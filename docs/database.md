@@ -28,7 +28,7 @@ Store Stellar event ID separately from cursor. Retain ledger transaction ordinal
 **Common validation**
 
 - Store verified header hashes for every covered finalized height, including empty range boundaries. On conflicting hash, preserve accepted records, stop the affected height and dependents, freeze watermark advancement and compare providers.
-- Require exact contract/topics, closed ledger and linked successful transaction metadata. Leave unknown sender, beneficiary or nonce null.
+- Require exact emitter, topics, ABI, closed ledger and linked successful transaction metadata. The controller `mint` carries domain/nonce and business units; the receipt token `mint` is the SEP-41 supply event with holder topic and i128 amount. Match both by emitter and invocation lineage, not name. Leave unknown sender, beneficiary or nonce null.
 - Store event ABI bytes separately from wire payload. EVM: UTF-8 RFC 8785 JSON `{topics: ordered 0x hex array,data:0x hex}`. Stellar: canonical ContractEvent XDR.
 - Retain matched raw gateway bytes, business SHA-256 and transport Keccak hashes when present.
 - Record READY in the deployment log, not the user operations list.
@@ -126,7 +126,7 @@ PK (domain,kind,nonce,leg,provenance,ref). FK (domain,kind,nonce) to operations.
 | cursor | text, nullable, in-flight page diagnostics only |
 | verified_headers | jsonb, map of decimal height to verified hash and observed time, with conflicting hashes retained |
 
-PK (domain,chain,stream). Keep every verified height including empty heights; do not discard header evidence when advancing the watermark. Compare hashes across streams for the same domain/chain/height before accepting new facts. Serialize header validation and writes for the same domain and chain with a transaction-scoped lock; retain independent stream session locks. Use the same lock order for all writers. Store header history in this table rather than a separate chain_boundary table; bounded update ranges and database growth must be reviewed during implementation.
+PK (domain,chain,stream). Keep every verified height including empty heights; do not discard header evidence when advancing the watermark. Compare hashes across streams for the same domain/chain/height before accepting new facts. Serialize header validation and writes for the same domain and chain with a transaction-scoped lock; retain independent stream session locks. Use the same lock order for all writers. Store header history in this table. Bound each committed scan range and measure row size, write amplification and lock contention during implementation; never discard evidence to improve performance. If the design cannot support the target test workload, review storage layout within the five-table boundary before release.
 
 **`positions`**
 
@@ -153,7 +153,7 @@ Deployment configuration and historical compatible attachments are kept in the e
 **Write transaction**
 
 1. Use a dedicated session to acquire `pg_try_advisory_lock(bigint)` for (domain,chain,stream). Key = signed first eight bytes of SHA-256 of RFC 8785 tuple encoding. Skip if held. Release once with `pg_advisory_unlock(bigint)` or close the session.
-2. Fetch RPC pages outside SQL. Inside a transaction, lock and verify checkpoint/configuration, acquire the chain-scoped transaction lock, compare and append verified headers in checkpoints and event facts, and insert missing operations by conflict-safe PK when units are known.
+2. Fetch RPC pages outside SQL. Inside a transaction, acquire the chain-scoped transaction lock before locking checkpoint rows and verifying checkpoint/configuration, compare and append verified headers in checkpoints and event facts, and insert missing operations by conflict-safe PK when units are known.
 3. Lock affected operation rows in stable PK order before reading all reducer evidence. Attach uniquely matched event references, recompute state, advance completed ranges and commit together. Unique keys and row locks protect overlapping streams.
 4. Repeated immutable bytes are a no-op; stronger evidence is required for promotion. Retain divergent bytes and provenance by digest in conflicts, never overwrite the original. Unknown operations without units remain raw evidence.
 5. Record source/destination independently; fill missing fields only from exact matches. Update version and updated_at only when visible data/state/overlays change.
@@ -168,7 +168,7 @@ Match source event and gateway event first within one successful transaction. Re
 
 | Leg | Source proof | Destination proof |
 |---|---|---|
-| LOCK | EVM Locked plus exact vault outbound ContractCall, same tx and canonical log position. Sender/depositor from event, recipient from wire. | Stellar approved/consumed original ID with exact source alias/peer/bytes/hash, controller mint in successful same call and corroborating receipt mint. Stored Minted digest can corroborate the link. |
+| LOCK | EVM Locked plus exact vault outbound ContractCall, same tx and canonical log position. Sender/depositor from event, recipient from wire. | Stellar approved/consumed original ID with exact source alias/peer/bytes/hash, controller mint in successful same call and corroborating receipt-token mint. Stored Minted digest can corroborate the link. |
 | CANCEL | Original LOCK plus CancelRequested(digest,units), original nonce and same-call Gateway bytes. | Approved original CANCEL and cancel same exec, matching persistent terminal Cancelled digest/units. |
 | ACK | ACK reconstruction from terminal Cancelled and ack, source Gateway outbound same tx with matching digest/units. | EVM exact approved command and successful CancelRefunded from vault same invocation/command, original depositor and exact units plus custody delta. |
 | RELEASE | Controller redeem, actual receipt burn and outbound original RELEASE, same successful tx. Holder from event, recipient/units from wire. | EVM exact approved command with Released in successful vault invocation, matching nonce/recipient/units and custody delta. |

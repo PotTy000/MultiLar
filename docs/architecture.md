@@ -4,16 +4,18 @@ MultiLar locks USTRY on Ethereum Sepolia and issues S-USTRY on Stellar Testnet. 
 
 ## Components
 
-| Component | Technology / Network | Role |
+| Component | Execution | Role |
 |---|---|---|
-| Collateral Vault | Solidity, Ethereum Sepolia | Holds USTRY and releases it after an authenticated redemption or cancellation. |
-| Receipt Controller | Soroban, Stellar Testnet | Receives cross-chain messages and controls minting and burning of S-USTRY. |
-| Axelar | Ethereum Sepolia and Stellar Testnet | Authenticates and delivers cross-chain messages; Gas Service handles delivery fees. |
-| Blend | Stellar Testnet | Supplies lending liquidity through an isolated test pool, manages collateral, interest, repayment and liquidation. |
-| Oracle | Reflector, price publisher, SEP-40 adapter | Relays the Mainnet USTRY/USDC price to Stellar Testnet for Blend. |
-| Backend | NestJS, Node.js | Indexes finalized chain events and exposes a read-only API. |
-| Database | PostgreSQL | Stores operation status, position snapshots, chain evidence and checkpoints. |
-| Frontend | Next.js, React | Displays lending and bridge operations and prepares transactions for user wallets. |
+| Collateral Vault | On-chain: Ethereum Sepolia | Holds USTRY and releases it after an authenticated redemption or cancellation. |
+| Receipt Controller | On-chain: Stellar Testnet | Receives cross-chain messages and controls minting and burning of S-USTRY. |
+| Axelar | On-chain gateways and off-chain delivery | Authenticates and delivers cross-chain messages; Gas Service handles delivery fees. |
+| Blend | On-chain: Stellar Testnet | Supplies lending liquidity through an isolated test pool, manages collateral, interest, repayment and liquidation. |
+| Oracle | Reflector and adapter on-chain; publisher off-chain | Relays the Mainnet USTRY/USDC price to Stellar Testnet for Blend. |
+| Backend | Off-chain: NestJS, Node.js | Indexes finalized chain events and exposes a read-only API. |
+| Database | Off-chain: PostgreSQL | Stores events, operations, messages, checkpoints and positions. |
+| Frontend | Off-chain: Next.js, React | Displays lending and bridge operations and prepares transactions for user wallets. |
+
+USTRY, S-USTRY and USDC balances, custody, bridge approvals, lending state and accepted prices are on-chain. Off-chain data is a read model, not authority for asset transfers. See [Database](database.md) and [Deployment](deployment.md#dependencies).
 
 ## Who calls whom
 
@@ -116,4 +118,4 @@ Use integer amounts. Exact conversions and message encoding are defined in [Brid
 
 ## Conservation
 
-Vault backing equals receipt supply plus pending mints, pending releases and pending refunds, measured at compatible finalized chain heights. Direct donations are excluded from accounted backing. The [database reconciliation rules](database.md#operation-status-and-balance-reconciliation) define the comparison.
+At compatible finalized chain heights, `L = S + M + R + Q`: accounted vault backing L equals receipt supply S plus pending mints M, pending releases R and pending refunds Q. All five amounts use receipt raw units. Direct donations are excluded from accounted backing. The [database reconciliation rules](database.md#operation-status-and-balance-reconciliation) define the comparison.

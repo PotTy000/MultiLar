@@ -204,7 +204,7 @@ Operation ID `<64 lowercase hex domain>:<lock|redeem>:<positive decimal nonce>`.
 2. Lower an inconsistent destination watermark or hold for missing evidence.
 3. Compute L and S independently from direct reads at matched heights or verified checkpoints plus exact replay. Compute M, R and Q once per business claim in the cut.
 4. Compare `L=S+M+R+Q` as defined in [Architecture](architecture.md#conservation). Return amounts, deltas, evidence heights/hashes and method (direct = both direct reads; replay = both replays; mixed = one of each).
-5. Mark the result incomplete if identity or history becomes uncertain; do not infer missing amounts. For acceptance or incident investigation retain the observed cut, method, result and evidence in the existing deployment/test log; compare against prior recorded observations. No persisted SQL report is required.
+5. Mark the result incomplete if identity or history becomes uncertain; do not infer missing amounts. For acceptance or incident investigation retain the observed cut, method, result and evidence in the existing deployment/test log; compare against prior recorded observations.
 
 A mismatch is an incident, not a transfer.
 

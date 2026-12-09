@@ -39,7 +39,7 @@ Response: `{items:Operation[],next_cursor:string|null,as_of}`.
 
 - domain: required.
 - address: optional, matches actor or beneficiary.
-- limit: 1–50, default 25.
+- limit: 1-50, default 25.
 - Keyset updated_at DESC, kind ASC, numeric nonce ASC with same filters.
 - Use UTC timestamp with all six PostgreSQL fractional digits in SQL cursor and JSON, without a JavaScript Date round-trip truncating microseconds.
 - Cursor base64url RFC 8785 tuple of [domain,address|null,updated_at,kind,nonce]; validate exact shape/filter. Dedupe IDs on refresh.

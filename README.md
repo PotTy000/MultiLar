@@ -2,7 +2,7 @@
 
 MultiLar lets a borrower lock USTRY on Ethereum Sepolia, receive S-USTRY on Stellar Testnet and pledge it to borrow USDC from Blend. After repayment and collateral withdrawal, a holder can redeem S-USTRY for the corresponding USTRY.
 
-This document defines the testnet design; implementation and runtime acceptance are separate.
+Scope: testnet design.
 
 ## Contents
 
@@ -15,7 +15,7 @@ This document defines the testnet design; implementation and runtime acceptance 
 | [Frontend](docs/frontend.md) | Pages, wallet selection, signing and recovery after reload |
 | [Oracle](docs/oracle.md) | Reflector reads, publisher authorization and SEP-40 adapter |
 | [Bridge delivery](docs/bridge-delivery.md) | Axelar message bytes, approval, replay and recovery |
-| [Deployment](docs/deployment.md) | Dependencies, configuration, deployment order and verified configuration |
+| [Deployment](docs/deployment.md) | Dependencies, configuration and deployment order |
 | [Testing](docs/testing.md) | Acceptance cases and expected outcomes |
 
 ## Glossary

@@ -59,8 +59,8 @@ Follow [archival rules](smart-contract.md#receipt-token-and-archival); pause the
 | Event | Topics after event name | Data |
 |---|---|---|
 | `frame` | time:u64 | SCVec(source_ledger,source_hash,receipt_usdc) |
-| `oracle_pause` | — | bool |
-| `publisher_set` | — | Address |
+| `oracle_pause` | None | bool |
+| `publisher_set` | None | Address |
 
 Frame data uses the declared Frame field types.
 

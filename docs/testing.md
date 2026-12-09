@@ -1,6 +1,6 @@
 # Testing
 
-This document defines planned acceptance tests. No new runtime results are claimed.
+Status: planned acceptance tests.
 
 **Workflow**
 

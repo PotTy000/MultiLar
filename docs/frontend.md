@@ -16,7 +16,7 @@ Contract interfaces: [Vault](smart-contract.md#sepolia-token-and-vault), [Contro
 | /operations/{id} | Status, warnings, transaction records and fee breakdown | Refresh, cancel, ACK or verified original-message recovery |
 | /demo/liquidation | Configured auction, separate maker and borrower positions and settlement | Independent maker and borrower actions under configured test roles |
 
-Use the existing operation-history API to list activities, the operation-detail API for progress and recovery, and the position API for cached Blend data. Read config and health for deployment readiness and stale-price warnings. Wallet balances and signing checks use live chain reads. No new API or page is required.
+Use the existing operation-history API to list activities, the operation-detail API for progress and recovery, and the position API for cached Blend data. Read config and health for deployment readiness and stale-price warnings. Wallet balances and signing checks use live chain reads.
 
 ## Enablement and progress
 

@@ -19,8 +19,8 @@ The vault holds the test asset on Sepolia. The Stellar controller authorizes min
 
 | Record | Value |
 |---|---|
-| Lock | Nonce → `getLock` tuple; original payload SHA-256 and creation time in block seconds |
-| Release | Redemption nonce → processed flag |
+| Lock | Nonce maps to `getLock` tuple; original payload SHA-256 and creation time in block seconds |
+| Release | Redemption nonce maps to processed flag |
 | Domain | Immutable per vault |
 
 **Execution**
@@ -86,8 +86,8 @@ The constructor fixes setup signer, gateway, gas service, XLM SAC, Sepolia alias
 | Kind | Key / value |
 |---|---|
 | Instance | Config, bound state, READY flag and counter |
-| Persistent | `Lock(u64)` → `LockTerminal` |
-| Persistent | `Redemption(u64)` → `Redemption` |
+| Persistent | `Lock(u64)` maps to `LockTerminal` |
+| Persistent | `Redemption(u64)` maps to `Redemption` |
 
 All keys belong to the immutable domain.
 
@@ -227,7 +227,7 @@ Use unmodified Blend V2 at [c19abee5b9be4f49e0cda9057e87d343e5dcc095](https://gi
 | 5 | Repay |
 | 6 | Fill user liquidation auction |
 
-For types 0–5, address identifies the reserve; amount is the underlying raw quantity (7 decimals), nonnegative and positive for relevant user actions. For type 6, address identifies the liquidatee and amount is the integer percentage of the remaining auction, not its creation percentage. Other request types are outside the app.
+For types 0-5, address identifies the reserve; amount is the underlying raw quantity (7 decimals), nonnegative and positive for relevant user actions. For type 6, address identifies the liquidatee and amount is the integer percentage of the remaining auction, not its creation percentage. Other request types are outside the app.
 
 **Position calculations**
 
@@ -235,7 +235,7 @@ For types 0–5, address identifies the reserve; amount is the underlying raw qu
 - Supply or collateral underlying = floor(`b*b_rate/10^12`); debt underlying = ceil(`d*d_rate/10^12`).
 - Use upstream effective-value arithmetic: round collateral underlying and factor down, debt and factor division up, and quote cross-products by underlying precision with corresponding rounding.
 - Floor the health ratio at the adapter's 14-decimal scale. Display no-debt health as not applicable.
-- Prepare transactions with the exact upstream calculation order. Blend requires health factor ≥ 1.0000100 when `check_health` is set and liabilities remain. MultiLar does not impose a separate lending risk model.
+- Prepare transactions with the exact upstream calculation order. Blend requires health factor >= 1.0000100 when `check_health` is set and liabilities remain. MultiLar does not impose a separate lending risk model.
 
 [Pool ABI](https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/contract.rs), [Health](https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/health_factor.rs), [Request arithmetic](https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/actions.rs), [Pool events](https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/events.rs)
 
@@ -269,7 +269,7 @@ Zero liability factor prevents lasting receipt debt through Blend's health check
 
 **Pool readiness**
 
-- Blend `set_status(0)`: admin, scaled backstop threshold ≥ 10000000, queued fraction <5000000.
+- Blend `set_status(0)`: admin, scaled backstop threshold >= 10000000, queued fraction <5000000.
 - App readiness additionally requires verified setup, 950000000 raw CPAL deposited, Active status, a fresh USTRY/USDC observation and sufficient cash.
 
 **Fixture allocations**

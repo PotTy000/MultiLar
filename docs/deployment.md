@@ -2,7 +2,7 @@
 
 ## Scope
 
-Deploy to Ethereum Sepolia and Stellar Testnet using one mock collateral asset and an isolated Blend pool. Read Reflector on Stellar Mainnet; publish prices only to the Testnet adapter. This is a deployment plan, not a record of completed deployment.
+Deploy to Ethereum Sepolia and Stellar Testnet using one mock collateral asset and an isolated Blend pool. Read Reflector on Stellar Mainnet; publish prices only to the Testnet adapter. Deployment status: planned.
 
 ## Dependencies
 
@@ -71,7 +71,7 @@ Configuration identity:
 
 ### Deployment log
 
-The deployment script records each step and its outcome. No separate deployment logging service is required.
+The deployment script records each step and its outcome.
 
 | Field | Description |
 |---|---|

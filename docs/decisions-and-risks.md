@@ -18,10 +18,16 @@ The [owner decision record](https://github.com/PotTy000/MultiLar/blob/5225fda231
 
 ## Risks
 
-| Risk | Containment and acceptance |
-|---|---|
-| Axelar delay, missing original ID, or retained-history gap | Keep the original signed request and escrow records. Offer recovery only after verifying the route. Test the full lending flow and the separate recovery cases. |
-| Trusted publisher integrity, source inactivity or signer exposure | Verify publisher and asset identities. Use a separate guardian and a single active publishing session. Pause publication or rotate the key if needed, and isolate the affected deployment. Use the actual Reflector USTRY/USDC price in the borrowing demo. |
-| Public pool-state or auction drift | Check finalized pool state and respect the gross repayment limit. Treat an undersized lot or remaining debt as a failed liquidation test. |
-| Test wallet allocation, init resources or fee availability | Verify contract addresses, code, signers, resource limits and available test funds before running the deployment. |
-| Production scope and release | No claim of production eligibility, listing, real capital, custody or pricing acceptance. Public submission requires the owner's approval and verified test results; deployment and runtime require separate authority. |
+| Risk | Effect | Mitigation |
+|---|---|---|
+| Axelar delay or missing original message ID | USTRY remains locked or redemption remains pending | Keep the original signed request and escrow evidence. Recover only the verified original route. Test lending and recovery separately. |
+| RPC history gap or conflicting chain data | Operation status or backing reconciliation cannot be confirmed | Preserve verified records, replay from exact anchors, compare independent providers and mark HISTORY_GAP or CONFLICT. |
+| Trusted publisher compromise or source inactivity | Incorrect or stale Testnet price may affect Blend decisions | Verify source and publisher identities; isolate signing credentials, keep one publishing session, pause on integrity failure or rotate the key. Use actual Reflector USTRY/USDC in the demo. |
+| Public pool-state or auction drift | Insufficient output, failed settlement or residual debt | Check finalized pool state and gross repayment bounds. An undersized lot or remaining debt fails liquidation acceptance. |
+| Test funding, initialization resources or fees | Deployment or demo cannot complete | Verify contract bindings, code, signers, resource limits and funded test balances before deployment. |
+| Checkpoint header growth | JSONB history updates and chain-scoped locks may slow indexing | Review database growth and bounded updates during implementation; verify complete coverage and atomic restart without dropping header evidence. Retain the five-table design. |
+| Ambiguous event attribution | A shared or unmatched event cannot establish an operation outcome | Retain raw evidence; link only uniquely matched events, preserve pending/conflict status and verify multi-call matching in testing. |
+| Reconciliation logs lost | Historical audit comparisons may be unavailable | Retain deployment/test logs with cut, method, result and evidence. Recompute only from verified chain history. Mark incomplete when evidence is missing. |
+| Production or public release | Unverified production or submission claims | No production eligibility, listing, real capital, custody or pricing acceptance claim. Require separate deployment/runtime authorization, verified results and owner publication approval. |
+
+The required hackathon demo is the healthy lending lifecycle. Liquidation and recovery remain separate full-validation cases, not demo prerequisites. See [Testing](testing.md) and owner decisions D06, D08 and D09 in the linked decision record.

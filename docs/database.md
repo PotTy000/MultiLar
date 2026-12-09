@@ -1,34 +1,174 @@
 # Database
 
-The indexer reads finalized chain data, records immutable evidence and derives application views. PostgreSQL stores those views and replay checkpoints. The API reads the views through a SELECT-only role. Chain contracts are authoritative for asset balances, permissions and finality. This chapter specifies the indexer's data ownership, schema and reduction rules. The [API chapter](api.md) defines the presentation types.
+PostgreSQL stores finalized blockchain events, operation status, position snapshots and indexing checkpoints. Contracts remain authoritative for balances, permissions and finality. The API has read-only database access. Response types are defined in [API](api.md).
 
-The [deployment chapter](deployment.md#dependencies) lists the indexer's dependencies. The oracle publisher has a separate private [outbox](oracle.md#publisher-and-operations).
+Dependencies: see [Deployment](deployment.md#dependencies). The [oracle outbox](oracle.md#publisher-and-operations) is private and separate.
 
 ## Indexing finalized events
 
-Initialize each chain/stream from the deployment start anchor. Independently validate identity and same-chain hash. Ethereum requests finalized bounded `eth_getLogs` and successful matching receipts. Use emitter with exact ABI, block hash and positional identity. Store true log indices. Measure lag against the latest finalized height. When data conflicts, compare independent providers. Keep uncertain transactions marked as pending.
+**Ethereum**
 
-For Stellar select contract/metadata filters and read `getHealth` plus `getEvents` in [startLedger,endLedger) with response `oldestLedger <= start` and `latestLedger >= end - 1`. Fix exact range and endpoint. A first page with fewer results than the requested limit completes the range once the bounds and anchors match. This includes an empty page. Split saturated ranges before using opaque cursor on a saturated single ledger. Cursor excludes bounds in request; stop when ordered page crosses the selected range or verified endpoint returns exhausted within retained bounds. Ignore out-of-range events and re-read next range from its exact start. Keep cursor only for same in-flight range/provider. Persist complete watermark separately, and restart from watermark+1 on crash, expired cursor, changed endpoint or uncertain coverage. Deduplicate events when re-reading an overlapping range. If there is missing old history, verified archive or replayable export with exact anchors and successful metadata is needed. Otherwise HISTORY_GAP suppresses confirmed reconciliation for affected scope. Separate Stellar event ID from cursor. Persist true ledger transaction ordinal and the XDR event container (transaction, operation, with numeric operation index when applicable) plus event ordinal in that container. Derive a stable per-transaction ordinal by flattening the canonical RPC event order; retain the original tuple for reproducibility. Use only configured business/gateway contract events, not transaction fee events as business input. [RPC getEvents](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getEvents), [SDK RPC types](https://github.com/stellar/js-stellar-sdk/blob/v14.4.2/src/rpc/api.ts)
+1. Start each stream at its configured deployment anchor; verify chain identity and hash.
+2. Read bounded finalized `eth_getLogs` ranges and matching successful receipts.
+3. Verify emitter, ABI and block hash. Retain true log indices and measure lag against finalized height.
+4. Compare independent providers on conflicts; keep uncertain transactions pending.
 
-Persist one hash for each covered finalized chain height, including the empty range boundary. Obtain verified headers or ledger metadata; compare any duplicate height hash before accepting additional facts. If hashes differ, stop processing that height and any dependent records. Keep the previously accepted records and do not accept the conflicting block. Pause authoritative watermark advancement and compare independent providers. For contract events require closed ledger, exact contract and topics, exact linked successful transaction metadata. Leave the sender, beneficiary or nonce unknown when the event does not establish it. Store canonical contract event ABI bytes separately from wire payload. EVM event byte serialization is UTF-8 RFC 8785 JSON {topics: ordered 0x hex array,data:0x hex}; Stellar event record is canonical ContractEvent XDR. Save matching raw gateway payload and both SHA-256 business and Keccak transport hashes if present. Record READY in the deployment log. Use it to confirm bridge readiness and leave it out of the user operations list.
+**Stellar**
+
+1. Use contract/metadata filters and `getHealth` / `getEvents` for the fixed range [startLedger,endLedger). Require `oldestLedger <= start` and `latestLedger >= end - 1`.
+2. A first page below the requested limit, including an empty page, completes the range if bounds and anchors match. Split saturated ranges; use an opaque cursor only for a saturated single ledger.
+3. Cursor requests omit bounds. Stop at the selected range boundary or verified exhaustion within retained history. Ignore events outside the range; start the next range at its exact start.
+4. Keep cursors only for the same in-flight range and provider. Persist the completed watermark separately. On restart, expired cursor, provider change or uncertain coverage, resume at watermark+1 and deduplicate.
+5. Restore missing history from verified archives or replayable exports with exact anchors and successful metadata. Otherwise mark HISTORY_GAP and suppress confirmed reconciliation for affected scope.
+
+Store Stellar event ID separately from cursor. Retain ledger transaction ordinal, XDR event container (transaction or operation), operation index if applicable, and event ordinal. Flatten canonical RPC event order into a reproducible per-transaction ordinal. Use only configured business and gateway events, not fee events as business input.
+
+[RPC getEvents](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getEvents), [SDK RPC types](https://github.com/stellar/js-stellar-sdk/blob/v14.4.2/src/rpc/api.ts)
+
+**Common validation**
+
+- Store verified header hashes for every covered finalized height, including empty range boundaries. On conflicting hash, preserve accepted records, stop the affected height and dependents, freeze watermark advancement and compare providers.
+- Require exact contract/topics, closed ledger and linked successful transaction metadata. Leave unknown sender, beneficiary or nonce null.
+- Store event ABI bytes separately from wire payload. EVM: UTF-8 RFC 8785 JSON `{topics: ordered 0x hex array,data:0x hex}`. Stellar: canonical ContractEvent XDR.
+- Retain matched raw gateway bytes, business SHA-256 and transport Keccak hashes when present.
+- Record READY in the deployment log, not the user operations list.
 
 ## PostgreSQL 17 contract
 
-`Hash32` is bytea length 32. `U64` is NUMERIC(20,0) with integer range 0..2^64-1. `Amount` is NUMERIC(78,0), checked 0..2^256-1. Reject decimal fractions and special values before DB binding (SQL NUMERIC precision coercion is not validation). Canonical string/enum types and named nullable columns below; all others NOT NULL. Use UTC timestamptz. Every domain column references deployment.domain unless it is that primary key itself. Positive business nonce is enforced for operation; all operation child foreign keys include the same domain/kind/nonce. Enforce exact enum strings at the parser boundary.
-
-| Table | Keys and columns |
+| Type | PostgreSQL representation |
 |---|---|
-| deployment | PK domain Hash32; env text, active bool with partial unique env if active, manifest_hash Hash32 unique, evm_chain_id U64, evm_anchor_height U64, evm_anchor_hash Hash32, stellar_passphrase text, stellar_anchor_height U64, stellar_anchor_hash Hash32, manifest jsonb containing immutable plan, active resolved attachment and retained compatible attachments keyed by digest. |
-| chain_boundary | PK (domain,chain,height U64); verified_hash Hash32, observed_at timestamptz, conflicting_hashes jsonb default []. Rows use a linked verified header identity for each verified height in a committed range, including empty heights. |
-| checkpoint | PK (domain,chain,stream); chain evm/stellar; stream text; scanned_through U64, last_height U64, scan_hash Hash32 nullable before first completed range, last_hash Hash32 nullable before first event, last_event text nullable, last_success_at timestamptz nullable, oldest_available U64, cursor text nullable for last page diagnostics only. |
-| chain_event | PK (domain,event_pk bigint identity); chain, height U64, block_hash Hash32, tx_hash Hash32, event_index U64, stellar_event_id text nullable for EVM or matched archive-only data, tx_ordinal U64, event_container text, operation_ordinal U64 nullable, event_ordinal U64, contract text, type text, canonical bool, finalized bool, payload bytea, payload_sha256 Hash32, decoded jsonb, conflicts jsonb default [], recorded_manifest_hash Hash32, observed_at timestamptz. Natural unique (domain,chain,block_hash,tx_hash,event_index), range index (domain,chain,height,tx_ordinal,event_index); Stellar event ID checked as secondary identity where provided. |
-| operation | PK (domain,kind,nonce U64); kind lock/redeem; units U64 (1..wire cap), actor text nullable, beneficiary text nullable, digest Hash32 nullable, state enum, settlement enum mint/release/refund nullable, overlays diagnostic enum array, source_pk bigint nullable, version bigint >0, updated_at timestamptz. Foreign key (domain,source_pk) references chain_event. Index actor and beneficiary separately on (domain,address,updated_at,kind,nonce). |
-| operation_evidence | PK (domain,kind,nonce,event_pk,role); FKs to operation and chain_event within same domain. Roles SOURCE, APPROVAL, MINT, BURN, CANCEL_REQUEST, CANCEL, ACK, REFUND, RELEASE. |
-| transport_attempt | PK (domain,kind,nonce,leg,provenance,ref); FK operation. Leg LOCK/CANCEL/ACK/RELEASE, provenance source_gateway/destination_gateway/chain_receipt/fee_quote/sponsor_journal, ref text stable evidence + fact kind, evidence_digest Hash32, observed_at timestamptz, payload jsonb typed by the [API transport and fee shapes](api.md#transport-and-fees). Entries can carry unmatched facts only once op identity and units are verified. |
-| reconciliation_report | PK (domain,evm_hash Hash32,stellar_hash Hash32,revision bigint >0); evm_height U64, stellar_height U64, evm_scanned_through U64, stellar_scanned_through U64, examined_at timestamptz, state enum incomplete/matched/mismatch, method enum direct/replay/mixed, backing Amount nullable, receipt_supply Amount nullable, pending_mint Amount nullable, pending_release Amount nullable, pending_refund Amount nullable, missing_intervals jsonb. Each interval is {chain,first_height,last_height} with inclusive decimal heights. Both anchor heights and hashes must match verified chain_boundary entries. Append a new revision only when evidence, amounts or state change. Amounts are in receipt raw units. Incomplete reports may leave unproven amounts null, while matched/mismatch reports require all five amounts and an empty missing_intervals array. |
-| position_snapshot | PK (domain,pool,actor,ledger U64); ledger_hash Hash32, observed_at timestamptz, value jsonb ([Position](api.md#routes)), evidence jsonb including exact reserve index/addresses, raw shares/rates/price and fee-free query metadata for provenance. |
+| Hash32 | bytea, exactly 32 bytes |
+| U64 | NUMERIC(20,0), 0..2^64-1 |
+| Amount | NUMERIC(78,0), 0..2^256-1 |
+| Timestamp | timestamptz, UTC |
 
-DB role separation: migrator owns schema, worker writes append/projection/checkpoints, API SELECT only. A dedicated connection uses pg_try_advisory_lock(bigint) to acquire one session advisory lock for (domain,chain,stream) using signed first eight bytes of SHA-256 of RFC 8785 tuple encoding. If the lock is held, skip that stream iteration. Release once with pg_advisory_unlock(bigint) or close the dedicated session. Fetch RPC pages outside SQL; in transaction lock and verify checkpoint/manifest, append canonical boundary and event facts, insert missing operation rows on conflict-safe PK when known units permit, lock touched rows under stable PK ordering before reading the complete reducer evidence, recompute, advance complete ranges and commit. PostgreSQL unique keys and row locks handle overlapping streams. Repeated same canonical record with equal immutable bytes is no-op, promotion needs stronger evidence. For same position and divergent payload retain alternate raw bytes and provenance by digest in conflicts; never replace original. Unknown operations with missing units remain raw evidence. Record source and destination independently and fill missing fields only from exact matched originals. Atomic projector updates version and updated_at only on changed visible fields/state/overlays, not retries. Support rollback, durable backups and replay from same anchors. Freeze writes after reset until new domain and new binding. [PostgreSQL locking](https://www.postgresql.org/docs/17/explicit-locking.html), [NUMERIC](https://www.postgresql.org/docs/17/datatype-numeric.html)
+Reject fractional and special numeric values before binding; NUMERIC scale can round input. Use canonical strings and enum values. All columns are NOT NULL except those marked nullable. Every domain references deployment.domain except its own primary key. Operation nonce must be positive; child FKs include domain/kind/nonce. Validate exact enums at the parser boundary.
+
+**`deployment`**
+
+- PK domain Hash32.
+- env text,
+  active bool with partial unique env if active,
+  manifest_hash Hash32 unique,
+  evm_chain_id U64,
+  evm_anchor_height U64,
+  evm_anchor_hash Hash32,
+  stellar_passphrase text,
+  stellar_anchor_height U64,
+  stellar_anchor_hash Hash32,
+  manifest jsonb containing immutable plan, active resolved attachment and retained compatible attachments keyed by digest.
+
+**`chain_boundary`**
+
+- PK (domain,chain,height U64).
+- verified_hash Hash32,
+  observed_at timestamptz,
+  conflicting_hashes jsonb default []. Rows use a linked verified header identity for each verified height in a committed range, including empty heights.
+
+**`checkpoint`**
+
+- PK (domain,chain,stream).
+- chain evm/stellar; stream text; scanned_through U64,
+  last_height U64,
+  scan_hash Hash32 nullable before first completed range,
+  last_hash Hash32 nullable before first event,
+  last_event text nullable,
+  last_success_at timestamptz nullable,
+  oldest_available U64,
+  cursor text nullable for last page diagnostics only.
+
+**`chain_event`**
+
+- PK (domain,event_pk bigint identity).
+- chain,
+  height U64,
+  block_hash Hash32,
+  tx_hash Hash32,
+  event_index U64,
+  stellar_event_id text nullable for EVM or matched archive-only data,
+  tx_ordinal U64,
+  event_container text,
+  operation_ordinal U64 nullable,
+  event_ordinal U64,
+  contract text,
+  type text,
+  canonical bool,
+  finalized bool, payload bytea, payload_sha256 Hash32,
+  decoded jsonb,
+  conflicts jsonb default [],
+  recorded_manifest_hash Hash32,
+  observed_at timestamptz. Natural unique (domain,chain,block_hash,tx_hash,event_index), range index (domain,chain,height,tx_ordinal,event_index).
+- Stellar event ID checked as secondary identity where provided.
+
+**`operation`**
+
+- PK (domain,kind,nonce U64).
+- kind lock/redeem; units U64 (1..wire cap),
+  actor text nullable,
+  beneficiary text nullable,
+  digest Hash32 nullable,
+  state enum,
+  settlement enum mint/release/refund nullable, overlays diagnostic enum array,
+  source_pk bigint nullable,
+  version bigint >0,
+  updated_at timestamptz. Foreign key (domain,source_pk) references chain_event. Index actor and beneficiary separately on (domain,address,updated_at,kind,nonce).
+
+**`operation_evidence`**
+
+- PK (domain,kind,nonce,event_pk,role).
+- FKs to operation and chain_event within same domain. Roles SOURCE, APPROVAL, MINT, BURN, CANCEL_REQUEST, CANCEL, ACK, REFUND, RELEASE.
+
+**`transport_attempt`**
+
+- PK (domain,kind,nonce,leg,provenance,ref).
+- FK operation. Leg LOCK/CANCEL/ACK/RELEASE, provenance source_gateway/destination_gateway/chain_receipt/fee_quote/sponsor_journal,
+  ref text stable evidence + fact kind,
+  evidence_digest Hash32,
+  observed_at timestamptz,
+  payload jsonb typed by the [API transport and fee shapes](api.md#transport-and-fees). Entries can carry unmatched facts only once op identity and units are verified.
+
+**`reconciliation_report`**
+
+- PK (domain,evm_hash Hash32,stellar_hash Hash32,revision bigint >0).
+- evm_height U64,
+  stellar_height U64,
+  evm_scanned_through U64,
+  stellar_scanned_through U64,
+  examined_at timestamptz,
+  state enum incomplete/matched/mismatch,
+  method enum direct/replay/mixed,
+  backing Amount nullable,
+  receipt_supply Amount nullable,
+  pending_mint Amount nullable,
+  pending_release Amount nullable,
+  pending_refund Amount nullable,
+  missing_intervals jsonb. Each interval is {chain,first_height,last_height} with inclusive decimal heights. Both anchor heights and hashes must match verified chain_boundary entries. Append a new revision only when evidence, amounts or state change. Amounts are in receipt raw units. Incomplete reports may leave unproven amounts null, while matched/mismatch reports require all five amounts and an empty missing_intervals array.
+
+**`position_snapshot`**
+
+- PK (domain,pool,actor,ledger U64).
+- ledger_hash Hash32,
+  observed_at timestamptz,
+  value jsonb ([Position](api.md#routes)),
+  evidence jsonb including exact reserve index/addresses, raw shares/rates/price and fee-free query metadata for provenance.
+
+| Database role | Access |
+|---|---|
+| Migrator | Schema owner |
+| Worker | Append evidence, update projections/checkpoints |
+| API | SELECT only |
+
+**Write transaction**
+
+1. Use a dedicated session to acquire `pg_try_advisory_lock(bigint)` for (domain,chain,stream). Key = signed first eight bytes of SHA-256 of RFC 8785 tuple encoding. Skip if held. Release once with `pg_advisory_unlock(bigint)` or close the session.
+2. Fetch RPC pages outside SQL. Inside a transaction, lock and verify checkpoint/configuration, append verified boundary and event facts, and insert missing operations by conflict-safe PK when units are known.
+3. Lock affected operation rows in stable PK order before reading all reducer evidence. Recompute state, advance completed ranges and commit together. Unique keys and row locks protect overlapping streams.
+4. Repeated immutable bytes are a no-op; stronger evidence is required for promotion. Retain divergent bytes and provenance by digest in conflicts, never overwrite the original. Unknown operations without units remain raw evidence.
+5. Record source/destination independently; fill missing fields only from exact matches. Update version and updated_at only when visible data/state/overlays change.
+
+Support rollback, durable backups and replay from original anchors. Freeze writes on reset until a new domain and binding exist.
+
+[PostgreSQL locking](https://www.postgresql.org/docs/17/explicit-locking.html), [NUMERIC](https://www.postgresql.org/docs/17/datatype-numeric.html)
 
 ## Matching gateway and contract events
 
@@ -58,8 +198,27 @@ Operation ID `<64 lowercase hex domain>:<lock|redeem>:<positive decimal nonce>`.
 | MINT_FINAL / RELEASE_FINAL / REFUND_FINAL | Exact matched terminal branch. Cancel request cannot outrank mint. Refund also requires valid terminal cancel and authenticated ACK correlated to original units and depositor. |
 | RECONCILED | All branch-specific facts linked, exact domain/units/actor/beneficiary and relevant complete history. Preserve settlement type mint, release or refund. |
 
-Determine status from verified records regardless of which event arrived first. On incompatible final candidates persist both and use DELIVERY_PENDING with CONFLICT if source is known or DESTINATION_ONLY with CONFLICT if not, without advancing payout. If affected HISTORY_GAP or CONFLICT invalidates previous reconciliation, remove RECONCILED and show the independently verified MINT_FINAL/RELEASE_FINAL/REFUND_FINAL with overlay, preserving immutable facts. If that branch is itself contradicted, use the incomplete status above. Ordered independent overlays are PENDING_GAS, EXECUTION_FAILED, PROVIDER_STALE, RESTORE_REQUIRED, BUDGET_EXHAUSTED, HISTORY_GAP, CONFLICT. Use unique non-null enum array (empty if none), only clear an item by evidence resolving it. Serialize atomically with lifecycle. No authority derived from status.
+**State reduction**
 
-To reconcile balances across chains, select heights backed by complete event history on both sides. An included destination effect must have predecessors inside the same cut: LOCK before mint; source LOCK and cancel request before cancel; matching cancellation and ACK before refund; finalized redeem burn before release. Lower inconsistent destination watermark or hold for missing evidence. Compute L/S independently by direct reads at matched heights or verified checkpoints plus replay of exact deltas. Store the comparison under that cut in reconciliation_report. Use direct for two direct reads, replay for two replays and mixed for one of each. Load the highest revision per cut and retain earlier observations. If the chain identity or required history at a cut becomes uncertain, append an incomplete report. Keep the most recent directly observed cut available for comparison. Compute M/R/Q once per business claim inside cut, compare L=S+M+R+Q and store evidence height/hash, all amounts, method and deltas. A mismatch is an incident, never a transfer.
+- Use verified evidence regardless of arrival order.
+- Incompatible final candidates: preserve both. Use DELIVERY_PENDING + CONFLICT when source is known, otherwise DESTINATION_ONLY + CONFLICT; never advance payout.
+- If HISTORY_GAP or CONFLICT invalidates reconciliation, revert RECONCILED to the independently verified MINT_FINAL, RELEASE_FINAL or REFUND_FINAL with the overlay. If that branch is contradicted, use the incomplete state above.
+- Overlays are ordered, unique and non-null (empty when none): PENDING_GAS, EXECUTION_FAILED, PROVIDER_STALE, RESTORE_REQUIRED, BUDGET_EXHAUSTED, HISTORY_GAP, CONFLICT.
+- Clear overlays only with resolving evidence. Persist state and overlays atomically. No status grants authority.
 
-Worker snapshots only configured fixture actors and addresses observed as verified Blend position subjects or receipt holders on the configured chain. Refresh on finalized related token/pool/price events or when advancing the selected read watermark for an observed actor. Arbitrary valid address with no stored coherent snapshot returns 404 NOT_FOUND. A verified zero position returns a populated response with explicit zero shares and applicable null/zero values. Preserve latest known snapshot with snapshot_stale=true when coherence fails. The UI directly checks chain state for any signing action.
+**Reconciliation**
+
+1. Select finalized heights with complete history on both chains. The selected cut must contain every predecessor: LOCK before mint; LOCK and cancellation request before cancel; cancellation and ACK before refund; redemption burn before release.
+2. Lower an inconsistent destination watermark or hold for missing evidence.
+3. Compute L and S independently from direct reads at matched heights or verified checkpoints plus exact replay. Compute M, R and Q once per business claim in the cut.
+4. Compare `L=S+M+R+Q` as defined in [Architecture](architecture.md#conservation). Store amounts, deltas, evidence heights/hashes and method in reconciliation_report (direct = both direct reads; replay = both replays; mixed = one of each).
+5. Retain prior observations and use the highest revision per cut. Append incomplete if identity or history becomes uncertain; keep the most recent directly observed cut for comparison.
+
+A mismatch is an incident, not a transfer.
+
+**Position snapshots**
+
+- Track configured fixture actors and verified Blend position subjects or receipt holders on the configured chain.
+- Refresh on finalized related token/pool/price events or advancement of the selected read watermark.
+- Valid address without a coherent snapshot: 404 NOT_FOUND. Verified zero position: populated response with zero shares and applicable null/zero values.
+- On coherence failure preserve the last known snapshot with snapshot_stale=true. Signing always requires direct chain checks.

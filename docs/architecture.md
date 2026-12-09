@@ -78,7 +78,7 @@ sequenceDiagram
   participant C as Stellar Controller
   participant B as Blend
   participant O as Oracle Adapter
-  Note over U,V: Bridge READY confirmed; approve USTRY allowance
+  Note over U,V: Confirm bridge READY and approve USTRY allowance
   U->>V: Lock USTRY
   V->>A: LOCK
   A->>C: Execute approved LOCK

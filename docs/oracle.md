@@ -1,6 +1,6 @@
 # Oracle
 
-An authorized Testnet publisher reads the USTRY/USDC price on Stellar Mainnet and sends the same value and original observation time to the Testnet adapter. The Mainnet feed references Mainnet USTRY and USDC. The adapter applies that quote to S-USTRY and returns a unit quote for the distinct USDC contract configured in the Testnet pool. The publisher is trusted to report the Mainnet observation and has authority only over this deployment's price updates. Blend applies its own lending and liquidation rules.
+The publisher reads USTRY/USDC from Reflector on Stellar Mainnet and publishes the unchanged price and timestamp to the Stellar Testnet adapter. Blend reads S-USTRY/USDC from that adapter and applies its own lending rules. The publisher is trusted for price reporting only; it cannot move collateral.
 
 ## Verify the Reflector feed
 
@@ -10,11 +10,30 @@ Read [Reflector Pulse](https://reflector.network/docs) on Stellar Mainnet. Match
 |---|---|---|
 | `CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M` | USTRY SAC `CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR` | USDC SAC `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` |
 
-The feed uses 14 decimals and a 300-second interval. Require an active feed, a positive i128 observation from a verified Mainnet ledger and hash, and an original timestamp aligned to the feed cadence. Reject mismatched, missing, expired, stale or future observations. Preserve the raw value as `receipt_usdc` because each S-USTRY represents one USTRY. The adapter returns `100000000000000` for the configured USDC reserve, equivalent to one USDC per USDC at the same scale. Both reserve prices use the original USTRY/USDC timestamp and are available for new pricing only while that observation is fresh. For the recorded source sample, the raw values are `108052141694021` for S-USTRY and `100000000000000` for USDC. [Pinned USTRY/USDC source evidence](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/e2e-credit-fixture.md#price-evidence-and-identity)
+| Parameter | Value |
+|---|---|
+| Price precision | 14 decimals |
+| Feed interval | 300 seconds |
+| S-USTRY price | Original USTRY/USDC raw value (1 S-USTRY represents 1 USTRY) |
+| USDC price | 100000000000000 (1 USDC) |
+| Timestamp | Original USTRY/USDC observation time for both prices |
+
+Accept only active, correctly configured feeds with a positive i128 price, verified Mainnet ledger/hash and cadence-aligned timestamp. Reject missing, mismatched, stale, expired or future observations. Do not filter valid price movements.
+
+Recorded sample: see [USTRY/USDC source evidence](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/e2e-credit-fixture.md#price-evidence-and-identity).
 
 ## Contract ABI
 
-`Asset = Stellar(Address) | Other(Symbol)`. `PriceData={price:i128,timestamp:u64}`. `FeedRef={contract:Address,asset:Asset,base:Asset}`. `Frame={time:u64,source_ledger:u32,source_hash:BytesN<32>,receipt_usdc:i128}`. All times are original Unix seconds. Use [pinned SEP-40](https://github.com/stellar/stellar-protocol/blob/f00668e450b9df6f541061f78d104d095cce8ee9/ecosystem/sep-0040.md) and [Blend's read surface](https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/pool.rs).
+**Types**
+
+```text
+Asset = Stellar(Address) | Other(Symbol)
+PriceData = {price:i128, timestamp:u64}
+FeedRef = {contract:Address, asset:Asset, base:Asset}
+Frame = {time:u64, source_ledger:u32, source_hash:BytesN<32>, receipt_usdc:i128}
+```
+
+Times are original Unix seconds. Use [SEP-40](https://github.com/stellar/stellar-protocol/blob/f00668e450b9df6f541061f78d104d095cce8ee9/ecosystem/sep-0040.md) and [Blend's read interface](https://github.com/blend-capital/blend-contracts-v2/blob/c19abee5b9be4f49e0cda9057e87d343e5dcc095/pool/src/pool/pool.rs).
 
 | Function | Authority and result |
 |---|---|
@@ -26,10 +45,65 @@ The feed uses 14 decimals and a 300-second interval. Require an active feed, a p
 | `lastprice(asset:Asset)->Option<PriceData>` | None for missing/unknown/paused/future/age >600, else the queried asset price and original observation time. |
 | `price(asset:Asset,timestamp:u64)->Option<PriceData>`, `prices(asset:Asset,records:u32)->Option<Vec<PriceData>>` | Use the same asset price rules at the exact retained timestamp, or for the requested number of observations, newest first. Records 1 to 12 inclusive; return available records, no interpolation or filling gaps. None for unknown, paused, empty/out-of-range. |
 
-Config, publisher, guardian and pause flag in instance. Latest accepted frame and history of up to 12 actual frames in persistent storage, newest first. Retain monotonic fields even when history prunes. Apply [archival](smart-contract.md#receipt-token-and-archival) with independent writer pause for unresolved restore. Frame event topics (frame,time:u64) and data SCVec(source_ledger,source_hash,receipt_usdc) in Frame types. Governance events (oracle_pause)/bool, (publisher_set)/Address. Codes 1 InvalidConfig, 2 Paused, 3 InvalidFrame, 4 NonMonotonic, 5 StaleOrFuture, 6 InvalidPrice, 7 NotPaused. Auth/host error propagates.
+**Storage**
+
+| Storage | Data |
+|---|---|
+| Instance | Config, publisher, guardian, pause flag |
+| Persistent | Latest accepted frame and up to 12 actual historical frames, newest first; monotonic fields retained after pruning |
+
+Follow [archival rules](smart-contract.md#receipt-token-and-archival); pause the writer if restoration is unresolved.
+
+**Events**
+
+| Event | Topics after event name | Data |
+|---|---|---|
+| `frame` | time:u64 | SCVec(source_ledger,source_hash,receipt_usdc) |
+| `oracle_pause` | — | bool |
+| `publisher_set` | — | Address |
+
+Frame data uses the declared Frame field types.
+
+**Errors**
+
+| Code | Error |
+|---:|---|
+| 1 | InvalidConfig |
+| 2 | Paused |
+| 3 | InvalidFrame |
+| 4 | NonMonotonic |
+| 5 | StaleOrFuture |
+| 6 | InvalidPrice |
+| 7 | NotPaused |
+
+Auth and host errors propagate.
 
 ## Publisher and operations
 
-Read one batch at a time every 30 seconds with bounded jitter and failure backoff 15/30/60 seconds. Alert when age exceeds 450. Verify the observation against the source ledger, header hash and current manifest. Publish unchanged source timestamps only. Discard ambiguity and pause on signer/integrity incident. Freshness is time since observation, not since publication.
+1. Read one batch at a time every 30 seconds. Apply bounded jitter and failure backoff of 15/30/60 seconds.
+2. Verify the source ledger/hash and deployment configuration. Reject ambiguous observations. Freshness is measured from the original observation, not publication; alert above 450 seconds.
+3. Publish the unchanged price and original timestamp. Confirm the finalized destination ledger and exact relayed value, time and source ledger/hash.
+4. Pause on signer or source-integrity incidents. Do not switch feeds automatically. Show actual stale/paused status in the app.
 
-Private outbox key (Testnet network ID, adapter ID, source frame). Persist original ledger/hash, the raw USTRY/USDC observation, transaction hash, actor sequence, validity bounds, latest state and lease fence. States observed/prepared/submitted/confirmed/rejected/unknown. One isolated writer/key, one in-flight transaction, maximum time bounds 60 seconds within freshness. Before handing off the publisher lease, resolve any uncertain submission. Verify that it finalized, failed or expired before the next publisher sends a transaction. With envelope available in memory, replay exact same bytes only within validity, under unchanged lease. A recorded hash alone is used for lookup, not to regenerate a signed intent. Never persist reusable signed envelope in shared stores. On startup resolve adapter/sequence/tx matches before replacement. Confirm the relayed raw value, original observation time and ledger/hash, and the finalized destination ledger. Ensure cap of 12 signed attempts per UTC hour including retries and no two accepted publishes for one frame. Test bounds 1 XLM/attempt, 12/hour, 50/demo day, 100/deployment; low-water when remaining spendable balance cannot cover two allowed writes. A new publisher requires paused state and coherent readback before resume. Record exact prior key, rotation transaction and active slot. Safely stop writes between separately authorized timelock rehearsals to preserve budget, then confirm a fresh USTRY/USDC observation before origination, auction and fill. Operational outages only yield missing/stale availability. If Reflector fails the checks above, evaluate other sources separately. The publisher never switches feeds automatically. Quarantine compromised accepted values, affected fixture and old outbox on reset. App surfaces actual pause/stale state. Continued source liveness is an operating dependency.
+**Pending transactions**
+
+Keep one isolated writer/key and one in-flight transaction. Store a private outbox keyed by Testnet network ID, adapter ID and source frame. Record the original ledger/hash, price, transaction hash, actor sequence, validity bounds, state and lease fence.
+
+States: observed, prepared, submitted, confirmed, rejected, unknown.
+
+- Time bounds: at most 60 seconds, within freshness. Resolve previous transactions on startup and before handing off the writer lease. Require verified finalization, failure or expiry before replacement.
+- Replay only the identical in-memory envelope within validity under the same lease. A stored hash is for lookup, not regeneration. Never store reusable signed envelopes in shared storage.
+- Confirm adapter, sequence and transaction matches. Never accept two publishes for one frame.
+
+**Operating limits**
+
+| Limit | Value |
+|---|---|
+| Signed attempts (including retries) | 12 per UTC hour |
+| Fee | 1 XLM per attempt |
+| Hourly spend | 12 XLM |
+| Demo-day spend | 50 XLM |
+| Deployment spend | 100 XLM |
+| Low balance alert | Cannot fund two allowed writes |
+
+Rotate the publisher only while paused, verify readback before resuming and record prior key, rotation transaction and active slot. Stop writes safely between separately authorized timelock rehearsals; require fresh prices before origination, auction and fill. Quarantine compromised values, affected fixture and old outbox on reset. Outages yield missing/stale prices; evaluate alternative sources separately if needed. Continued source liveness is required.

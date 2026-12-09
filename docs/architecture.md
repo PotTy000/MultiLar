@@ -14,9 +14,9 @@ MultiLar lets a user lock USTRY on Sepolia and borrow USDC on Stellar Testnet. T
 | Axelar Gas Service | Axelar contracts on Sepolia and Stellar Testnet | Accepts initial delivery fees and top-ups for cross-chain messages. |
 | Blend Pool | Blend contract on Stellar Testnet | Holds supplied assets, lends USDC against S-USTRY, and manages repayment, interest and liquidation. |
 | Blend Backstop | Blend contract on Stellar Testnet | Holds backstop deposits and supplies the backstop data Blend checks when activating the test pool. |
-| Reflector Pulse | External feeds on Stellar Mainnet | Supplies the USTRY/USDC and USDC/USD reference price pair. |
+| Reflector Pulse | External feeds on Stellar Mainnet | Supplies the USTRY/USDC price used for S-USTRY on Testnet. |
 | Price Publisher | Off-chain | Checks Reflector observations and signs price updates for the Stellar Testnet oracle adapter. |
-| SEP-40 Oracle Adapter | Stellar Testnet | Accepts authorized price updates and exposes reserve prices to Blend. |
+| SEP-40 Oracle Adapter | Stellar Testnet | Accepts USTRY/USDC updates and gives Blend the S-USTRY price and a unit price for USDC. |
 | Indexer | Off-chain | Reads finalized records from both chains and matches the evidence for deposits, redemptions and refunds. |
 | PostgreSQL | Off-chain | Stores chain evidence, indexing checkpoints, operation status and position snapshots. |
 | Read API | Off-chain | Serves indexed operation and position data to the frontend. |
@@ -81,7 +81,7 @@ flowchart TB
     Pool -->|"Underlying transfers"| Assets
     Pool -->|"Pool status and backstop"| Backstop
   end
-  Publisher -->|"Read paired prices"| Mainnet
+  Publisher -->|"Read USTRY/USDC"| Mainnet
   Publisher -->|"Signed price frame"| Adapter
   Wallet -->|"User-authorized Blend submit"| Pool
   Observer -->|"Closed-ledger events"| Bridge

@@ -1,6 +1,6 @@
 # Testing
 
-For each test, record the code revision, deployment manifest, chain anchors, inputs, signers, fee limits, approval IDs and resulting state. Keep simulation results separate from finalized transaction results.
+For each test, record the code revision, deployment configuration, chain anchors, inputs, signers, fee limits, approval IDs and resulting state. Keep simulation results separate from finalized transaction results.
 
 ## Bridge and collateral
 

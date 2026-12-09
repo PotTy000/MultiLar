@@ -17,7 +17,7 @@ Start with the architecture for the loan lifecycle and custody boundaries. Use t
 | [Frontend](docs/frontend.md) | Pages, wallet selection, signing and recovery after reload |
 | [Oracle](docs/oracle.md) | Reflector reads, publisher authorization and SEP-40 adapter |
 | [Bridge delivery](docs/bridge-delivery.md) | Axelar message bytes, approval, replay and recovery |
-| [Deployment](docs/deployment.md) | Dependencies, manifest, deployment order and fee controls |
+| [Deployment](docs/deployment.md) | Dependencies, configuration, deployment order and fee controls |
 | [Testing](docs/testing.md) | Acceptance cases and expected outcomes |
 | [Decisions and risks](docs/decisions-and-risks.md) | Product boundaries, rationale and remaining risks |
 | [Sprints](docs/sprints.md) | Development packages in dependency order |
@@ -28,7 +28,7 @@ Start with the architecture for the loan lifecycle and custody boundaries. Use t
 |---|---|
 | USTRY | Sepolia test collateral held by the vault |
 | S-USTRY | Transferable token on Stellar Testnet. Each S-USTRY represents one Sepolia USTRY. |
-| USDC | Testnet stablecoin borrowed from Blend. Its issuer and contract are fixed in the deployment manifest. |
+| USDC | Testnet stablecoin borrowed from Blend. Its issuer and contract are fixed in the deployment configuration. |
 | Domain | Bridge route identity derived from the configured network, contracts and alias |
 | Redemption | Burn of a holder's receipts on Stellar followed by release to the authorized address on Sepolia |
 | Finality | Verified chain evidence that a transaction or contract effect has committed |

@@ -2,7 +2,7 @@
 
 The Next.js application uses React and TypeScript. Wallet connections and transaction preparation run in browser-side components. The browser reads indexed status using the [read API](api.md) and prepares transaction requests against the active deployment. It verifies the exact chain, signer and current contract state before it asks a wallet to sign. Sepolia actions use the connected EVM signer. Stellar actions use the connected Stellar signer. The app does not receive custody keys or authorize a user action on behalf of a wallet.
 
-Use USTRY, S-USTRY and USDC on the deposit, position and redemption screens as applicable. Resolve wallet and pool asset addresses from the manifest.
+Use USTRY, S-USTRY and USDC on the deposit, position and redemption screens as applicable. Resolve wallet and pool asset addresses from the [deployment configuration](deployment.md#deployment-configuration).
 
 The contract chapter owns the [vault ABI](smart-contract.md#sepolia-token-and-vault), [controller ABI](smart-contract.md#stellar-controller) and [Blend ABI](smart-contract.md#blend-pool-interfaces-and-ownership). The browser uses those same contracts for every wallet request.
 

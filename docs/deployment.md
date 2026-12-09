@@ -38,24 +38,39 @@ Record exact compatible dependency releases, lockfiles and build digests in impl
 
 Source pins for Comet ef4cbfad0a35202ad267c14d163d2f362995a8d3, Emitter 1c1dabab2a6a71f6354d6d59f4307b99760ef3eb and utilities b05242df30b6b6caf9d317646f754541824a5a8b. Blend V2 pin in [Blend integration](smart-contract.md#blend-pool-interfaces-and-ownership). Verify code/ABI hashes against installed artifact. Keep AGPL source/license/attribution independently of MIT-licensed utilities. Matching release hash alone does not prove compiler reproducibility. [Source and release provenance](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/e2e-credit-fixture.md#source-to-release-manifest)
 
-## Manifest and journal
+## Deployment Configuration
 
-Plain canonical RFC 8785 JSON. All raw amounts, sequence/height, native fees and decimals are unsigned decimal strings; exact chain hash is 64 lower hex. EVM addresses use canonical 0x form, Stellar addresses checksum-verified uppercase. Types and canonical map fields:
-
-| Record | Required structure |
+| Configuration | Details |
 |---|---|
-| Plan | {schema:1,design_revision,environment:"testnet",evm,stellar,artifacts,assets,feeds,roles,steps,fee_rules,validation_ids}. Map keys use stage/artifact/actor labels below. Record the approved source revisions and use the [acceptance test](testing.md) titles in `validation_ids`. |
-| evm, stellar | evm={chain_id:"11155111",anchor_height,anchor_hash,alias,gateway,gas_service}. stellar={network_id,passphrase,anchor_height,anchor_hash,alias,gateway,gas_service,xlm_sac}. |
-| Artifacts | label maps to {chain,release,revision,byte_sha256,abi_sha256,evm_creation_sha256:null or Hash,immutable_layout_sha256:null or Hash}. For EVM add creation and canonical immutable reference layout hashes and use byte_sha256 for runtime template in the plan; set the two EVM-only fields null for Stellar. Then verify derived runtime from exact immutables and finalized constructor. Pin Stellar Wasm content or built-in SAC executable XDR hash. For configured upgradeable gateways verify proxy, implementation/binding/version hashes and any distinct configured auth module, holding dispatch on drift. |
-| Assets / feeds | assets label maps to {chain,binding,decimals,cap_raw:null or decimal,issuer:null or Address,asset_code:null or string}. Issued classic assets have code and issuer. feeds has one entry keyed `ustry_usdc` with {network_id,feed,base:{kind,value},asset:{kind,value},decimals,resolution}, kind stellar/other as in Oracle. |
-| Roles / steps | roles label maps to {chain,address:Address or null,scopes:string[]}; only Maker and Keeper can remain unassigned before the borrowing demo. steps label maps to {stage,signer,contract,entry,args:[{type,value}],salt:Hash or null}. Exact named argument values or {ref:label} resolved once. |
-| Fee rules | key stage:actor:action maps to {chain,unit,attempt_cap,inclusion_cap,resource_cap,restore_cap,gmp_cap,total_cap}; chain evm/stellar, unit wei/stroop. Unused category zero. |
-| Attachment | {plan_digest,domain,contracts:{label:{chain,address,code_sha256,config_sha256}},roles:{label:Address}}. Include only verified bindings. Before deploying and binding the Sepolia vault, keep artifact, role and setup records in the journal until the deployment attachment can be resolved. config_sha256 hashes canonical exact immutable/bound configuration readback (code/version, immutable constructor fields and local route/domain or asset/role), separately from byte hash. Write live flags such as ready, pool status and consumed markers in stage observations. |
-| Stage evidence | Append-only key (plan_digest,stage,step,attempt,observation), using exact deterministic step label and increasing observation index. Each independent top-level transaction has one step. Nested deployment, initialization and transfers are evidence in that step and never split a prescribed atomic call. Append verification updates without changing previous facts. Store attachment digest or null, prepared invocation digest, fee-rule ref, tx hash or null, state unknown/failed/finalized, final height/hash if known, output bindings/code/config/transport evidence with exact source call. |
+| Networks | Ethereum Sepolia and Stellar Testnet, with verified chain IDs, network passphrase and chain anchors. |
+| Cross-chain messaging | Axelar Gateway and Gas Service addresses and network aliases on both chains. |
+| Assets | USTRY, S-USTRY, USDC, MLBLND and CPAL; record contract addresses, decimals, issuers and applicable limits. |
+| Smart contracts | Vault, receipt controller, receipt token, oracle adapter and Blend fixture contracts; record verified addresses, code and configuration hashes. |
+| Oracle | Reflector Mainnet USTRY/USDC feed identity, denomination, precision and update resolution. |
+| Accounts | Deployment, funding, governance, publisher and recovery roles, with their authorized addresses and scopes. |
+| Fees | Network, restoration and Axelar fees, with limits per action and payer. |
 
-Plan digest SHA-256 of canonical Plan bytes, used only for setup/evidence before actual identities. Resolved `manifest_digest` SHA-256 of canonical Attachment (includes plan_digest). Domain defined only by [wire](bridge-delivery.md#route-identity-and-units). Recheck bridge anchors and manifest pin in released UI and worker. Attach compatible later bindings without overwriting prior verified refs; keep historical snapshots and journals by digest. Extending a compatible attachment on same domain preserves in-flight accounting and the original signed intent. Wrong route or reset quarantines affected prefix, requires new plan, actual identities, domain, and no reused salts. No unsigned stale plan can be used as pending outcome evidence.
+Store the deployment configuration as JSON. Keep credentials separate. Verify the configured network and contract bindings before enabling transactions.
 
-Core custody roles are BridgeSetup, the READY fee payer and CollateralFunder. CollateralFunder is the Sepolia initialHolder for UstryToken. SourceDepositor and StellarHolder are runtime wallet subjects. Fixture: Setup, IssuerBLND, IssuerUSDC, CometController, BackstopLP, PoolAdmin, Lender, Borrower, Maker, Keeper, OraclePublisher, OracleGuardian, RecoverySponsor. Distinct privileged keys and custody/funding actor scopes. Use the classic asset codes `MLBLND` and `USDC` for the two issued fixture assets. Verify both Testnet issuers, their asset flags and trustlines, and the exact USDC contract in the manifest. Keep fixture holder balances free of clawback and freeze restrictions. Test user balances sourced from authorized allocations only; no partner resources. Exact signer identities or code-at-address proof is future preflight.
+The existing API and database use `manifest_digest` and `manifest_hash` respectively to identify the verified configuration. Preserve the existing [configuration field definitions and encoding](https://github.com/PotTy000/MultiLar/blob/a8dc0c974ea492a3f2ea26c0a9c1de9a8a1ce8e3/docs/deployment.md#manifest-and-journal) for implementation compatibility. The setup plan digest is only a deployment reference; the bridge domain is defined by [Bridge delivery](bridge-delivery.md#route-identity-and-units). Keep earlier verified configurations when adding compatible bindings; a network reset or wrong route requires new identities and a new domain. Recheck chain anchors and configuration identity in the frontend and indexer.
+
+### Deployment log
+
+The deployment script records each step and its outcome. No separate deployment logging service is required.
+
+| Field | Description |
+|---|---|
+| Step | Deployment or configuration action. |
+| Status | Unknown, failed or finalized. |
+| Transaction | Transaction hash and final block or ledger, when available. |
+| Result | Verified contract address, configuration and relevant chain evidence. |
+| Fees | Applicable fee limits and recorded transaction costs. |
+
+Keep the original attempts and append verification results. Treat an atomic transaction as one step. Resume from verified chain state; never redeploy or retry an unresolved transaction solely because of a timeout. Retain the original signed intent and evidence across compatible configuration updates.
+
+### Accounts and roles
+
+Core custody roles are BridgeSetup, the READY fee payer and CollateralFunder. CollateralFunder is the Sepolia initialHolder for UstryToken. SourceDepositor and StellarHolder are runtime wallet subjects. Fixture: Setup, IssuerBLND, IssuerUSDC, CometController, BackstopLP, PoolAdmin, Lender, Borrower, Maker, Keeper, OraclePublisher, OracleGuardian, RecoverySponsor. Distinct privileged keys and custody/funding actor scopes. Use the classic asset codes `MLBLND` and `USDC` for the two issued fixture assets. Verify both Testnet issuers, their asset flags and trustlines, and the exact USDC contract in the deployment configuration. Keep fixture holder balances free of clawback and freeze restrictions. Test user balances sourced from authorized allocations only; no partner resources. Exact signer identities or code-at-address proof is future preflight.
 
 ## Asset bindings
 
@@ -63,19 +78,19 @@ Core custody roles are BridgeSetup, the READY fee payer and CollateralFunder. Co
 |---|---|---|
 | `USTRY` | Ethereum Sepolia | ERC-20 contract for the test collateral. Symbol `USTRY`, 18 decimals. |
 | `S-USTRY` | Stellar Testnet | Soroban receipt contract. Symbol `S-USTRY`, 7 decimals. |
-| `USDC` | Stellar Testnet | Stellar Asset Contract derived from asset code `USDC` and the manifest's `IssuerUSDC` address, with 7 decimals. |
+| `USDC` | Stellar Testnet | Stellar Asset Contract derived from asset code `USDC` and the configured `IssuerUSDC` address, with 7 decimals. |
 
-Use these exact keys in the manifest for borrower-facing assets. Identify each asset by its network and contract binding when validating a transaction. `MLBLND` and `CPAL` are separate fixture assets for the Blend backstop setup.
+Use these exact keys in the deployment configuration for borrower-facing assets. Identify each asset by its network and contract binding when validating a transaction. `MLBLND` and `CPAL` are separate fixture assets for the Blend backstop setup.
 
 ## Deployment order
 
 | Stage | Actions and checks |
 |---|---|
 | Pre-deployment checks | Verify independent network anchors, authoritative route, ABI, artefact and actor scopes. Pin test fees and funded balances for the intended stage. |
-| Deploy USTRY, the controller and S-USTRY | Deploy USTRY with the manifest CollateralFunder as initialHolder and deploy the unbound controller. Deploy S-USTRY with that controller. Verify both symbols, the 18/7 decimals, bytecode and contract bindings. |
+| Deploy USTRY, the controller and S-USTRY | Deploy USTRY with the configured CollateralFunder as initialHolder and deploy the unbound controller. Deploy S-USTRY with that controller. Verify both symbols, the 18/7 decimals, bytecode and contract bindings. |
 | Deploy and bind the Sepolia vault | Compute wire READY digest. Deploy vault with exact controller/alias/asset/digest. Derive domain. BridgeSetup signs one-shot bind on Stellar. Verify peer/digest, consumed bind and linked token both sides. |
 | Confirm READY | Team is the default fee payer for announce_ready. If an independently authorized payer commits the exact same valid bound READY first, adopt its original event and recover its original transport. Require exact Stellar ready_v1 plus source gateway event and matching finalized EVM Ready plus true vault ready. Then expose lock. |
-| Allocate source collateral | After both READY checks pass, CollateralFunder signs the ERC-20 transfer of 100 USTRY (`100 * 10^18` source raw units) to the healthy demo depositor. Verify the exact finalized wallet credit before the lock preflight. Allocate any separate fixture inventory under its own authorized manifest step. See the [approved stage ordering](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/e2e-collateral-control.md#deployment-stage-checks). |
+| Allocate source collateral | After both READY checks pass, CollateralFunder signs the ERC-20 transfer of 100 USTRY (`100 * 10^18` source raw units) to the healthy demo depositor. Verify the exact finalized wallet credit before the lock preflight. Allocate any separate fixture inventory under its own authorized deployment step. See the [approved stage ordering](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/design/e2e-collateral-control.md#deployment-stage-checks). |
 | Install artifacts and fund test accounts | Install official pinned artefacts and exact two test SACs. Issuer signs only [fixture allocations](smart-contract.md#reserve-parameters-and-inventory), each holder authorizes own trustline and operators verify issuer flags/provenance. Fund the maker for the liquidation test. Once pre-deployment checks pass, this can run alongside bridge setup. |
 | Create CometFactory | Setup installs bootstrap and invokes `create_comet_factory()->Address` to create no-arg legacy CometFactory then `init(pool_wasm_hash:BytesN<32>)` atomically. |
 | Create the Comet pool | CometController signs CometFactory `new_c_pool(salt:BytesN<32>,controller:Address,tokens:Vec<Address>,weights:Vec<i128>,balances:Vec<i128>,swap_fee:i128)->Address` with independent salt, self, [MLBLND,USDC], [8000000,2000000], [2000000000000,100000000000], 30000. CometController authorizes both nested SAC transfers for those exact inputs. Verify factory registration, CPAL 7 decimals, initial raw supply 1000000000, weights and token balances. Transfer 950000000 CPAL raw to BackstopLP. |

@@ -1,47 +1,8 @@
 # Progress and resume checkpoint
 
-> Owner-directed pre-implementation sequence (2026-12-08 ICT): retain the completed architecture-level Technical Design Gate; next complete detailed System Design in order Database → Backend → Frontend, with explicit smart-contract, messaging and external protocol interface dependencies reconciled at every step. Then produce and review the indexed Technical Decision Document (TDD) package as the implementation baseline, following the supplied TOSBI TDD repository's documentation style, not its product-specific rules. No GitHub issues or issue-based task board. Use repository Markdown and existing checkpoint/decision records. Implementation requires completed TDD acceptance and a separate explicit execution request; no code, migration execution, build, simulation, deployment or transaction in these preparatory stages. See [handoff workflow](pre-implementation-workflow.md).
+## Current checkpoint — owner-directed pause (2026-12-09 ICT)
 
-## Current checkpoint — Superpowers architecture revision (2026-12-09 ICT)
-
-Owner authorized a design-only TDD revision using the installed Superpowers skills, with retrospective owner review of routine decisions. Baseline main `75d074e4f52db5b12b23e3a8f56a7e761d084ecf`. The earlier acceptance below applies to its reviewed revision only; current TDD acceptance is pending reassessment. Architecture-level product decisions remain unchanged. Do not recreate a separate business-flow.md.
-
-Architecture documentation changed at `dcbc8bd7c0b9423325adf64ce2d2ba712e1c917f`. Directly inspected the supplied TOSBI archive's docs/architecture.md; retained its four-section organization. Compared MultiLar frontend, smart-contract, backend and oracle call definitions. Separated browser/wallet, token/vault, controller/receipt and gateway/gas-service targets; added grouped system overview and corrected observer pull semantics. Read-back matched submitted content. Static checks covered section count, distinct targets, token approval, observer pull, retained accounting and balanced fences. No Mermaid rendering, independent subagent Builder Check or full package reassessment was performed. No runtime evidence added.
-
-Component inventory refinement at `713fab202e4d89d5c446fab81cc597290e0d418c`: directly reread TOSBI archive docs/architecture.md and reconciled the MultiLar inventory against deployment, smart-contract, frontend, backend and oracle specifications. Classified 10 product runtime components, 12 external dependencies/fee-asset entries and 9 fixture-only entries; explicitly included the existing proposed fixed fixture bootstrap, distinct gateways/gas services and databases. Actors and shared libraries are not deployed runtime components. Updated overview labels and documented intentionally omitted deployment-only nodes/RPC detail. Read-back matched; lifecycle and units sections were byte-identical to prior revision. Mermaid visual rendering and full Builder Check remain outstanding.
-
-Reopen the affected TDD-R02, TDD-R07 and TDD-R08 review scope; prior evidence remains historical or valid within its original scope. Next: review remaining lifecycle sequences against exact interfaces, then reconcile dependent documents and perform Builder Check (explicitly label self-review if subagent capability is unavailable), full acceptance reassessment and owner review. Do not proceed to implementation planning or code. No new material product decision.
-
-## Historical checkpoint — revised TDD Acceptance Gate PASS (2026-12-08 ICT)
-
-Started from main `816fe835010fdc9437600149b757f6ba7ea021e2`; reviewed the revised content at `48828116c2e4939c2ffb15690203be0a9f708e54`. [Revised TDD assessment](../tdd/decisions-and-risks.md#revised-acceptance-assessment) records criterion-level PASS at design scope. All twelve TDD files were read back at that immutable content revision; the complete diff contains documentation paths only. Final acceptance/status records are committed after the reviewed content and read back at their resulting commit.
-
-Canonical registry: TDD-R01–TDD-R08 all DONE. The earlier architecture ledger retains 57 DONE, G14.b DEFERRED_VALIDATION and RD13.b/D02 BLOCKED_OWNER for release only. The 67 registered tasks comprise 65 DONE, 1 deferred validation and 1 release-only owner block. No required revision design task remains.
-
-Deliverables now follow the TOSBI-style document structure with exact contract/receipt/bootstrap and oracle interfaces, schema/access/retention/concurrency, complete per-route JSON/errors, backend and frontend action/wallet algorithms, ordered deployment/roles/manifests/fees, 44 concrete planned scenarios, and implementation handoff. 22 design findings (13 critical) are resolved with linked corrections and a complete producer/consumer flow trace.
-
-Stellar Raven executed official RPC and archival documentation reads. Context7 returned PostgreSQL 17 docs plus current-doc fallback for NestJS 11 and Next.js 16.5.1; relevant official version-pinned source was checked. Existing D05/source/fixture evidence was reused. Static examples, math, links, diagram source and bounded participant structure were reviewed. Visual Mermaid rendering was not performed because a local renderer was unavailable; it remains a documentation validation item.
-
-Future runtime obligations are IV-B06-1–5, dependency/installed-wallet qualification, real V3.c healthy flow and separately scheduled V4.c/AUD03 plus failure/recovery E2E. D05 trusted publisher, public upstream/RPC/retention/reset and actual fees/resources remain explicit risks. D02 publication and G14.b optional evidence remain separate. This run added no product implementation or runtime execution evidence.
-
-**Next checkpoint:** stop the design run after this PASS. Await a separate explicit owner implementation request; if received, reload latest main and resume [I0](../tdd/implementation-plan.md) against the accepted revision. No automatic implementation transition.
-
-## Historical checkpoint — TDD Acceptance Gate PASS (2026-12-08 ICT)
-
-Mode: RESEARCH_AND_DESIGN_ONLY. Started at main `95124f788532f28efc2807e2f9c51b2d26f139bd`. Architecture Design Gate remains PASS. Reviewed the [complete v1.0 TDD package](../tdd/README.md#static-cross-component-acceptance), workflow and technical-decision records at `59d8236d74b67ae737e89cb99a595f829ef6b71c` on main. All 12 TDD files and the changed control documents were read back byte-for-byte. Static review checked 51 package-relative links and anchors; the compare contains only documentation paths. Binding decisions/backlog, the architecture registry and custody/fixture/acceptance references were reread unchanged. No unresolved critical design contradiction or new owner question.
-
-| Detailed workflow task | State | Closure evidence |
-|---|---|---|
-| SD1 Database | DONE | [Exact schema and replay contract](../tdd/database.md) |
-| SD2 Backend | DONE | [Authority and ingestion](../tdd/backend.md), [read API](../tdd/api.md) |
-| SD3 Frontend | DONE | [Routes and signing](../tdd/frontend.md) |
-| TDD package | DONE | [12-document index](../tdd/README.md) |
-| Compatibility review | DONE | [ABI and data trace](../tdd/README.md#static-cross-component-acceptance) |
-| TDD Acceptance Gate | DONE / PASS | Reviewed immutable commit above; static design evidence only |
-
-Detailed workflow count: 6 DONE, 0 READY/IN_PROGRESS/WAITING_DEPENDENCY/BLOCKED_EXTERNAL/BLOCKED_OWNER. Existing architecture registry remains 57 DONE, 1 DEFERRED_VALIDATION (G14.b) and 1 BLOCKED_OWNER (RD13.b / D02 release-only). Stellar Raven executed official RPC documentation lookup; Context7 resolved PostgreSQL, NestJS and Next.js and returned docs, with Nest current-doc fallback and versions reconciled against official docs and pinned manifests. [Deployment evidence and limitations](../tdd/deployment.md).
-
-Remaining obligations: B06 / IV-B06-1–5 validation of exact artifacts, role IDs, auth trees, actual fees/caps, fixture status and transaction evidence; V3.c required healthy demo; V4.c/AUD03 and recovery cases for full E2E; release-only D02 and optional G14.b. Preserve D05 trust, Stellar RPC/history coverage and reset fences. No migrations, product code, builds, simulations, wallets, signing, funding, deployment or runtime tests were performed. **Next checkpoint:** await separate explicit owner implementation request. If authorized, reload latest main and resume [I0](../tdd/implementation-plan.md) from the reviewed baseline. No implementation transition initiated.
+Further design and implementation work is paused by owner instruction. The existing architecture-level Technical Design Gate review retains its original design-only scope. The canonical registry retains 57 DONE architecture tasks, 1 DEFERRED_VALIDATION (G14.b) and 1 BLOCKED_OWNER (RD13.b / D02 release-only). B06 and actual E2E validation remain deferred. No new implementation or runtime evidence is established. Resume only on a separate explicit owner execution request, with the latest repository state and authority boundaries rechecked.
 
 ## Historical architecture checkpoint — post-audit Technical Design Gate PASS (2026-12-08 ICT)
 
@@ -306,8 +267,3 @@ Next: read the product EVM, Stellar wire and Blend preflight workflow results on
 - Repository historical ADR/research/validation consistency pass used the complete GitHub compare inventory against root `35509e6`. Phase 0 original and positive fixture receipts are verified; proposal-era instructions are labelled or linked to the current record.
 
 Resume on the latest main. [Wire v1 controller integration order](../design/phase1-wire-v1.md#stellar-implementation-checkpoint) gives the next concrete dependency-ready work. Continue isolated controller and receipt authorization tests and preflight test gas/capital requirements. D01 separately gates ordinary-burn policy and finalized receipt use. Do not send new Phase 0 probes or claim product deployment or E2E.
-
-## Visual architecture supplement — 2026-12-08 ICT
-
-Owner requested architecture diagrams following the supplied TOSBI archive's architecture format. Baseline 6f0055b262fa8b62008e5ec0fa2aef262151c4dd. Added 13 Mermaid diagrams across architecture/database/backend/frontend/oracle/deployment, with index links. Reviewed against existing TDD, G07.b and RD12.b; no change to approved scope, ABI, schema, source of truth, dependencies or custody. Existing design and TDD acceptance retained; diagram presentation supplement only. No implementation authorization, GitHub issues, build, simulation, or live execution. Next checkpoint remains I0 after explicit owner request.
-

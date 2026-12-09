@@ -68,10 +68,6 @@ The deployment script records each step and its outcome. No separate deployment 
 
 Keep the original attempts and append verification results. Treat an atomic transaction as one step. Resume from verified chain state; never redeploy or retry an unresolved transaction solely because of a timeout. Retain the original signed intent and evidence across compatible configuration updates.
 
-### Accounts and roles
-
-Core custody roles are BridgeSetup, the READY fee payer and CollateralFunder. CollateralFunder is the Sepolia initialHolder for UstryToken. SourceDepositor and StellarHolder are runtime wallet subjects. Fixture: Setup, IssuerBLND, IssuerUSDC, CometController, BackstopLP, PoolAdmin, Lender, Borrower, Maker, Keeper, OraclePublisher, OracleGuardian, RecoverySponsor. Distinct privileged keys and custody/funding actor scopes. Use the classic asset codes `MLBLND` and `USDC` for the two issued fixture assets. Verify both Testnet issuers, their asset flags and trustlines, and the exact USDC contract in the deployment configuration. Keep fixture holder balances free of clawback and freeze restrictions. Test user balances sourced from authorized allocations only; no partner resources. Exact signer identities or code-at-address proof is future preflight.
-
 ## Asset bindings
 
 | Asset key | Network | Binding and metadata |

@@ -1,6 +1,6 @@
 # Sprints
 
-These work packages are ordered by dependency. The acceptance cases name what each package must prove when implementation and runtime validation are authorized.
+Each work package lists its prerequisites and the acceptance cases to verify.
 
 | Work package | Prerequisites | Deliverables and acceptance |
 |---|---|---|

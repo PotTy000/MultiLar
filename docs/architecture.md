@@ -1,18 +1,18 @@
 # Architecture
 
-MultiLar lets a user lock TEST-USTRY on Sepolia and borrow TUSD on Stellar Testnet. The Sepolia vault holds the original token. MultiLar issues mlUSTRY on Stellar, and the borrower supplies it to Blend as collateral. Etherfuse USTRY is the market price reference. An mlUSTRY balance is a quantity claim on mock TEST-USTRY under the configured route.
+MultiLar lets a user lock USTRY on Sepolia and borrow USDC on Stellar Testnet. The Sepolia vault holds the original token. MultiLar issues S-USTRY on Stellar, and the borrower supplies it to Blend as collateral. The Sepolia test token uses Etherfuse USTRY as its price reference. S-USTRY can be redeemed for the USTRY held in the vault. The Blend pool uses USDC on Stellar Testnet.
 
 ## Components
 
 | Component | Where | Role |
 |---|---|---|
-| TEST-USTRY | Sepolia | Mock collateral token that users lock in the vault. |
-| Collateral Vault | Sepolia | Holds TEST-USTRY, submits lock and cancellation messages, and releases collateral after an authenticated redemption or cancellation. |
+| USTRY | Sepolia | Mock collateral token that users lock in the vault. |
+| Collateral Vault | Sepolia | Holds USTRY, submits lock and cancellation messages, and releases collateral after an authenticated redemption or cancellation. |
 | Receipt Controller | Stellar Testnet | Checks incoming lock and cancellation messages, authorizes receipt minting and burning, and submits redemption messages. |
-| mlUSTRY Receipt Token | Stellar Testnet | Records balances of transferable receipts backed by TEST-USTRY. |
+| S-USTRY Receipt Token | Stellar Testnet | Records balances of transferable receipts backed by USTRY. |
 | Axelar Gateway | Axelar contracts on Sepolia and Stellar Testnet | Records outbound messages and verifies exact approvals for inbound execution. |
 | Axelar Gas Service | Axelar contracts on Sepolia and Stellar Testnet | Accepts initial delivery fees and top-ups for cross-chain messages. |
-| Blend Pool | Blend contract on Stellar Testnet | Holds supplied assets, lends TUSD against mlUSTRY, and manages repayment, interest and liquidation. |
+| Blend Pool | Blend contract on Stellar Testnet | Holds supplied assets, lends USDC against S-USTRY, and manages repayment, interest and liquidation. |
 | Blend Backstop | Blend contract on Stellar Testnet | Holds backstop deposits and supplies the backstop data Blend checks when activating the test pool. |
 | Reflector Pulse | External feeds on Stellar Mainnet | Supplies the USTRY/USDC and USDC/USD reference price pair. |
 | Price Publisher | Off-chain | Checks Reflector observations and signs price updates for the Stellar Testnet oracle adapter. |
@@ -31,7 +31,7 @@ flowchart TB
   User["User wallets"]
   Executor["Axelar executor or recovery caller"]
   subgraph Sepolia["Ethereum Sepolia"]
-    Token["TEST-USTRY ERC-20"]
+    Token["USTRY ERC-20"]
     Vault["CollateralVault"]
     VG["Axelar EVM Gateway and Gas Service"]
     Vault -->|"Exact ERC-20 transfer"| Token
@@ -40,7 +40,7 @@ flowchart TB
   subgraph Stellar["Stellar Testnet"]
     SG["Axelar Stellar Gateway and Gas Service"]
     Controller["Receipt controller"]
-    Receipt["mlUSTRY receipt"]
+    Receipt["S-USTRY receipt"]
     Controller -->|"Controller-authorized mint or burn"| Receipt
     Controller -->|"READY, RELEASE or ACK plus fee"| SG
   end
@@ -75,7 +75,7 @@ flowchart TB
     Adapter["SEP-40 adapter"]
     Pool["Blend V2 pool"]
     Backstop["Backstop"]
-    Assets["mlUSTRY and TUSD"]
+    Assets["S-USTRY and USDC"]
     Bridge["Controller and Stellar Gateway"]
     Pool -->|"Fresh reserve prices"| Adapter
     Pool -->|"Underlying transfers"| Assets
@@ -95,12 +95,12 @@ A setup operator binds the bridge once. The pool admin configures reserves. The 
 ## Loan lifecycle
 
 1. **Lock the collateral.** The borrower connects a Sepolia wallet and chooses a verified Stellar recipient. Once READY is confirmed on both chains, the borrower approves the exact vault allowance and signs the lock and its delivery fee. The vault records the lock and publishes LOCK.
-2. **Receive mlUSTRY.** A delivery transaction consumes the Axelar approval on Stellar. The controller verifies the source, route and nonce. It records the terminal mint and issues receipts to the named wallet in the same transaction. The borrower can proceed once those receipts are available in their wallet.
-3. **Borrow TUSD.** The same borrower signs the ordered collateral-supply and borrow requests against Blend with their Stellar wallet. Blend holds the collateral, records shares and sends TUSD. It checks applicable prices, liquidity and lending rules. The lender separately funds Blend by supplying TUSD and can withdraw under pool rules.
-4. **Repay and withdraw.** The borrower repays the current TUSD liability including accrued interest. They then withdraw the available collateral through a separate pool action once state and guards allow it.
+2. **Receive S-USTRY.** A delivery transaction consumes the Axelar approval on Stellar. The controller verifies the source, route and nonce. It records the deposit as minted and issues S-USTRY to the recipient in the same transaction. The borrower can proceed once those receipts are available in their wallet.
+3. **Borrow USDC.** The same borrower signs the ordered collateral-supply and borrow requests against Blend with their Stellar wallet. Blend holds the collateral, records shares and sends USDC. It checks applicable prices, liquidity and lending rules. The lender separately funds Blend by supplying USDC and can withdraw under pool rules.
+4. **Repay and withdraw.** The borrower repays the current USDC liability including accrued interest. They then withdraw the available collateral through a separate pool action once state and guards allow it.
 5. **Redeem.** The holder signs a redemption of available wallet receipts to a verified Sepolia address. The controller burns them, persists the instruction and publishes RELEASE atomically. The vault verifies the approved original message and releases the exact backing. The app reports completion from matched finalized evidence.
 
-Receipt rights follow the current holder. A person who takes a transfer of mlUSTRY can redeem that balance. Blend must return pledged receipts to the wallet before the holder can burn them.
+Receipt rights follow the current holder. A recipient can redeem the S-USTRY they receive. Blend must return pledged receipts to the wallet before the holder can burn them.
 
 ### Cancellation before mint
 
@@ -108,11 +108,11 @@ The original depositor may request cancellation once the source deadline is met.
 
 ### Liquidation and both exits
 
-In the separate liquidation test, a keeper opens the eligible auction through Blend once upstream conditions are satisfied. The liquidation buyer uses their own wallet and funds to assume the allocated auction debt and collateral. They repay their assumed debt, withdraw available mlUSTRY and redeem it. The borrower separately repays the remaining debt and withdraws and redeems the remaining collateral. The two exits reconcile independently. See [Blend liquidation](smart-contract.md#split-liquidation-and-exits).
+In the separate liquidation test, a keeper opens the eligible auction through Blend once upstream conditions are satisfied. The liquidation buyer uses their own wallet and funds to assume the allocated auction debt and collateral. They repay their assumed debt, withdraw available S-USTRY and redeem it. The borrower separately repays the remaining debt and withdraws and redeems the remaining collateral. The two exits reconcile independently. See [Blend liquidation](smart-contract.md#split-liquidation-and-exits).
 
 ## Units and encoding
 
-The Sepolia ERC-20 has 18 decimals. mlUSTRY and TUSD use 7. The [bridge wire](bridge-delivery.md#route-identity-and-units) defines the exact raw-unit conversion, bounds and byte formats. The [oracle](oracle.md#contract-abi) defines the price scale and the [API](api.md) defines its JSON representation of quantities.
+The Sepolia ERC-20 has 18 decimals. S-USTRY and USDC use 7. The [bridge wire](bridge-delivery.md#route-identity-and-units) defines the exact raw-unit conversion, bounds and byte formats. The [oracle](oracle.md#contract-abi) defines the price scale and the [API](api.md) defines its JSON representation of quantities.
 
 ## Conservation
 
@@ -121,11 +121,11 @@ Normalize all terms to receipt raw units. Compare finalized balances at chain he
 | Effect | Normalized change |
 |---|---|
 | Lock | +L, +M |
-| Mint | −M, +S |
+| Mint | -M, +S |
 | Transfer/Blend pledge or loan | No change |
-| Holder redemption commits | −S, +R |
-| Source release | −R, −L |
-| Stellar cancel wins | −M, +Q |
-| Source refund | −Q, −L |
+| Holder redemption commits | -S, +R |
+| Source release | -R, -L |
+| Stellar cancel wins | -M, +Q |
+| Source refund | -Q, -L |
 
 Direct vault donations are excluded from accounted backing. If the two chains are observed at mismatched heights, the balance comparison is incomplete. Receipts do not track their originating deposit.

@@ -1,6 +1,6 @@
 # MultiLar Technical Design Document
 
-MultiLar lets a borrower lock TEST-USTRY on Ethereum Sepolia, receive mlUSTRY on Stellar Testnet and pledge it to borrow TUSD from Blend. After repayment and collateral withdrawal, a holder can redeem mlUSTRY for the corresponding TEST-USTRY.
+MultiLar lets a borrower lock USTRY on Ethereum Sepolia, receive S-USTRY on Stellar Testnet and pledge it to borrow USDC from Blend. After repayment and collateral withdrawal, a holder can redeem S-USTRY for the corresponding USTRY.
 
 ## How to use it
 
@@ -26,9 +26,9 @@ Start with the architecture for the loan lifecycle and custody boundaries. Use t
 
 | Term | Meaning |
 |---|---|
-| TEST-USTRY | Mock collateral token held by the Sepolia vault |
-| mlUSTRY | Transferable Stellar receipt backed by the mock collateral |
-| TUSD | Test stablecoin borrowed from Blend |
+| USTRY | Sepolia test collateral held by the vault |
+| S-USTRY | Transferable Stellar receipt backed by the mock collateral |
+| USDC | Testnet stablecoin borrowed from Blend. Its issuer and contract are fixed in the deployment manifest. |
 | Domain | Bridge route identity derived from the configured network, contracts and alias |
 | Redemption | Burn of a holder's receipts on Stellar followed by release to the authorized address on Sepolia |
 | Finality | Verified chain evidence that a transaction or contract effect has committed |

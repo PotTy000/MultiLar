@@ -8,22 +8,22 @@ Source modules are listed in [deployment](deployment.md#code-and-dependencies). 
 
 | Screen | Behavior |
 |---|---|
-| /collateral | Independently connect networks and verified addresses; validate exact Decimal→BigInt and wire precision, allowance, cap, ready state and destination control. ERC-20 approve vault only, confirm finalized allowance, recheck, then sign exact lock. Show source and mint separately. |
+| /collateral | Independently connect networks and verified addresses; convert decimal input to an integer without rounding and check wire precision, allowance, cap, ready state and destination control. ERC-20 approve vault only, confirm finalized allowance, recheck, then sign exact lock. Show source and mint separately. |
 | /positions | Read pool config/reserve/position and wallet receipts separately. Prepare exact ordered pool call with same-actor auth and gross fees/repay. Show actual upstream risk and auction states. |
 | /redeem | Read owned wallet receipt and valid independent EVM payout address. Build holder-authorized redeem, show burn vs final release. |
 | /operations/{id} | Show the operation status, all warnings, matching transaction records and a fee breakdown. Offer exact cancel/ACK or verified original retry only. Missing transport, state or deadline yields pending. |
-| /demo/liquidation | Show configured auction and separate maker/borrower ownership and settlement. Maker signs independently under the test deployment’s maker role. |
+| /demo/liquidation | Show configured auction and separate maker/borrower ownership and settlement. Maker signs independently under the test deployment's maker role. |
 
 ## Enablement and progress
 
 | User action | Live checks before preparation | State shown after submission |
 |---|---|---|
 | Lock collateral | Validate Sepolia identity and signer, route READY, vault allowance and token balance, Stellar destination and exact representable amount. Preflight the exact payable call and fee bounds. | Show source confirmation and receipt mint as separate milestones. A finalized lock with pending delivery is shown as locked, awaiting receipt. |
-| Supply and borrow | Verify the connected Stellar borrower's available mlUSTRY, active reserve and pool, fresh required quote pair, available TUSD and exact ordered Blend call. | Show the verified wallet and position changes after successful Stellar finality. Pending receipt delivery gives no new spendable balance. |
+| Supply and borrow | Verify the connected Stellar borrower's available S-USTRY, active reserve and pool, fresh required quote pair, available USDC and exact ordered Blend call. | Show the verified wallet and position changes after successful Stellar finality. Pending receipt delivery gives no new spendable balance. |
 | Repay | Read exact current liability and wallet funds for the gross transfer and fees. Prepare the action only if Blend preflight succeeds. | Show the confirmed repayment and remaining debt. Render collateral withdrawal as a separate action. |
 | Withdraw | Check the coherent position, actual pool cash, current auction evidence and the matching Blend withdrawal request. Revalidate each separately from repayment. | Show the receipt entering the wallet only after finalized evidence. |
 | Redeem | Verify the receipt holder's Stellar balance, exact Sepolia address, route, projected amount and fee bounds. | Show the finalized burn separately from the finalized Sepolia release. |
-| Cancel or recover | Require verified evidence for the exact original leg and recheck all current actor, route, state, timing and fee conditions including the connected payer’s exact fee authorization for an ACK, under [API action hints](api.md#operation-evidence-and-actions) and the [bridge rules](bridge-delivery.md#funding-and-retry). | Keep the operation pending until the matching terminal result is verified. Show original and recovery transactions under the same operation. |
+| Cancel or recover | Require verified evidence for the exact original leg and recheck all current actor, route, state, timing and fee conditions including the connected payer's exact fee authorization for an ACK, under [API action hints](api.md#operation-evidence-and-actions) and the [bridge rules](bridge-delivery.md#funding-and-retry). | Keep the operation pending until the matching terminal result is verified. Show original and recovery transactions under the same operation. |
 
 On network or account change, clear unsigned requests, refresh the live checks and keep existing submitted intents linked to the same original domain and signer. When indexed state is stale, identify the last observed facts and expose the applicable warning. A signing action still needs independent live validation. A verified but unmatched destination is shown with the corresponding [operation state](database.md#operation-status-and-balance-reconciliation).
 

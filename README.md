@@ -19,7 +19,6 @@ Start with the architecture for the loan lifecycle and custody boundaries. Use t
 | [Bridge delivery](docs/bridge-delivery.md) | Axelar message bytes, approval, replay and recovery |
 | [Deployment](docs/deployment.md) | Dependencies, configuration, deployment order and fee controls |
 | [Testing](docs/testing.md) | Acceptance cases and expected outcomes |
-| [Sprints](docs/sprints.md) | Development packages in dependency order |
 
 ## Glossary
 

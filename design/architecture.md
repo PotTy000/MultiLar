@@ -71,16 +71,28 @@ flowchart TB
 
 ## Responsibilities and custody
 
-| Role | Authorized operation | Persistent authority |
-|---|---|---|
-| Depositor | Approve and lock own token, request original cancellation | Own source token and potential authenticated never-minted refund |
-| Stellar receipt holder | Transfer or authorize redeem for an independently confirmed EVM address | Own receipt balance only |
-| Blend borrower/lender | Sign all actor roles for own direct pool actions | Own loan/position share records. Pool owns deposited assets. |
-| Separate fixture maker | Fill permitted auction and settle assumed debt under its own wallet | Own settled wallet receipts; no access to borrower residual claim |
-| Setup and pool admin | One-shot bridge binding or fixture configuration within assigned role | No discretionary vault release, receipt mint, or oracle authority |
-| Publisher/guardian | Attest qualified Testnet frames or pause/rotate scoped publisher | No publisher power over custody or Blend policy |
-| Observer/API | Read finalized evidence and project public status | Derived data only |
-| Sponsor/executor | Pay or recover exact existing leg with own funds | No privilege to change nonce, payload, recipient or units |
+### People using MultiLar
+
+- **Depositor.** Locks their own TEST-USTRY in the Sepolia vault and names a Stellar address to receive the receipt. If the lock qualifies for cancellation and no receipt was minted, the original depositor can request cancellation and receive the refund.
+- **Receipt holder.** Holds mlUSTRY on Stellar. They can transfer it or redeem it to release the corresponding TEST-USTRY to a confirmed Sepolia address. The depositor becomes the receipt holder if they name their own Stellar wallet. If they transfer the receipt, the right to redeem it passes to the recipient.
+- **Borrower.** Supplies mlUSTRY as collateral in Blend and borrows TUSD. They sign their own pool transactions and can withdraw the receipt tokens once Blend allows the withdrawal.
+- **Lender.** Supplies TUSD to the Blend pool and can withdraw their available balance under the pool's rules.
+- **Liquidation buyer (maker).** Uses a separate wallet and its own funds in the liquidation test. They take on the debt and collateral shares allocated by the auction, repay the debt they took on, and withdraw and redeem the receipt tokens they receive. The borrower keeps any collateral left in their position.
+
+The Sepolia vault holds the original asset. Blend holds tokens supplied to its pool and records each user's position in shares. A borrower must withdraw their receipts from Blend before redeeming those receipts through MultiLar.
+
+### People running the test deployment
+
+- **Bridge setup operator.** Links the Sepolia vault and the Stellar controller once.
+- **Pool admin.** Configures the Blend test pool and its reserves. Bridge setup and pool administration give no authority to release vault assets, mint receipts at will or publish oracle prices.
+- **Oracle publisher operator.** Runs the service that checks Reflector prices and publishes them on Stellar Testnet using its assigned key.
+- **Oracle guardian.** Can pause price publication, change the publisher key while paused and resume publication. Oracle roles give no authority over custody or Blend lending rules.
+- **Recovery sponsor.** May use their own budget to pay eligible recovery fees.
+- **Message executor.** Submits a message that the destination gateway has already approved. The sponsor and executor cannot change the message, its nonce, recipient or amount.
+
+### Indexer and API
+
+The indexer reads confirmed transactions and events from both chains. The API shows that data to users, including the status of deposits, releases and refunds. Both services are read-only with respect to the chains.
 
 ## Business flows
 

@@ -2,7 +2,7 @@
 
 ## System boundary
 
-The supported lane is TEST-USTRY on Sepolia → mlUSTRY on Stellar Testnet → TUSD in Blend V2. TEST-USTRY is a valueless 18-decimal mock with fixed supply. mlUSTRY is a transferable 7-decimal quantity claim on TEST-USTRY only. Etherfuse USTRY is a market price reference, with no security ownership or issuer redemption rights. The route needs public testnet endpoints and self-provisioned valueless fixture inventory. Base and other assets, mainnet lending, production trust/custody policy, partner listing and user-facing token economics require separate scope.
+Users lock TEST-USTRY on Sepolia, receive mlUSTRY on Stellar Testnet and borrow TUSD from Blend V2. TEST-USTRY is a valueless 18-decimal mock with fixed supply. mlUSTRY is a transferable 7-decimal quantity claim on TEST-USTRY only. Etherfuse USTRY is a market price reference, with no security ownership or issuer redemption rights. The test deployment uses public RPC endpoints and test assets funded by the team. Base and other assets, mainnet lending, production trust/custody policy, partner listing and user-facing token economics require separate scope.
 
 ### Custody and messaging
 
@@ -32,7 +32,7 @@ flowchart TB
   Vault -->|"Consume exact approval"| VG
 ```
 
-Axelar observes outbound gateway events and establishes approval on the other chain. Approval validates the source alias, source peer, destination and full payload. Endpoint business guards determine which approved messages can change state. Gas services fund delivery. A fee payer or keeper never gains payout authority. Custody authenticity depends on Axelar consensus approval on Sepolia, the Stellar Amplifier verifier/Gateway and the respective deployed governance/upgrade authorities. A compromised approval for the configured peer and exact domain can pass the bridge trust boundary, subject to endpoint business checks. Gas Service failure affects funding or delivery. An app-side hold on upgrade drift does not stop direct on-chain operations.
+Axelar observes outbound gateway events and establishes approval on the other chain. Approval validates the source alias, source peer, destination and full payload. The vault and controller check their own state before applying an approved message. Gas services fund delivery. A fee payer or keeper never gains payout authority. Custody authenticity depends on Axelar consensus approval on Sepolia, the Stellar Amplifier verifier/Gateway and the respective deployed governance/upgrade authorities. A compromised approval for the configured peer and exact domain can pass the bridge trust boundary, subject to endpoint business checks. Gas Service failure affects funding or delivery. If a gateway upgrade changes the verified deployment, the app pauses transaction preparation. The contracts are still callable directly.
 
 ### Credit, pricing and observation
 
@@ -42,11 +42,11 @@ flowchart TB
     Wallet["Browser and wallet"]
     Publisher["Scoped Testnet publisher"]
     Observer["Read-only worker"]
-    API["Read HTTP API"]
+    API["Read-only HTTP API"]
     DB[("PostgreSQL")]
     Wallet -->|"Evidence and positions"| API
     API -->|"Select"| DB
-    Observer -->|"Event facts and projections"| DB
+    Observer -->|"Events and derived balances"| DB
   end
   Mainnet["Reflector Pulse on Stellar Mainnet"]
   Sepolia["Vault and EVM Gateway"]
@@ -60,13 +60,13 @@ flowchart TB
     Pool -->|"Underlying transfers"| Assets
     Pool -->|"Pool status and backstop"| Backstop
   end
-  Publisher -->|"Qualified read-only pair"| Mainnet
+  Publisher -->|"Read paired prices"| Mainnet
   Publisher -->|"Signed price frame"| Adapter
   Wallet -->|"User-authorized Blend submit"| Pool
   Observer -->|"Closed-ledger events"| Bridge
   Observer -->|"Finalized log and receipt evidence"| Sepolia
   Observer -->|"Reserve and position reads"| Pool
-  Observer -->|"Frame and pause readback"| Adapter
+  Observer -->|"Latest price and pause status"| Adapter
 ```
 
 ## Responsibilities and custody
@@ -84,16 +84,16 @@ flowchart TB
 
 ## Business flows
 
-### Healthy lifecycle
+### Borrow, repay and release collateral
 
-1. Setup validates the manifest and two-way peer bindings. A Stellar payer announces READY and an executor delivers it. Finalized evidence on both chains enables new locks. Credit separately needs active Blend reserves, funded lender cash and a fresh price pair.
+1. Setup validates the manifest and two-way peer bindings. A Stellar payer announces READY and an executor delivers it. The app enables new locks once it confirms READY on both chains. Borrowing also requires active Blend reserves, lender liquidity and fresh prices.
 2. The depositor authorizes exact ERC-20 allowance to the vault and signs LOCK plus payer fee. The vault records the deposit and submits the original intent. Approval alone moves no funds.
-3. Stellar controller validates approved LOCK and an untouched nonce. It atomically marks Minted and credits the named holder. There is no expiry-driven mint rollback. Independent holders may transfer, keep, or pledge portions of the balance.
+3. Stellar controller validates approved LOCK and a nonce that has not been used. It atomically marks Minted and credits the named holder. There is no expiry-driven mint rollback. Independent holders may transfer, keep, or pledge portions of the balance.
 4. The borrower sends two ordered Blend requests, supply collateral then borrow. Pool validation and token transfers run atomically. Only the amount actually received is borrowed, and the position holds shares.
-5. The borrower repays accrued liability and withdraws available receipt underlying. When debt is zero and the auction path permits exit, withdrawal returns actual receipt units to the holder. Repayment itself does not withdraw.
+5. The borrower repays accrued liability and withdraws the available receipt tokens. When debt is zero and the auction path permits exit, withdrawal returns actual receipt units to the holder. Repayment itself does not withdraw.
 6. Any holder signs a redeem for all or part of current wallet balance and exact EVM beneficiary. The controller burns, persists intent and submits RELEASE atomically. The vault verifies and releases exact source units. Finalized EVM payment plus matched Stellar burn proves release. Reconciliation also requires complete source and receiver evidence.
 
-### Lock-to-mint custody handoff
+### From lock to receipt mint
 
 ```mermaid
 sequenceDiagram
@@ -106,13 +106,13 @@ sequenceDiagram
   D->>V: Lock exact amount and signed fee
   V->>T: TransferFrom depositor to vault
   V->>X: Publish LOCK and fund delivery
-  Note over V,X: Source state is finalized before matched destination evidence
+  Note over V,X: Confirm the source transaction before matching destination events
   X-->>C: Approve original peer and exact payload
   C->>X: Consume destination approval
-  C->>C: Store terminal Minted and invoke receipt mint
+  C->>C: Record Minted and mint receipts
 ```
 
-The executor submits the controller transaction. Controller and receipt changes roll back together on local failure. Exact token and gateway callees are shown in the custody topology above.
+The executor submits the controller transaction. Controller and receipt changes roll back together on local failure. See the custody diagram for the token and gateway calls.
 
 ### Cancellation race
 
@@ -125,7 +125,7 @@ stateDiagram-v2
   AckSubmitted --> Refunded: Vault verifies ACK and pays depositor
 ```
 
-Allow cancellation request only after the vault clock reaches 3600 seconds since LOCK. The Stellar terminal winner is final. If mint wins, holder redemption is the remaining route. If cancel wins, ACK preparation must use the persisted tombstone. An asynchronous approval or fee failure leaves existing facts pending; recovery never creates a replacement claim or infers a refund from timeout.
+Allow cancellation request only after the vault clock reaches 3600 seconds since LOCK. On Stellar, whichever message succeeds first determines whether the lock mints or is cancelled. If mint wins, holder redemption is the remaining route. If cancel wins, build the ACK from the stored cancellation record. If approval or fee payment fails, leave the operation pending. Retry the original message. A timeout does not authorize a refund.
 
 ### Liquidation
 
@@ -133,7 +133,7 @@ An isolated fixture reserve change matures by the upstream one-week timelock. Bl
 
 ## Conservation
 
-Normalize all terms to receipt raw units. At an anchored causally closed finalized cut, vault backing L equals receipt supply S plus source locks unminted/uncancelled M, authorized burns awaiting source release R, and terminal never-minted cancellations awaiting source refund Q.
+Normalize all terms to receipt raw units. Compare finalized balances at chain heights that include the source transaction for every destination event counted. In receipt units, vault backing L equals receipt supply S plus locks awaiting mint or cancellation M, burns awaiting release R, and cancellations awaiting refund Q.
 
 | Effect | Normalized change |
 |---|---|
@@ -145,16 +145,16 @@ Normalize all terms to receipt raw units. At an anchored causally closed finaliz
 | Stellar cancel wins | −M, +Q |
 | Source refund | −Q, −L |
 
-Direct vault donations are excluded from accounted backing. A skewed observation gives an incomplete view and cannot authorize asset movement. Verified receipts have no provenance by originating lot.
+Direct vault donations are excluded from accounted backing. If the two chains are observed at mismatched heights, the balance comparison is incomplete. Receipts do not track their originating deposit.
 
 ## Technical decisions
 
 | Decision | Design consequence |
 |---|---|
-| External capital and asset-specific receipts (ADR 001–004, D01/D04) | Single mock security, interoperable transfer ABI and restricted ordinary burn to protect redemption rights |
-| Axelar, readiness and cancellation (ADR 005/008/009/010/013, D07) | Immutable actual peers/domain, sequential one-time binding, exact business replay fence, same-intent retry and hybrid fees |
-| Isolated credit (ADR 006/007, D08) | Unmodified external contract fixture and separate maker lane; healthy demo never needs maker funding or maturity |
-| External prices (ADR 011, D03/D05/D09) | D05 trusted Testnet exception, immutable price mapping, source-validity gates, pool-owned lending risk |
-| Storage and observer (ADR 012/014, AUD02) | Persistent chain rights and terminal state; read-only observation with one lifecycle plus independent overlays |
+| External capital and asset-specific receipts | Single mock security, interoperable transfer ABI and restricted ordinary burn to protect redemption rights |
+| Axelar, readiness and cancellation | Fix the route and peer addresses at deployment. Bind the route once, reject duplicate operations and retry the original message. Users and sponsors cover their respective fees. |
+| Separate test pool | Use unmodified Blend contracts. Maker funding and the reserve timelock apply only to the separate liquidation test. |
+| External prices | The Testnet publisher is trusted to report Reflector data. The adapter validates the source and price mapping. Blend sets the lending risk rules. |
+| Storage and indexer | Store balances and final operation states on-chain. The read-only indexer reports one operation status and any applicable warnings. |
 
 [Decision history](https://github.com/PotTy000/MultiLar/tree/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/decisions) · [Approved fixture scope](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/AGENTS.md)

@@ -1,10 +1,10 @@
 # Collateral contract specification
 
-One vault holds the fixed mock source asset. One Stellar controller owns issuance/redemption, and one custom token owns standard receipt balances and allowances. [Transport](transport.md) is authoritative for exact wire bytes, peers, fee method and units.
+The vault holds the test asset on Sepolia. The Stellar controller authorizes minting and redemption. The receipt contract stores balances and allowances. [Transport](transport.md) is authoritative for exact wire bytes, peers, fee method and units.
 
 ## Sepolia token and vault
 
-`TestUstry(address initialHolder)` has name `MultiLar Test USTRY`, symbol `TEST-USTRY`, ERC-20 18 decimals and mints exactly 100000 tokens once to a nonzero initial holder. No fee, rebase, further issuance, issuer clawback or custody administrative override. Approved TEST-AAPL source is prototype evidence.
+`TestUstry(address initialHolder)` has name `MultiLar Test USTRY`, symbol `TEST-USTRY`, ERC-20 18 decimals and mints exactly 100000 tokens once to a nonzero initial holder. No fee, rebase, further issuance, issuer clawback or custody administrative override. TEST-AAPL was used in the prototype.
 
 | Solidity entry point | Expected behavior |
 |---|---|
@@ -47,7 +47,7 @@ Public views `route()->Option<Route>`, `ready_sent()->bool`, `lock_terminal(nonc
 
 Authorized LOCK requires unused terminal key. Decode exact address arm and reject controller, receipt, Gateway and Gas Service destinations. Write Minted and mint atomically. Authorized CANCEL also requires unused terminal key; persist Cancelled immediately without funding ACK. Once one wins, the other fails for that nonce even on an otherwise exact delivery. Multiple out-of-order source nonces are independent. Terminal records cannot be unset or changed to another terminal state.
 
-All Rust named structs use Soroban contracttype SCMap with field-name Symbols sorted in canonical host order. Tagged variants use the contracttype SCVec of variant Symbol followed by one named payload SCMap. Optional read None is SCV_VOID; no ad hoc JSON encodings on-chain. Type names in logs/interfaces do not replace positional metadata in observer evidence. Controller event topics are `(Symbol,BytesN<32> domain,u64 nonce)`. Data is tuple-encoded SCVec in declared order:
+All Rust named structs use Soroban contracttype SCMap with field-name Symbols sorted in canonical host order. Tagged variants use the contracttype SCVec of variant Symbol followed by one named payload SCMap. Optional read None is SCV_VOID; no ad hoc JSON encodings on-chain. The indexer uses the transaction event position to match records. Controller event topics are `(Symbol,BytesN<32> domain,u64 nonce)`. Data is tuple-encoded SCVec in declared order:
 
 | Symbol | Data |
 |---|---|
@@ -74,4 +74,4 @@ Controller error codes: 1 InvalidConfig, 2 NotBound, 3 AlreadyBound, 4 InvalidPa
 
 Token errors 1 InvalidAmount, 2 InsufficientBalance, 3 InsufficientAllowance, 4 InvalidExpiry, 5 SupplyCap, 6 OrdinaryBurnDisabled. Token events use legacy SEP-41 encodings. Topics are (approve,from,spender) and data SCVec(i128,u32), (transfer,from,to) with i128, (mint,holder) with i128, (burn,holder) with i128. Direct and delegated transfers, including zero amount, use transfer. Zero ordinary burns emit nothing. Mint and holder redeem each emit one supply-change event. The receipt's SEP-41 subset supports base Address transfer and excludes muxed address input and ordinary positive burn. [SEP-41](https://github.com/stellar/stellar-protocol/blob/f00668e450b9df6f541061f78d104d095cce8ee9/ecosystem/sep-0041.md) · [Pinned Blend token compatibility](https://github.com/PotTy000/MultiLar/blob/5225fda231e110b2003208e9e0ce98d7900e21ed/docs/research/receipt-lending-compatibility.md)
 
-Critical instance/persistent data still owns rights after archival. Restore exact required ledger keys with prepared restore list or explicit restoration before resimulation where necessary. Never interpret archival or failed provider access as unused. Extend loaded keys and code/instance below 17,280 ledgers toward 120,960, capped by host limits with threshold < target. Require bounds sufficient for one operating day. Maintain ≤25 indexed keys per upkeep batch from verified evidence. Prioritize code/instance, live claims and terminal rights. Terminal records are permanent. [Stellar restoration](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival)
+Archived contract records still define balances, allowances and completed operations. Restore exact required ledger keys with prepared restore list or explicit restoration before resimulation where necessary. Never interpret archival or failed provider access as unused. Extend loaded keys and code/instance below 17,280 ledgers toward 120,960, capped by host limits with threshold < target. Require bounds sufficient for one operating day. Maintain ≤25 indexed keys per upkeep batch from verified evidence. Prioritize code/instance, live claims and terminal rights. Terminal records are permanent. [Stellar restoration](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival)

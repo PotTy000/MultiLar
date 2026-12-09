@@ -4,14 +4,23 @@ MultiLar lets a user lock TEST-USTRY on Sepolia and borrow TUSD on Stellar Testn
 
 ## Components
 
-| Component | Where | Responsibility |
+| Component | Where | Role |
 |---|---|---|
-| Vault and TEST-USTRY | Ethereum Sepolia | Hold the mock collateral and release exact amounts after an approved redemption or cancellation. |
-| Controller and mlUSTRY | Stellar Testnet | Authenticate incoming bridge actions, mint and burn receipts, and store final custody decisions. |
-| Axelar gateways and Gas Services | Both chains | Approve exact cross-chain messages for destination execution and account for delivery fees. |
-| Blend pool and Backstop | Stellar Testnet | Manage collateral shares, stablecoin liquidity, debt, interest and liquidation using unmodified Blend contracts. |
-| Reflector, publisher and oracle adapter | Stellar Mainnet, off-chain, and Stellar Testnet respectively | Read the configured price pair, publish its verified values to Testnet and expose SEP-40 prices to Blend. |
-| Browser, indexer, PostgreSQL and read API | Browser and off-chain | Request wallet signatures, index finalized evidence and show operation and position status. |
+| TEST-USTRY | Sepolia, `product/evm/src/TestUstry.sol` | Mock collateral token that users lock in the vault. |
+| Collateral Vault | Sepolia, `product/evm/src/CollateralVault.sol` | Holds TEST-USTRY, submits lock and cancellation messages, and releases collateral after an authenticated redemption or cancellation. |
+| Receipt Controller | Stellar Testnet, `product/stellar/controller/src/lib.rs` | Checks incoming lock and cancellation messages, authorizes receipt minting and burning, and submits redemption messages. |
+| mlUSTRY Receipt Token | Stellar Testnet, `product/stellar/receipt/src/lib.rs` | Records balances of transferable receipts backed by TEST-USTRY. |
+| Axelar Gateway | Axelar contracts on Sepolia and Stellar Testnet | Records outbound messages and verifies exact approvals for inbound execution. |
+| Axelar Gas Service | Axelar contracts on Sepolia and Stellar Testnet | Accepts initial delivery fees and top-ups for cross-chain messages. |
+| Blend Pool | Blend contract on Stellar Testnet | Holds supplied assets, lends TUSD against mlUSTRY, and manages repayment, interest and liquidation. |
+| Blend Backstop | Blend contract on Stellar Testnet | Holds backstop deposits and supplies the backstop data Blend checks when activating the test pool. |
+| Reflector Pulse | External feeds on Stellar Mainnet | Supplies the USTRY/USDC and USDC/USD reference price pair. |
+| Price Publisher | Off-chain, `product/app/oracle-relayer/src/publisher.ts` | Checks Reflector observations and signs price updates for the Stellar Testnet oracle adapter. |
+| SEP-40 Oracle Adapter | Stellar Testnet, `product/stellar/oracle/src/lib.rs` | Accepts authorized price updates and exposes reserve prices to Blend. |
+| Indexer | Off-chain, `product/app/observer/src/worker.ts` | Reads finalized records from both chains and matches the evidence for deposits, redemptions and refunds. |
+| PostgreSQL | Off-chain, schema in `product/app/observer/migrations/` | Stores chain evidence, indexing checkpoints, operation status and position snapshots. |
+| Read API | Off-chain, `product/app/observer/src/api.ts` | Serves indexed operation and position data to the frontend. |
+| Web App | Browser, `product/app/web/src/main.tsx` | Prepares transaction requests for the user's wallets and displays deposit, loan and redemption status. |
 
 ## Who calls whom
 

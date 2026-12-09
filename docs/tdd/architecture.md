@@ -1,6 +1,6 @@
 # Architecture
 
-MultiLar keeps backing custody in the Sepolia vault and transferable receipt rights on Stellar Testnet. The controller alone converts authenticated bridge messages into minting or holder-authorized redemption. Users interact directly with the unmodified Blend fixture for credit. The observer and API provide evidence and read models. The isolated D05 publisher provides trusted Testnet prices for valueless mocks.
+MultiLar keeps backing custody in the Sepolia vault and transferable receipt rights on Stellar Testnet. The controller alone converts authenticated bridge messages into minting or holder-authorized redemption. The MultiLar browser prepares user-authorized transactions targeting the unmodified Blend fixture for credit; Blend owns debt, interest and risk decisions. The observer and API provide evidence and read models. The isolated D05 publisher provides trusted Testnet prices for valueless mocks.
 
 This document describes the proposed product. Existing Phase 0/prototype evidence retains its original scope. Planned paths below are implementation locations, not claims that code exists.
 
@@ -28,31 +28,78 @@ This document describes the proposed product. Existing Phase 0/prototype evidenc
 
 ## Who calls whom
 
-### Browser, evidence and custody
+### System overview
 
 ```mermaid
 flowchart TB
-  UI["Browser and user wallets"]
-  API["Read API"]
-  OBS["Observer"]
-  DB[("Observer PostgreSQL")]
-  V["Sepolia vault and source token"]
-  C["Stellar controller and receipt"]
-  B["Unmodified Blend fixture"]
+  U["User"]
+  subgraph client["MultiLar client"]
+    UI["Browser / Next.js"]
+    EW["EVM wallet"]
+    SW["Freighter"]
+  end
+  subgraph services["MultiLar off-chain services"]
+    API["HTTP read API"]
+    OBS["Observer"]
+    DB[("Observer PostgreSQL")]
+    PUB["Isolated oracle publisher"]
+    PDB[("Publisher PostgreSQL")]
+  end
+  subgraph evm["Ethereum Sepolia"]
+    T["TEST-USTRY"]
+    V["CollateralVault"]
+    EG["Axelar Gateway"]
+    EF["Axelar Gas Service"]
+  end
+  subgraph stellar["Stellar Testnet"]
+    C["MultiLar Controller"]
+    R["mlUSTRY Receipt"]
+    SG["Axelar Gateway"]
+    SF["Axelar Gas Service"]
+    O["SEP-40 adapter"]
+    B["Blend v2 fixture"]
+    D["TUSD"]
+  end
+  AX["Axelar transport / delivery"]
+  REF["Reflector Mainnet sources"]
+  GUARD["Oracle guardian"]
+  U -->|"Choose action and review"| UI
   UI -->|"GET /v1"| API
+  UI -->|"eth_sendTransaction"| EW
+  EW -->|"User-authorized approve"| T
+  EW -->|"User-authorized lock / requestCancel"| V
+  UI -->|"signTransaction (unsigned XDR)"| SW
+  SW -->|"Return signed XDR"| UI
+  UI -->|"RPC sendTransaction: redeem / send_cancel_ack"| C
+  UI -->|"RPC sendTransaction: submit"| B
+  V -->|"transferFrom / transfer"| T
+  V -->|"callContract"| EG
+  V -->|"payNativeGasForContractCall"| EF
+  C -->|"call_contract"| SG
+  C -->|"pay_gas"| SF
+  EG -->|"Outbound message evidence"| AX
+  SG -->|"Outbound message evidence"| AX
+  AX -->|"Destination approval and delivery"| V
+  AX -->|"Destination approval and delivery"| C
+  V -->|"Validate approval via executable"| EG
+  C -->|"validate_message via executable"| SG
+  C -->|"mint / burn_for_redeem"| R
+  B -->|"transfer"| R
+  B -->|"transfer"| D
+  B -->|"decimals / lastprice"| O
   API -->|"SELECT"| DB
-  UI -->|"approve / lock / requestCancel"| V
-  UI -->|"redeem / send_cancel_ack"| C
-  UI -->|"submit"| B
-  B -->|"receipt transfer"| C
-  OBS -->|"finalized RPC reads"| V
-  OBS -->|"closed-ledger RPC reads"| C
-  OBS -->|"position reads"| B
-  OBS -->|"evidence and projection"| DB
-  API -->|"bounded position reads"| B
+  API -->|"Bounded position RPC reads"| B
+  OBS -->|"Finalized RPC evidence"| V
+  OBS -->|"Closed-ledger RPC evidence"| C
+  OBS -->|"Position RPC reads"| B
+  OBS -->|"Evidence / projections"| DB
+  PUB -->|"Read original price pair"| REF
+  PUB -->|"Fenced outbox"| PDB
+  PUB -->|"Signed publish via RPC"| O
+  GUARD -->|"pause / set_publisher / resume"| O
 ```
 
-The controller/receipt box contains two contracts. Blend transfers receipt through its token interface and cannot invoke privileged controller mint or release. Wallets also perform independent direct RPC preflight. RPC read responses never authorize asset movement.
+Arrows to chain contracts denote transaction targets or RPC reads, not direct browser execution of contract code. The EVM wallet submits the reviewed EVM transaction; Freighter returns signed XDR to the browser, which broadcasts through allowlisted Stellar RPC. The read API never relays user transactions. Axelar delivery denotes a separately submitted destination executable call with gateway approval, not a gateway directly invoking the application. The detailed deployment-only fixture dependencies and operator actions are specified in [deployment.md](deployment.md). Shared codecs are local libraries, not network services.
 
 ### Bridge message path
 
@@ -147,19 +194,21 @@ sequenceDiagram
   participant R as Receipt
   participant O as Observer
   participant D as Observer DB
-  A->>C: execute(source,original_message_id,peer,LOCK)
+  A->>C: Destination transaction execute(source_chain,message_id,source_address,LOCK)
   C->>A: Generated validate_message
   alt Valid untouched nonce
     C->>C: Persist Minted
     C->>R: mint(holder,units)
-    C-->>O: Successful mint_v1 and payload evidence
+    C->>C: Emit mint_v1
   else Cancelled, replay or invalid
     C-->>A: Atomic rejection
   end
+  O->>C: Read closed-ledger evidence via RPC
+  C-->>O: mint_v1 and payload evidence via RPC
   O->>D: Correlate final source and destination
 ```
 
-Observer evidence is pulled through RPC. The event arrow identifies evidence consumption and is not a contract push to the observer. A holder's current receipt balance and transfer rights remain independent of source request status.
+Observer evidence is pulled through RPC; the response arrow denotes the RPC result, not a contract callback. A holder's current receipt balance and transfer rights remain independent of source request status.
 
 ### Supply and borrow — V3.c
 
